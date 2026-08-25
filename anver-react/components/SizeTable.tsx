@@ -6,23 +6,27 @@ type SizeTablePopupProps = {
   onClose: () => void;
 };
 
+// Реальные размеры постельного белья Anver
 const SIZES_RU = [
-  { label: "1.5-спальный", duvet: "200×220", sheet: "180×220", pillows: "50×70 (2)" },
-  { label: "2-спальный", duvet: "200×220", sheet: "220×240", pillows: "50×70 (2)" },
-  { label: "Евро", duvet: "240×260", sheet: "240×280", pillows: "50×70 (2)" },
-  { label: "Семейный", duvet: "200×220 (2)", sheet: "240×280", pillows: "50×70 (2)" },
+  { label: "Полуторный", duvet: "150×225", sheet: "150×240", pillows: "50×70 (2)" },
+  { label: "Двуспальный", duvet: "180×225", sheet: "200×240", pillows: "50×70 (2)" },
+  { label: "Евро", duvet: "200×225", sheet: "220×240", pillows: "50×70 (2)" },
 ];
 
 const SIZES_RO = [
-  { label: "1,5 pers.", duvet: "200×220", sheet: "180×220", pillows: "50×70 (2)" },
-  { label: "2 pers.", duvet: "200×220", sheet: "220×240", pillows: "50×70 (2)" },
-  { label: "Euro", duvet: "240×260", sheet: "240×280", pillows: "50×70 (2)" },
-  { label: "Familial", duvet: "200×220 (2)", sheet: "240×280", pillows: "50×70 (2)" },
+  { label: "Set Single", duvet: "150×225", sheet: "150×240", pillows: "50×70 (2)" },
+  { label: "Set Dublu", duvet: "180×225", sheet: "200×240", pillows: "50×70 (2)" },
+  { label: "Set Euro", duvet: "200×225", sheet: "220×240", pillows: "50×70 (2)" },
 ];
+
+/** Заголовки столбцов таблицы: RU/RO */
+const HEADERS_RU = ["Размер", "Пододеяльник", "Простыня", "Наволочки"] as const;
+const HEADERS_RO = ["Dimensiune", "Cearșaf de plapumă", "Cearșaf", "2 fețe de pernă"] as const;
 
 export default function SizeTable({ onClose }: SizeTablePopupProps) {
   const { t, lang } = useLang();
   const sizes = lang === "ro" ? SIZES_RO : SIZES_RU;
+  const headers = lang === "ro" ? HEADERS_RO : HEADERS_RU;
 
   return (
     <div
@@ -40,7 +44,7 @@ export default function SizeTable({ onClose }: SizeTablePopupProps) {
     >
       <div
         style={{
-          background: "#fff",
+          background: "var(--color-bg)",
           borderRadius: 16,
           padding: 28,
           maxWidth: 520,
@@ -50,7 +54,7 @@ export default function SizeTable({ onClose }: SizeTablePopupProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-          <h3 style={{ fontSize: 18, fontWeight: 600, color: "#242424" }}>
+          <h3 style={{ fontSize: 18, fontWeight: 600, color: "var(--color-text)" }}>
             {t("modal.sizeTable")}
           </h3>
           <button
@@ -59,7 +63,7 @@ export default function SizeTable({ onClose }: SizeTablePopupProps) {
               width: 32,
               height: 32,
               borderRadius: "50%",
-              background: "#f2f2f2",
+              background: "var(--color-bg-soft)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -82,39 +86,39 @@ export default function SizeTable({ onClose }: SizeTablePopupProps) {
           }}
         >
           <thead>
-            <tr style={{ background: "#f2f2f2" }}>
-              <th style={{ padding: "10px 12px", textAlign: "left", fontWeight: 600, borderBottom: "1px solid #dedede" }}>
-                {t("modal.size")}
+            <tr style={{ background: "var(--color-bg-soft)" }}>
+              <th style={{ padding: "10px 12px", textAlign: "left", fontWeight: 600, borderBottom: "1px solid var(--color-border)" }}>
+                {headers[0]}
               </th>
-              <th style={{ padding: "10px 12px", textAlign: "center", fontWeight: 600, borderBottom: "1px solid #dedede" }}>
-                Пододеяльник
+              <th style={{ padding: "10px 12px", textAlign: "center", fontWeight: 600, borderBottom: "1px solid var(--color-border)" }}>
+                {headers[1]}
               </th>
-              <th style={{ padding: "10px 12px", textAlign: "center", fontWeight: 600, borderBottom: "1px solid #dedede" }}>
-                Простыня
+              <th style={{ padding: "10px 12px", textAlign: "center", fontWeight: 600, borderBottom: "1px solid var(--color-border)" }}>
+                {headers[2]}
               </th>
-              <th style={{ padding: "10px 12px", textAlign: "center", fontWeight: 600, borderBottom: "1px solid #dedede" }}>
-                Наволочки
+              <th style={{ padding: "10px 12px", textAlign: "center", fontWeight: 600, borderBottom: "1px solid var(--color-border)" }}>
+                {headers[3]}
               </th>
             </tr>
           </thead>
           <tbody>
-            {sizes.map((row, idx) => (
+            {sizes.map((row) => (
               <tr
                 key={row.label}
                 style={{
                   borderBottom: "1px solid #eee",
                 }}
               >
-                <td style={{ padding: "10px 12px", fontWeight: 500, color: "#242424" }}>
+                <td style={{ padding: "10px 12px", fontWeight: 500, color: "var(--color-text)" }}>
                   {row.label}
                 </td>
-                <td style={{ padding: "10px 12px", textAlign: "center", color: "#242424" }}>
+                <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
                   {row.duvet}
                 </td>
-                <td style={{ padding: "10px 12px", textAlign: "center", color: "#242424" }}>
+                <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
                   {row.sheet}
                 </td>
-                <td style={{ padding: "10px 12px", textAlign: "center", color: "#242424" }}>
+                <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
                   {row.pillows}
                 </td>
               </tr>
@@ -122,7 +126,7 @@ export default function SizeTable({ onClose }: SizeTablePopupProps) {
           </tbody>
         </table>
 
-        <p style={{ marginTop: 16, fontSize: 12, color: "#808080", lineHeight: 1.5 }}>
+        <p style={{ marginTop: 16, fontSize: 12, color: "var(--color-muted)", lineHeight: 1.5 }}>
           {lang === "ro"
             ? "Dimensiunile sunt în centimetri (cm). Vă rugăm să măsurați salteaua și plapuma înainte de a alege."
             : "Размеры указаны в сантиметрах (см). Пожалуйста, измерьте матрас и одеяло перед выбором."}

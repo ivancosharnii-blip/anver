@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatPrice, useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
 import { productRo, productMarkRo } from "@/lib/product-ro";
+import { colorHex } from "@/lib/colors";
 import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
@@ -40,14 +42,12 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
   }, []);
 
   const handleAdd = (e?: React.MouseEvent) => {
-    // Клик не должен открывать модалку быстрого просмотра (кнопка на фото).
     e?.stopPropagation();
-    // Цвет передаём в корзину, если у товара есть расцветки.
     addItem(
       product,
       colors.length > 0 ? selectedColor : undefined,
       1,
-      product.sizeOptions?.[0]?.label, // размер на карточке не выбираем — берём первый
+      undefined,
     );
     setAdded(true);
     if (timer.current) clearTimeout(timer.current);
@@ -90,9 +90,23 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
             <circle cx="12" cy="12" r="3" />
           </svg>
         </span>
-        <img className={`${styles.img} ${styles.imgFirst}`} src={first} alt={title} loading="lazy" />
+        <Image
+          className={`${styles.img} ${styles.imgFirst}`}
+          src={first}
+          alt={title}
+          fill
+          sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 275px"
+          style={{ objectFit: "cover" }}
+        />
         {second ? (
-          <img className={`${styles.img} ${styles.imgSecond}`} src={second} alt="" loading="lazy" />
+          <Image
+            className={`${styles.img} ${styles.imgSecond}`}
+            src={second}
+            alt=""
+            fill
+            sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 275px"
+            style={{ objectFit: "cover" }}
+          />
         ) : null}
         {/* Компактная кнопка «В корзину»: иконка на фото, без текста — карточка ниже */}
         <button
@@ -110,13 +124,14 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
         {product.price > 0 ? (
           <div className={styles.prices}>
             <span className={`${styles.price} ${product.priceold ? styles.discount : ""}`}>
-              {formatPrice(product.price)}
+              {formatPrice(product.price, lang)}
             </span>
             {product.priceold ? (
-              <span className={styles.priceOld}>{formatPrice(product.priceold)}</span>
+              <span className={styles.priceOld}>{formatPrice(product.priceold, lang)}</span>
             ) : null}
           </div>
         ) : null}
+
         {colors.length > 1 ? (
           <div className={styles.colors}>
             <span className={styles.colorName}>{selectedColor}</span>
@@ -133,8 +148,19 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                     aria-label={value}
                     title={value}
                   >
-                    {preview ? (
-                      <img src={preview} alt={value} loading="lazy" />
+                    {colorHex(value) ? (
+                      <span
+                        className={styles.swatchFill}
+                        style={{ background: colorHex(value) as string }}
+                      />
+                    ) : preview ? (
+                      <Image
+                        src={preview}
+                        alt={value}
+                        width={52}
+                        height={52}
+                        style={{ objectFit: "cover" }}
+                      />
                     ) : null}
                   </button>
                 );
@@ -143,6 +169,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
           </div>
         ) : null}
       </div>
+
     </div>
   );
 }

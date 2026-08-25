@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatPrice, useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
 import { productRo, productMarkRo, optionTitleRo } from "@/lib/product-ro";
+import { colorHex } from "@/lib/colors";
 import SizeTable from "./SizeTable";
 import styles from "./ProductModal.module.css";
 
@@ -42,7 +44,7 @@ function Accordion({
                 padding: "12px 0",
                 fontSize: 14,
                 fontWeight: 500,
-                color: "#242424",
+                color: "var(--color-text)",
                 background: "none",
                 border: "none",
                 cursor: "pointer",
@@ -57,7 +59,7 @@ function Accordion({
                   transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                   transition: "transform 0.2s",
                   fontSize: 12,
-                  color: "#808080",
+                  color: "var(--color-muted)",
                 }}
               >
                 ▼
@@ -69,7 +71,7 @@ function Accordion({
                   padding: "0 0 12px 28px",
                   fontSize: 13,
                   lineHeight: 1.6,
-                  color: "#808080",
+                  color: "var(--color-muted)",
                 }}
               >
                 {sec.content}
@@ -93,6 +95,9 @@ function ProductModalInner({
   const { t, lang } = useLang();
   const [activeIdx, setActiveIdx] = useState(0);
   const [sizeTableOpen, setSizeTableOpen] = useState(false);
+  // «Добавлено» — временная зелёная метка после клика (как на маленькой кнопке карточки)
+  const [added, setAdded] = useState(false);
+  const addTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Размеры (кухня): вариант с ценой; при выборе цена в модалке обновляется.
   const sizeOptions = product.sizeOptions ?? [];
@@ -130,7 +135,10 @@ function ProductModalInner({
   const optionTitle = (t: string) => (lang === "ro" ? optionTitleRo[t] ?? t : t);
 
   // Является ли товар постельным (есть цветовые опции) — показываем таблицу размеров
-  const isBedding = product.json_options.length > 0 || product.category !== "Кухня";
+  // Таблица размеров постели показывается только у постельного белья,
+  // НЕ у скатертей (Кухня) и НЕ у фартуков (у них свои размеры XS–XL).
+  const isBedding =
+    product.category !== "Кухня" && product.category !== "Фартуки";
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -143,13 +151,27 @@ function ProductModalInner({
   const gallery = colorGallery.length > 0 ? colorGallery : [""];
   const mainImage = gallery[activeIdx];
 
+  // Показывать ли видео «непромокаемость» (только у скатертей и фартуков)
+  const hasVideo =
+    product.category === "Кухня" || product.category === "Фартуки";
+  const [showVideo, setShowVideo] = useState(false);
+
   const selectColor = (value: string) => {
     setSelectedColor(value);
     setActiveIdx(0);
+    setShowVideo(false);
   };
+
+  useEffect(() => {
+    setActiveIdx(0);
+    setShowVideo(false);
+  }, [product.uid]);
 
   const handleAdd = () => {
     addItem(product, selectedColor, 1, sizeOptions.length > 0 ? selectedSize : undefined);
+    setAdded(true);
+    if (addTimer.current) clearTimeout(addTimer.current);
+    addTimer.current = setTimeout(() => setAdded(false), 1500);
   };
 
   // Секции аккордеона
@@ -165,6 +187,10 @@ function ProductModalInner({
     {
       title: t("modal.delivery"),
       content: t("modal.deliveryText"),
+    },
+    {
+      title: t("modal.customOrder"),
+      content: t("modal.customOrderText"),
     },
   ];
 
@@ -182,35 +208,88 @@ function ProductModalInner({
           </button>
           <div className={styles.body}>
             <div>
-              {mainImage ? (
+              {showVideo ? (
                 <div className={styles.mainImage}>
-                  <img src={mainImage} alt={title} loading="lazy" />
+                  <video
+                    src="/aprons/waterproof-demo.mp4"
+                    controls
+                    muted
+                    autoPlay
+                    loop
+                    playsInline
+                    preload="metadata"
+                    style={{ width: "100%", borderRadius: 12 }}
+                  />
+                </div>
+              ) : mainImage ? (
+                <div className={styles.mainImage}>
+                  <Image
+                    src={mainImage}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 768px) 90vw, 420px"
+                    style={{ objectFit: "cover" }}
+                    preload
+                  />
                 </div>
               ) : null}
-              {gallery.length > 1 ? (
+              {gallery.length > 1 || hasVideo ? (
                 <div className={styles.thumbs}>
                   {gallery.map((src, idx) => (
                     <button
                       key={src}
                       type="button"
                       className={`${styles.thumb} ${
-                        idx === activeIdx ? styles.thumbActive : ""
+                        idx === activeIdx && !showVideo ? styles.thumbActive : ""
                       }`}
-                      onClick={() => setActiveIdx(idx)}
+                      onClick={() => {
+                        setActiveIdx(idx);
+                        setShowVideo(false);
+                      }}
                       aria-label={`${t("modal.photo")} ${idx + 1}`}
                     >
-                      <img src={src} alt="" loading="lazy" />
+                      <Image src={src} alt="" width={64} height={64} style={{ objectFit: "cover" }} />
                     </button>
                   ))}
+                  {hasVideo ? (
+                    <button
+                      type="button"
+                      className={`${styles.thumb} ${showVideo ? styles.thumbActive : ""}`}
+                      onClick={() => setShowVideo(true)}
+                      aria-label={t("modal.waterproofVideo")}
+                      style={{ position: "relative" }}
+                    >
+                      <Image
+                        src={gallery[0]}
+                        alt=""
+                        width={64}
+                        height={64}
+                        style={{ objectFit: "cover", opacity: 0.55 }}
+                      />
+                      <span
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: "var(--color-bg)",
+                          pointerEvents: "none",
+                        }}
+                      >
+                        <PlayIcon />
+                      </span>
+                    </button>
+                  ) : null}
                 </div>
               ) : null}
             </div>
             <div className={styles.info}>
               <h3 className={styles.title}>{title}</h3>
               <div className={styles.priceRow}>
-                <span className={styles.price}>{formatPrice(effectivePrice)}</span>
+                <span className={styles.price}>{formatPrice(effectivePrice, lang)}</span>
                 {product.priceold ? (
-                  <span className={styles.priceOld}>{formatPrice(product.priceold)}</span>
+                  <span className={styles.priceOld}>{formatPrice(product.priceold, lang)}</span>
                 ) : null}
               </div>
               {mark ? <span className={styles.badge}>{mark}</span> : null}
@@ -246,12 +325,19 @@ function ProductModalInner({
                           onClick={() => selectColor(value)}
                           aria-pressed={active}
                         >
-                          {preview ? (
-                            <img
+                          {colorHex(value) ? (
+                            <span
+                              className={styles.colorCardImg}
+                              style={{ background: colorHex(value) as string, display: "block" }}
+                            />
+                          ) : preview ? (
+                            <Image
                               className={styles.colorCardImg}
                               src={preview}
                               alt=""
-                              loading="lazy"
+                              width={76}
+                              height={76}
+                              style={{ objectFit: "cover" }}
                             />
                           ) : null}
                           <span className={styles.colorCardName}>{value}</span>
@@ -297,7 +383,7 @@ function ProductModalInner({
                         onClick={() => setSizeTableOpen(true)}
                         style={{
                           fontSize: 12,
-                          color: "#5c7494",
+                          color: "var(--color-accent)",
                           textDecoration: "underline",
                           background: "none",
                           border: "none",
@@ -322,7 +408,7 @@ function ProductModalInner({
                         >
                           {s.label}{" "}
                           <span style={{ opacity: 0.65, fontSize: 12 }}>
-                            {formatPrice(s.price)}
+                            {formatPrice(s.price, lang)}
                           </span>
                         </button>
                       );
@@ -332,10 +418,16 @@ function ProductModalInner({
               ) : null}
               <button
                 type="button"
-                className={`btn btn-primary ${styles.addBtn}`}
+                className={`btn btn-primary ${styles.addBtn} ${added ? styles.added : ""}`}
                 onClick={handleAdd}
               >
-                {t("modal.addToCart")}
+                {added ? (
+                  <>
+                    <CheckIcon /> {t("card.added")}
+                  </>
+                ) : (
+                  t("modal.addToCart")
+                )}
               </button>
 
               {/* Гарантии под кнопкой */}
@@ -346,7 +438,7 @@ function ProductModalInner({
                   gap: 10,
                   marginTop: 4,
                   fontSize: 12,
-                  color: "#808080",
+                  color: "var(--color-muted)",
                 }}
               >
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
@@ -370,6 +462,9 @@ function ProductModalInner({
         price={effectivePrice}
         onAdd={handleAdd}
         addLabel={t("modal.addToCart")}
+        addedLabel={t("card.added")}
+        added={added}
+        lang={lang}
       />
 
       {/* Попап таблицы размеров */}
@@ -386,11 +481,17 @@ function MobileStickyBar({
   price,
   onAdd,
   addLabel,
+  added,
+  addedLabel,
+  lang,
 }: {
   title: string;
   price: number;
   onAdd: () => void;
   addLabel: string;
+  added: boolean;
+  addedLabel: string;
+  lang: "ru" | "ro";
 }) {
   return (
     <>
@@ -402,8 +503,8 @@ function MobileStickyBar({
             left: 0;
             right: 0;
             z-index: 1100;
-            background: #ffffff;
-            border-top: 1px solid #dedede;
+            background: var(--color-bg);
+            border-top: 1px solid var(--color-border);
             padding: 12px 16px;
             display: flex;
             align-items: center;
@@ -417,7 +518,7 @@ function MobileStickyBar({
           .anv-modal-sticky__title {
             font-size: 14px;
             font-weight: 500;
-            color: #242424;
+            color: var(--color-text);
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -425,13 +526,13 @@ function MobileStickyBar({
           .anv-modal-sticky__price {
             font-size: 16px;
             font-weight: 700;
-            color: #b15c2a;
+            color: var(--color-brand);
           }
           .anv-modal-sticky__btn {
             flex-shrink: 0;
             padding: 10px 20px;
-            background: #242424;
-            color: #fff;
+            background: var(--color-text);
+            color: var(--color-bg);
             border-radius: 30px;
             font-size: 14px;
             font-weight: 600;
@@ -447,17 +548,61 @@ function MobileStickyBar({
           .anv-modal-sticky__btn:active {
             transform: scale(0.97);
           }
+          .anv-modal-sticky__btn-added {
+            background: var(--color-success) !important;
+            color: var(--color-bg) !important;
+          }
         }
       `}</style>
       <div className="anv-modal-sticky" onClick={onAdd}>
         <div className="anv-modal-sticky__info">
           <div className="anv-modal-sticky__title">{title}</div>
-          <div className="anv-modal-sticky__price">{formatPrice(price)}</div>
+          <div className="anv-modal-sticky__price">{formatPrice(price, lang)}</div>
         </div>
-        <button type="button" className="anv-modal-sticky__btn">
-          {addLabel}
+        <button
+          type="button"
+          className={`anv-modal-sticky__btn ${added ? "anv-modal-sticky__btn-added" : ""}`}
+        >
+          {added ? (
+            <>
+              <CheckIcon /> {addedLabel}
+            </>
+          ) : (
+            addLabel
+          )}
         </button>
       </div>
     </>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ display: "inline-block", verticalAlign: "-2px", marginRight: 4 }}
+    >
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      style={{ display: "block", fill: "var(--color-bg)" }}
+    >
+      <path d="M8 5v14l11-7z" />
+    </svg>
   );
 }
