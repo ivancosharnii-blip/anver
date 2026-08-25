@@ -12,8 +12,33 @@
   --color-mark: #ced9e7;
   --color-mark-text: #3a4f6a;
   --color-stars: #d59c3f;
+  --color-error: #c0392b; /* текст ошибки, рамки валидации, деструктивные действия */
+  --color-muted-dark: #525252; /* более тёмный серый, чем --color-muted — вторичный текст */
+  --color-primary-dark: #2e3f55; /* более тёмный оттенок --color-primary — ховеры */
+  --color-success: #3f7d4e; /* зелёный — подтверждение «Добавлено ✓» */
+  --color-brand-light: #f7e9e0; /* светлая терракота — фон выбранной оплаты/доставки в корзине */
+  --color-bg-warm: #faf6f1;
+  --color-surface: #fffdfb;
+  --color-border-warm: #e8ded2;
+  --color-text-soft: #5a534c;
+  --color-ink: #2a2622;
+  --color-online: #6aa84f;
   --radius: 8px;
-  --font: var(--font-nunito), "Inter Tight", Arial, sans-serif;
+  --font: var(--font-inter), "Inter Tight", Arial, sans-serif;
+  --font-display: var(--font-lora), Georgia, "Times New Roman", serif;
+  --step-hero: clamp(38px, 5.2vw, 64px);
+  --step-h2: clamp(26px, 3vw, 36px);
+  --step-h3: 20px;
+  --step-body: 17px;
+  --step-small: 14px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
 }
 
 * {
@@ -85,17 +110,15 @@ select {
 }
 
 .btn-primary {
-  /* Нейтральный тёмный — основной цвет текста бренда (#242424),
-     как кнопка «Конструктор белья». Белый текст ~15:1 (AAA).
-     Пилюля — мягкая «семейная» форма (30px), без цветовых ассоциаций. */
-  background: var(--color-text);
+  background: var(--color-ink);
   color: #fff;
   border-radius: 30px;
   box-shadow: 0 4px 14px rgba(36, 36, 36, 0.22);
+  min-height: 44px;
 }
 
 .btn-primary:hover {
-  background: #000000;
+  background: var(--color-text);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
@@ -123,29 +146,84 @@ select {
 
 /* Typography helpers */
 .h-section {
-  font-size: 36px;
+  font-family: var(--font-display);
+  font-size: var(--step-h2);
   font-weight: 500;
+  line-height: 1.2;
   color: var(--color-text);
 }
 
-@media (max-width: 640px) {
-  .h-section {
-    font-size: 24px;
-  }
-}
-
 .d-section {
-  font-size: 14px;
+  font-size: var(--step-body);
   font-weight: 400;
-  color: var(--color-muted);
-  max-width: 560px;
+  color: var(--color-text-soft);
+  line-height: 1.65;
+  max-width: 62ch;
 }
 
 /* Section spacing */
 .section {
-  padding: 60px 0;
+  padding: var(--space-9) 0;
 }
 
 .section-sm {
-  padding: 40px 0;
+  padding: var(--space-7) 0;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: var(--space-7) 0;
+  }
+  .section-sm {
+    padding: var(--space-6) 0;
+  }
+}
+
+/* Shared inner-page header */
+.anv-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font);
+  font-size: var(--step-small);
+  line-height: 1.2;
+  color: var(--color-text);
+  margin-bottom: 28px;
+}
+.anv-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  transition: color 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  min-height: 44px;
+  padding: 10px 0;
+}
+.anv-crumbs a:hover {
+  color: var(--color-accent);
+}
+.anv-crumbs__divider {
+  color: var(--color-muted);
+}
+.anv-crumbs__current {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+.anv-page-title {
+  font-family: var(--font-display);
+  font-size: var(--step-h2);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin: 12px 0 6px;
+}
+.anv-page-desc {
+  font-family: var(--font);
+  font-size: var(--step-body);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+  max-width: 62ch;
+  margin: 0 0 var(--space-6);
 }
