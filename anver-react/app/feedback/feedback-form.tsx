@@ -12,8 +12,8 @@ import { postJson } from "@/lib/post-json";
 //   3) чекбоксы «Что бы нам следовало улучшить?» + вариант «Другое»
 //   4) textarea «Поделитесь вашим опытом, мы читаем каждое сообщение!»
 //   5) кнопка «Отправить»
-// Стили формы из оригинала: поля #ffffff, рамка #dedede, радиус 8px, высота 50px,
-// заголовки полей #808080, кнопка #3a4f6a (200×48px).
+// Стили формы из оригинала: поля var(--color-bg), рамка var(--color-border), радиус 8px, высота 50px,
+// заголовки полей var(--color-muted), кнопка var(--color-primary) (200×48px).
 
 const improvementOptionKeys = [
   "feedback.optAllGood",
@@ -29,12 +29,13 @@ const improvementOptionKeys = [
 const fieldStyle: React.CSSProperties = {
   width: "100%",
   height: 50,
+  minHeight: 44,
   padding: "0 16px",
-  background: "#ffffff",
-  border: "1px solid #dedede",
+  background: "var(--color-bg)",
+  border: "1px solid var(--color-border)",
   borderRadius: 8,
-  color: "#242424",
-  fontSize: 16,
+  color: "var(--color-text)",
+  fontSize: "var(--step-body)",
   fontWeight: 400,
   fontFamily: "var(--font)",
   boxSizing: "border-box",
@@ -84,14 +85,25 @@ export default function FeedbackForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate style={{ display: "grid", gap: 20 }}>
-      {/* 1. Слайдер оценки (рекомендация от 1 до 10) */}
+    <>
+      <h1 className="anv-page-title" style={{ textAlign: "center", marginBottom: "var(--space-6)" }}>
+        {t("seo.feedback")}
+      </h1>
+      <style>{`
+        .feedback-range { height:44px; -webkit-appearance:none; appearance:none; background:transparent; cursor:pointer; }
+        .feedback-range::-webkit-slider-runnable-track { height:4px; background: var(--color-border); border-radius:2px; }
+        .feedback-range::-moz-range-track { height:4px; background: var(--color-border); border-radius:2px; }
+        .feedback-range::-webkit-slider-thumb { -webkit-appearance:none; width:24px; height:24px; border-radius:50%; background: var(--color-primary); border:0; cursor:pointer; margin-top:-10px; }
+        .feedback-range::-moz-range-thumb { width:24px; height:24px; border-radius:50%; background: var(--color-primary); border:0; cursor:pointer; }
+      `}</style>
+      <form onSubmit={handleSubmit} noValidate style={{ display: "grid", gap: 20 }}>
+        {/* 1. Слайдер оценки (рекомендация от 1 до 10) */}
       <div>
         <div
           style={{
-            fontSize: 16,
+            fontSize: "var(--step-body)",
             fontWeight: 400,
-            color: "#808080",
+            color: "var(--color-muted)",
             fontFamily: "var(--font)",
             marginBottom: 5,
           }}
@@ -99,29 +111,32 @@ export default function FeedbackForm() {
           {t("feedback.scoreQuestion")}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 12 }}>
-          <input
-            type="range"
-            min={1}
-            max={10}
-            value={score}
-            onChange={(e) => setScore(Number(e.target.value))}
-            name="recommend"
-            aria-label={t("feedback.scoreAria")}
-            style={{ flex: 1, accentColor: "#3a4f6a", height: 4 }}
-          />
+          <div style={{ flex: 1, display: "flex", alignItems: "center", minHeight: 44 }}>
+            <input
+              type="range"
+              min={1}
+              max={10}
+              value={score}
+              onChange={(e) => setScore(Number(e.target.value))}
+              name="recommend"
+              aria-label={t("feedback.scoreAria")}
+              className="feedback-range"
+              style={{ flex: 1, accentColor: "var(--color-primary)", height: 44 }}
+            />
+          </div>
           <span
             style={{
               width: 40,
               height: 40,
               borderRadius: 8,
-              background: "#ffffff",
-              border: "1px solid #dedede",
+              background: "var(--color-bg)",
+              border: "1px solid var(--color-border)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 14,
+              fontSize: "var(--step-small)",
               fontWeight: 400,
-              color: "#242424",
+              color: "var(--color-text)",
               flexShrink: 0,
             }}
           >
@@ -157,9 +172,9 @@ export default function FeedbackForm() {
       <div>
         <div
           style={{
-            fontSize: 16,
+            fontSize: "var(--step-body)",
             fontWeight: 400,
-            color: "#808080",
+            color: "var(--color-muted)",
             fontFamily: "var(--font)",
             marginBottom: 5,
           }}
@@ -174,9 +189,10 @@ export default function FeedbackForm() {
                 display: "flex",
                 alignItems: "center",
                 gap: 10,
-                fontSize: 14,
+                fontSize: "var(--step-small)",
+                minHeight: 44,
                 fontWeight: 400,
-                color: "#242424",
+                color: "var(--color-text)",
                 cursor: "pointer",
               }}
             >
@@ -186,7 +202,7 @@ export default function FeedbackForm() {
                 value={t(key)}
                 checked={checked.has(key)}
                 onChange={() => toggle(key)}
-                style={{ width: 18, height: 18, accentColor: "#3a4f6a", flexShrink: 0 }}
+                style={{ width: 18, height: 18, accentColor: "var(--color-primary)", flexShrink: 0 }}
               />
               {t(key)}
             </label>
@@ -196,10 +212,11 @@ export default function FeedbackForm() {
               display: "flex",
               alignItems: "center",
               gap: 10,
-              fontSize: 14,
+              fontSize: "var(--step-small)",
               fontWeight: 400,
-              color: "#242424",
+              color: "var(--color-text)",
               cursor: "pointer",
+              minHeight: 44,
             }}
           >
             <input
@@ -208,7 +225,7 @@ export default function FeedbackForm() {
               value={t("feedback.other")}
               checked={otherChecked}
               onChange={() => setOtherChecked(!otherChecked)}
-              style={{ width: 18, height: 18, accentColor: "#3a4f6a", flexShrink: 0 }}
+              style={{ width: 18, height: 18, accentColor: "var(--color-primary)", flexShrink: 0 }}
             />
             {t("feedback.other")}
           </label>
@@ -231,7 +248,7 @@ export default function FeedbackForm() {
           rows={3}
           placeholder={t("feedback.messagePlaceholder")}
           aria-label={t("feedback.messageAria")}
-          style={{ ...fieldStyle, height: 96, padding: "12px 16px", resize: "vertical" }}
+          style={{ ...fieldStyle, height: 96, minHeight: 44, padding: "12px 16px", resize: "vertical" }}
         />
       </div>
 
@@ -241,25 +258,27 @@ export default function FeedbackForm() {
           type="submit"
           disabled={sending}
           style={{
-            color: "#ffffff",
-            background: "#3a4f6a",
+            color: "var(--color-bg)",
+            background: "var(--color-primary)",
             borderRadius: 8,
             border: "none",
             width: 200,
             height: 48,
-            fontSize: 14,
+            minHeight: 44,
+            fontSize: "var(--step-small)",
             fontWeight: 500,
             fontFamily: "var(--font)",
             cursor: sending ? "default" : "pointer",
             opacity: sending ? 0.6 : 1,
             transition: "background-color 0.2s ease",
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = "#2e3f55")}
-          onMouseLeave={(e) => (e.currentTarget.style.background = "#3a4f6a")}
+          onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-primary-dark)")}
+          onMouseLeave={(e) => (e.currentTarget.style.background = "var(--color-primary)")}
         >
           {t("feedback.submit")}
         </button>
       </div>
     </form>
+    </>
   );
 }

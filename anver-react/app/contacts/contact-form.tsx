@@ -49,10 +49,10 @@ export default function ContactForm() {
   const inputStyle: React.CSSProperties = {
     width: "100%",
     padding: "12px 16px",
-    background: "#f2f2f2",
+    background: "var(--color-bg-soft)",
     borderRadius: 8,
     border: "none",
-    color: "#242424",
+    color: "var(--color-text)",
     fontSize: 16,
     fontFamily: "var(--font)",
   };
@@ -62,7 +62,7 @@ export default function ContactForm() {
       <div>
         <div
           style={{
-            color: "#242424",
+            color: "var(--color-text)",
             fontSize: 16,
             lineHeight: 1.55,
             marginBottom: 8,
@@ -85,13 +85,14 @@ export default function ContactForm() {
                   gap: 8,
                   padding: "10px 14px",
                   borderRadius: 8,
-                  background: active ? "rgba(92,116,148,0.10)" : "#ffffff",
-                  border: active ? "1px solid rgba(92,116,148,0.40)" : "1px solid #dedede",
+                  background: active ? "rgba(92,116,148,0.10)" : "var(--color-bg)",
+                  border: active ? "1px solid rgba(92,116,148,0.40)" : "1px solid var(--color-border)",
                   cursor: "pointer",
                   fontSize: 14,
                   fontWeight: 400,
-                  color: "#242424",
+                  color: "var(--color-text)",
                   fontFamily: "var(--font)",
+                  minHeight: 44,
                 }}
               >
                 {m.icon}
@@ -136,8 +137,8 @@ export default function ContactForm() {
           type="submit"
           disabled={sending}
           style={{
-            color: "#ffffff",
-            background: "#5c7494",
+            color: "var(--color-bg)",
+            background: "var(--color-accent)",
             borderRadius: 8,
             border: "none",
             fontFamily: "var(--font)",
@@ -148,8 +149,8 @@ export default function ContactForm() {
             opacity: sending ? 0.6 : 1,
             transition: "background-color 0.2s ease",
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = "#3a4f6a")}
-          onMouseLeave={(e) => (e.currentTarget.style.background = "#5c7494")}
+          onMouseEnter={(e) => (e.currentTarget.style.background = "var(--color-primary)")}
+          onMouseLeave={(e) => (e.currentTarget.style.background = "var(--color-accent)")}
         >
           {t("form.send")}
         </button>

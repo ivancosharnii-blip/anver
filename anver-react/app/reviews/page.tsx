@@ -10,28 +10,28 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ReviewsPage() {
   return (
     <div>
-      <section style={{ background: "#f2f2f2", paddingTop: 138, paddingBottom: 90 }}>
+      <section style={{ background: "var(--color-bg-soft)", paddingTop: 138, paddingBottom: 90 }}>
         <div className="container">
           <div style={{ maxWidth: 900, margin: "0 auto" }}>
             <h1
               style={{
-                fontSize: 28,
+                fontSize: "var(--step-h2)",
                 fontWeight: 700,
-                color: "#242424",
+                color: "var(--color-text)",
                 textAlign: "center",
                 marginBottom: 12,
-                fontFamily: "var(--font-nunito)",
+                fontFamily: "var(--font-display)",
               }}
             >
               Отзывы наших клиентов
             </h1>
             <p
               style={{
-                fontSize: 16,
+                fontSize: "var(--step-body)",
                 color: "#555",
                 textAlign: "center",
                 marginBottom: 40,
-                fontFamily: "var(--font-nunito)",
+                fontFamily: "var(--font)",
               }}
             >
               Мы ценим каждое мнение — это помогает нам становиться лучше

@@ -75,7 +75,7 @@ export default function ReviewsBlock({ productUid, limit }: ReviewsBlockProps) {
         .rvb-title {
           font-size: 22px; font-weight: 700; color: #242424;
           text-align: center; margin-bottom: 24px;
-          font-family: var(--font-nunito);
+          font-family: var(--font-inter);
         }
         .rvb-grid {
           display: grid;
@@ -105,7 +105,7 @@ export default function ReviewsBlock({ productUid, limit }: ReviewsBlockProps) {
         .rvb-link {
           color: #3a4f6a; font-size: 15px; font-weight: 600;
           text-decoration: underline; text-underline-offset: 3px;
-          font-family: var(--font-nunito);
+          font-family: var(--font-inter);
         }
         .rvb-link:hover { color: #2e3f55; }
       `}</style>

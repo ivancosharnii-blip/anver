@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function FeedbackPage() {
   return (
     <div>
-      <section style={{ background: "#f2f2f2", paddingTop: 138, paddingBottom: 90 }}>
+      <section style={{ background: "var(--color-bg-soft)", paddingTop: 138, paddingBottom: 90 }}>
         <div className="container">
           <div style={{ maxWidth: 757, margin: "0 auto" }}>
             <FeedbackForm />

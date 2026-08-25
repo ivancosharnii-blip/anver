@@ -143,7 +143,7 @@ export default function ContactsContent() {
       <section style={{ paddingTop: 120 }}>
         <div className="container">
           <style>{`
-            .uc-crumb:hover { color: #5c7494 !important; }
+            .uc-crumb:hover { color: var(--color-accent) !important; }
           `}</style>
           <nav aria-label={t("contacts.breadcrumbsAria")}>
             <ul
@@ -165,11 +165,13 @@ export default function ContactsContent() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 6,
-                    fontSize: 12,
+                    fontSize: "var(--step-small)",
                     fontFamily: "var(--font)",
                     fontWeight: 400,
-                    color: "#242424",
+                    color: "var(--color-text)",
                     transition: "color 0.3s ease-in-out",
+                    minHeight: 44,
+                    padding: "10px 0",
                   }}
                 >
                   <svg
@@ -199,7 +201,7 @@ export default function ContactsContent() {
                 </Link>
                 <span
                   aria-hidden="true"
-                  style={{ fontSize: 12, fontFamily: "var(--font)", color: "#858585" }}
+                  style={{ fontSize: "var(--step-small)", fontFamily: "var(--font)", color: "var(--color-muted)" }}
                 >
                   /
                 </span>
@@ -207,10 +209,10 @@ export default function ContactsContent() {
               <li>
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: "var(--step-small)",
                     fontFamily: "var(--font)",
                     fontWeight: 500,
-                    color: "#5c7494",
+                    color: "var(--color-accent)",
                   }}
                 >
                   {t("nav.contacts")}
@@ -224,9 +226,7 @@ export default function ContactsContent() {
       {/* Заголовок «Контакты» (rec1409471481) */}
       <section style={{ paddingTop: 15 }}>
         <div className="container">
-          <h1 className="h-section" style={{ fontSize: 36, color: "#000000" }}>
-            {t("nav.contacts")}
-          </h1>
+          <h1 className="h-section">{t("nav.contacts")}</h1>
         </div>
       </section>
 
@@ -244,25 +244,25 @@ export default function ContactsContent() {
             <div>
               <div
                 style={{
-                  fontSize: 20,
-                  color: "#242424",
-                  fontFamily: "var(--font)",
+                  fontSize: "var(--step-h3)",
+                  color: "var(--color-text)",
+                  fontFamily: "var(--font-display)",
                   lineHeight: 1.55,
                   marginBottom: 16,
                 }}
               >
-                <span style={{ fontSize: 14, color: "#808080" }}>{t("contacts.phoneLabel")}</span>
+                <span style={{ fontSize: "var(--step-body)", color: "var(--color-muted)" }}>{t("contacts.phoneLabel")}</span>
                 <br />
                 +373 794 76 327
                 <br />
-                <span style={{ fontSize: 14, color: "#808080" }}>{t("contacts.emailLabel")}</span>
+                <span style={{ fontSize: "var(--step-body)", color: "var(--color-muted)" }}>{t("contacts.emailLabel")}</span>
                 <br />
                 anvertextil@gmail.com
               </div>
               <div
                 style={{
-                  fontSize: 16,
-                  color: "#808080",
+                  fontSize: "var(--step-body)",
+                  color: "var(--color-muted)",
                   fontFamily: "var(--font)",
                   marginBottom: 24,
                 }}
@@ -281,7 +281,16 @@ export default function ContactsContent() {
                       target="_blank"
                       rel="nofollow"
                       aria-label={link.label}
-                      style={{ display: "block" }}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: 44,
+                        height: 44,
+                        minWidth: 44,
+                        minHeight: 44,
+                        padding: 8,
+                      }}
                     >
                       {link.icon}
                     </a>
@@ -301,16 +310,16 @@ export default function ContactsContent() {
       <section style={{ paddingTop: 120 }}>
         <div className="container">
           <style>{`
-            .pol-intro { font-size: 16px; }
-            @media screen and (max-width: 479px) { .pol-intro { font-size: 12px; } }
+            .pol-intro { font-size: var(--step-body); }
+            @media screen and (max-width: 479px) { .pol-intro { font-size: var(--step-small); } }
           `}</style>
           <h2
             style={{
-              fontSize: 24,
+              fontSize: "var(--step-h3)",
               fontWeight: 500,
-              color: "#000000",
-              fontFamily: "var(--font)",
-              lineHeight: 1.55,
+              color: "var(--color-text)",
+              fontFamily: "var(--font-display)",
+              lineHeight: 1.2,
               marginBottom: 12,
             }}
           >
@@ -320,10 +329,10 @@ export default function ContactsContent() {
             className="pol-intro"
             style={{
               fontWeight: 500,
-              color: "#808080",
+              color: "var(--color-text-soft)",
               fontFamily: "var(--font)",
-              lineHeight: 1.55,
-              maxWidth: 960,
+              lineHeight: 1.65,
+              maxWidth: "62ch",
               margin: 0,
             }}
             dangerouslySetInnerHTML={{ __html: t("contacts.returnsPolicyIntro") }}
@@ -343,11 +352,11 @@ export default function ContactsContent() {
         <div className="container">
           <h2
             style={{
-              fontSize: 24,
+              fontSize: "var(--step-h3)",
               fontWeight: 500,
-              color: "#000000",
-              fontFamily: "var(--font)",
-              lineHeight: 1.55,
+              color: "var(--color-text)",
+              fontFamily: "var(--font-display)",
+              lineHeight: 1.2,
               marginBottom: 0,
             }}
           >

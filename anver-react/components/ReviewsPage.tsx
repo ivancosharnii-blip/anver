@@ -100,63 +100,66 @@ export default function ReviewsPageClient() {
       <style>{`
         .rv-list { display: grid; gap: 20px; margin-bottom: 60px; }
         .rv-card {
-          background: #fff; border-radius: 12px; padding: 24px;
+          background: var(--color-bg); border-radius: 12px; padding: 24px;
           box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
         .rv-card-header {
           display: flex; align-items: center; justify-content: space-between;
           margin-bottom: 10px; gap: 12px; flex-wrap: wrap;
         }
-        .rv-name { font-weight: 700; font-size: 16px; color: #242424; }
-        .rv-city { font-size: 14px; color: #888; }
+        .rv-name { font-weight: 700; font-size: var(--step-body); color: var(--color-text); }
+        .rv-city { font-size: var(--step-small); color: #888; }
         .rv-stars { font-size: 18px; color: #f5a623; letter-spacing: 2px; }
-        .rv-date { font-size: 13px; color: #aaa; }
+        .rv-date { font-size: var(--step-small); color: #aaa; }
         .rv-text {
-          font-size: 15px; line-height: 1.6; color: #333;
+          font-size: var(--step-body); line-height: 1.6; color: #333;
           white-space: pre-wrap;
         }
         .rv-empty {
           text-align: center; padding: 48px 16px; color: #888;
-          font-size: 16px;
+          font-size: var(--step-body);
         }
         .rv-loading {
           text-align: center; padding: 48px 16px; color: #888;
+          font-size: var(--step-body);
         }
 
         .rv-form-wrap {
-          background: #fff; border-radius: 12px; padding: 32px;
+          background: var(--color-bg); border-radius: 12px; padding: 32px;
           box-shadow: 0 2px 12px rgba(0,0,0,0.06);
           max-width: 600px; margin: 0 auto;
         }
         .rv-form-title {
-          font-size: 20px; font-weight: 700; color: #242424;
+          font-size: var(--step-h3); font-weight: 700; color: var(--color-text);
+          font-family: var(--font-display);
           text-align: center; margin-bottom: 24px;
         }
         .rv-field { margin-bottom: 18px; }
         .rv-label {
-          display: block; font-size: 14px; font-weight: 600;
+          display: block; font-size: var(--step-small); font-weight: 600;
           color: #555; margin-bottom: 6px;
         }
         .rv-input {
           width: 100%; box-sizing: border-box;
-          padding: 12px 14px; border: 1px solid #dedede;
+          padding: 12px 14px; border: 1px solid var(--color-border);
           border-radius: 8px; background: #fafafa;
-          font-size: 15px; color: #242424;
-          font-family: var(--font-nunito);
+          font-size: var(--step-small); color: var(--color-text);
+          font-family: var(--font);
+          min-height: 44px;
         }
         .rv-input:focus {
-          outline: none; border-color: #3a4f6a;
+          outline: none; border-color: var(--color-primary);
           box-shadow: 0 0 0 2px rgba(58,79,106,0.12);
         }
         .rv-textarea {
           width: 100%; box-sizing: border-box;
-          padding: 12px 14px; border: 1px solid #dedede;
+          padding: 12px 14px; border: 1px solid var(--color-border);
           border-radius: 8px; background: #fafafa;
-          font-size: 15px; color: #242424; resize: vertical;
-          min-height: 100px; font-family: var(--font-nunito);
+          font-size: var(--step-small); color: var(--color-text); resize: vertical;
+          min-height: 100px; font-family: var(--font);
         }
         .rv-textarea:focus {
-          outline: none; border-color: #3a4f6a;
+          outline: none; border-color: var(--color-primary);
           box-shadow: 0 0 0 2px rgba(58,79,106,0.12);
         }
         .rv-stars-input {
@@ -165,26 +168,28 @@ export default function ReviewsPageClient() {
         }
         .rv-star-btn {
           background: none; border: none; cursor: pointer;
-          font-size: 28px; line-height: 1; padding: 0; color: #ddd;
+          font-size: var(--step-h3); line-height: 1; padding: 0; color: #ddd;
           transition: color 0.15s;
+          min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
         }
         .rv-star-btn.active,
         .rv-star-btn:hover,
         .rv-star-btn:hover ~ .rv-star-btn { color: #f5a623; }
-        .rv-error { color: #c0392b; font-size: 14px; margin-bottom: 12px; text-align: center; }
+        .rv-error { color: var(--color-error); font-size: var(--step-small); margin-bottom: 12px; text-align: center; }
         .rv-btn {
           width: 100%; padding: 14px; border-radius: 8px; border: none;
-          background: #3a4f6a; color: #fff; font-size: 16px;
+          background: var(--color-primary); color: var(--color-bg); font-size: var(--step-body);
           font-weight: 600; cursor: pointer;
-          font-family: var(--font-nunito);
+          font-family: var(--font);
           transition: background-color 0.2s;
+          min-height: 44px;
         }
-        .rv-btn:hover { background: #2e3f55; }
+        .rv-btn:hover { background: var(--color-primary-dark); }
         .rv-btn:disabled { opacity: 0.6; cursor: default; }
         .rv-sent {
-          text-align: center; padding: 32px; color: #555; font-size: 16px;
+          text-align: center; padding: 32px; color: #555; font-size: var(--step-body);
         }
-        .rv-sent-icon { font-size: 48px; margin-bottom: 12px; }
+        .rv-sent-icon { font-size: var(--step-h2); font-family: var(--font-display); margin-bottom: 12px; }
       `}</style>
 
       {/* Список отзывов */}

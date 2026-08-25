@@ -23,9 +23,9 @@ function OrderIdLine() {
   return (
     <p
       style={{
-        fontSize: 16,
+        fontSize: "var(--step-body)",
         fontWeight: 600,
-        color: "#3a4f6a",
+        color: "var(--color-primary)",
         fontFamily: "var(--font)",
         margin: "0 0 24px",
       }}
@@ -57,15 +57,6 @@ export default function SuccessContent() {
         />
       ),
     },
-    {
-      title: t("success.care.stripeTitle"),
-      content: (
-        <ul
-          style={{ paddingLeft: 20, margin: 0 }}
-          dangerouslySetInnerHTML={{ __html: t("success.care.stripeList") }}
-        />
-      ),
-    },
   ];
 
   return (
@@ -74,19 +65,16 @@ export default function SuccessContent() {
       <section style={{ paddingTop: 120, paddingBottom: 0 }}>
         <div className="container">
           <div style={{ maxWidth: 840 }}>
-            <h1
-              className="h-section"
-              style={{ fontSize: 36, color: "#242424", marginBottom: 20 }}
-            >
+            <h1 className="h-section" style={{ marginBottom: 20 }}>
               {t("success.title")}
             </h1>
             <p
               style={{
-                fontSize: 16,
+                fontSize: "var(--step-body)",
                 fontWeight: 400,
-                color: "#242424",
+                color: "var(--color-text-soft)",
                 fontFamily: "var(--font)",
-                lineHeight: 1.55,
+                lineHeight: 1.65,
                 marginBottom: 24,
               }}
             >
@@ -97,7 +85,7 @@ export default function SuccessContent() {
               <OrderIdLine />
             </Suspense>
 
-            <div style={{ marginBottom: 32 }}>
+            <div style={{ marginBottom: 32, fontSize: "var(--step-body)", lineHeight: 1.65 }}>
               <p style={{ margin: 0 }}>
                 <span style={{ fontWeight: 500 }}>{t("success.nextTitle")}</span>
               </p>
@@ -107,16 +95,20 @@ export default function SuccessContent() {
               </ol>
             </div>
 
-            <div>
+            <div style={{ fontSize: "var(--step-body)", lineHeight: 1.65 }}>
               <p style={{ margin: 0 }}>
                 <span style={{ fontWeight: 500 }}>{t("success.fixTitle")}</span>
               </p>
               <p style={{ margin: 0 }}>{t("success.fixText")}</p>
-              <p style={{ margin: 0 }}>
+              <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                 {t("success.phoneLabel")}{" "}
                 <a
                   href="tel:+37379476327"
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    minHeight: 44,
+                    padding: "10px 0",
                     borderBottom: "1px solid rgb(36, 36, 36)",
                     boxShadow: "none",
                     textDecoration: "none",
@@ -135,11 +127,11 @@ export default function SuccessContent() {
         <div className="container">
           <h2
             style={{
-              fontSize: 24,
+              fontSize: "var(--step-h3)",
               fontWeight: 500,
-              color: "#000000",
-              fontFamily: "var(--font)",
-              lineHeight: 1.55,
+              color: "var(--color-text)",
+              fontFamily: "var(--font-display)",
+              lineHeight: 1.2,
               marginBottom: 0,
             }}
           >
