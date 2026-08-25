@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_COOKIE, hashAdmin } from "@/lib/admin-auth";
+import { checkAdmin } from "@/lib/admin-auth";
+
+// Проверка токена использует ADMIN_SESSION_SECRET (см. lib/admin-auth.ts).
 
 /**
  * Защита админки: /admin/* (кроме /admin/login) и /api/admin/*.
- * Cookie anver_admin должен совпадать с SHA-256(ADMIN_PASSWORD + соль).
+ * Cookie anver_admin проверяется как подписанный токен (HMAC, 7 дней).
  */
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -16,12 +18,7 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith("/admin") && !pathname.startsWith("/admin/login");
   if (!isAdminApi && !isAdminPage) return NextResponse.next();
 
-  const expected = process.env.ADMIN_PASSWORD;
-  const cookie = req.cookies.get(ADMIN_COOKIE)?.value;
-  const ok =
-    Boolean(expected) &&
-    Boolean(cookie) &&
-    cookie === (await hashAdmin(expected ?? ""));
+  const ok = await checkAdmin(req);
 
   if (ok) return NextResponse.next();
 
