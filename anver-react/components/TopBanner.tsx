@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // Оригинал: rec1480778381 (Tilda t396).
-// Полоса 36px, видимый фон #914128 (артборд #b15c2a перекрыт полноширинной фигурой #914128).
+// Полоса 36px, видимый фон var(--color-brand-dark) (артборд var(--color-brand) перекрыт полноширинной фигурой var(--color-brand-dark)).
 // Слева текст «ОСЕННИЕ СКИДКИ | СКИДКИ До 20%» (12px, uppercase, letter-spacing 2px, weight 500),
 // справа — живой счётчик в «пилюле» (border #783621, radius 8, bg rgba(0,0,0,0.1), 14px/600).
 // Счётчик подтверждён JS rec1480418391: дедлайн 2025-11-08 23:59:59, дни без паддинга,
@@ -50,12 +50,12 @@ export default function TopBanner() {
     <div className="anver-tb">
       <style>{`
         .anver-tb {
-          background: #914128;
+          background: var(--color-brand-dark);
           height: 36px;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #fff;
+          color: var(--color-bg);
         }
         .anver-tb__row {
           display: flex;
@@ -64,7 +64,7 @@ export default function TopBanner() {
           gap: 20px;
         }
         .anver-tb__text {
-          font-size: 12px;
+          font-size: var(--step-small);
           letter-spacing: 2px;
           text-transform: uppercase;
           font-weight: 500;
@@ -83,13 +83,13 @@ export default function TopBanner() {
           display: inline-flex;
           align-items: baseline;
           gap: 4px;
-          font-size: 14px;
+          font-size: var(--step-small);
           font-weight: 600;
           line-height: 1.55;
         }
         @media (max-width: 639px) {
           .anver-tb__text {
-            font-size: 10px;
+            font-size: var(--step-small);
           }
         }
         @media (max-width: 479px) {
@@ -101,7 +101,7 @@ export default function TopBanner() {
             gap: 4px;
           }
           .anver-tb__unit {
-            font-size: 12px;
+            font-size: var(--step-small);
           }
         }
       `}</style>

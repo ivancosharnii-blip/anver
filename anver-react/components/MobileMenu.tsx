@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -24,11 +25,6 @@ const HOME_FABRICS = [
     key: "nav.sateen",
     href: "/#bedding-sateen",
     image: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3461-6233-4637-a661-663661326437/10_4.jpg",
-  },
-  {
-    key: "nav.stripe",
-    href: "/#bedding-stripe",
-    image: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3461-3032-4061-a334-313433636439/7_2.jpg",
   },
 ];
 
@@ -93,8 +89,8 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           left: 0;
           bottom: 0;
           width: 100%;
-          max-width: 480px;
-          background: #fff;
+          max-width: min(480px, 100vw);
+          background: var(--color-bg);
           display: flex;
           flex-direction: column;
           transform: translateX(-100%);
@@ -117,33 +113,40 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           gap: 10px;
         }
         .anver-mm__pill {
-          height: 32px;
+          min-height: 44px;
+          height: 44px;
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
-          background: #f2f2f2;
+          background: var(--color-bg-soft);
           border-radius: 8px;
           padding: 0 12px;
           white-space: nowrap;
-          font-size: 14px;
-          color: #242424;
+          font-size: var(--step-small);
+          color: var(--color-text);
         }
         .anver-mm__cart {
           position: relative;
           display: flex;
           align-items: center;
+          justify-content: center;
           padding: 0 12px;
           cursor: pointer;
+          min-height: 44px;
+          min-width: 44px;
         }
         .anver-mm__count {
-          font-size: 14px;
-          color: #242424;
+          font-size: var(--step-small);
+          color: var(--color-text);
           line-height: 1;
         }
         .anver-mm__close {
           display: flex;
           align-items: center;
+          justify-content: center;
+          min-width: 44px;
+          min-height: 44px;
           padding: 4px;
         }
         .anver-mm__nav {
@@ -152,7 +155,7 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           padding: 8px 0;
         }
         .anver-mm__item {
-          border-bottom: 1px solid #f2f2f2;
+          border-bottom: 1px solid var(--color-bg-soft);
           padding: 0 20px;
         }
         .anver-mm__accent {
@@ -167,22 +170,29 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           align-items: center;
           justify-content: space-between;
           padding: 12px 0;
-          font-size: 16px;
+          font-size: var(--step-body);
           font-weight: 600;
-          color: #242424;
+          color: var(--color-text);
+          font-family: var(--font-display);
           cursor: pointer;
+          min-height: 44px;
         }
         .anver-mm__soon {
-          display: block;
+          display: flex;
+          align-items: center;
           padding: 12px 0;
-          font-size: 16px;
+          font-size: var(--step-body);
+          font-family: var(--font-display);
           opacity: 0.5;
+          min-height: 44px;
         }
         .anver-mm__link {
-          display: block;
+          display: flex;
+          align-items: center;
           padding: 12px 0;
-          font-size: 16px;
-          color: #242424;
+          font-size: var(--step-body);
+          color: var(--color-text);
+          min-height: 44px;
         }
         .anver-mm__sub {
           list-style: none;
@@ -195,8 +205,10 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           display: flex;
           align-items: center;
           gap: 12px;
-          font-size: 14px;
-          color: #242424;
+          font-size: var(--step-small);
+          color: var(--color-text);
+          min-height: 44px;
+          padding: 8px 0;
         }
         .anver-mm__sub img {
           width: 44px;
@@ -218,13 +230,14 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           justify-content: center;
           margin: 14px 0 18px;
           padding: 13px 24px;
-          background: #000000;
-          color: #ffffff;
-          font-size: 14px;
+          background: var(--color-ink);
+          color: var(--color-bg);
+          font-size: var(--step-small);
           font-weight: 500;
           line-height: 1.55;
           border-radius: 30px;
           cursor: default;
+          min-height: 44px;
         }
         .anver-mm__bottom {
           padding: 20px;
@@ -234,12 +247,14 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           gap: 14px;
         }
         .anver-mm__phone {
-          display: flex;
+          display: inline-flex;
           align-items: center;
           gap: 12px;
           font-size: 18px;
           font-weight: 700;
-          color: #242424;
+          color: var(--color-text);
+          min-height: 44px;
+          padding: 8px 0;
         }
         .anver-mm__socials {
           display: flex;
@@ -249,16 +264,18 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 40px;
-          height: 40px;
+          width: 44px;
+          height: 44px;
+          min-width: 44px;
+          min-height: 44px;
           border-radius: 50%;
-          background: #f2f2f2;
-          color: #242424;
+          background: var(--color-bg-soft);
+          color: var(--color-text);
           transition: background-color 0.2s ease, color 0.2s ease;
         }
         .anver-mm__socials a:hover {
-          background: #e9eef4;
-          color: #3a4f6a;
+          background: var(--color-accent-light);
+          color: var(--color-primary);
         }
       `}</style>
 
@@ -278,10 +295,15 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
                   border: "none",
                   background: "none",
                   fontFamily: "inherit",
-                  fontSize: 14,
+                  fontSize: "var(--step-small)",
                   lineHeight: 1,
-                  padding: 0,
-                  color: "#242424",
+                  padding: "12px 8px",
+                  minHeight: 44,
+                  minWidth: 44,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "var(--color-text)",
                 }}
               >
                 {lang === "ru" ? "RO" : "RU"}
@@ -331,7 +353,13 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
                   ? HOME_FABRICS.map((category) => (
                       <li key={category.href}>
                         <Link href={category.href} onClick={onClose}>
-                          <img src={category.image} alt={t(category.key)} />
+                          <Image
+                            src={category.image}
+                            alt={t(category.key)}
+                            width={44}
+                            height={44}
+                            style={{ objectFit: "cover", borderRadius: 6 }}
+                          />
                           <span>{t(category.key)}</span>
                         </Link>
                       </li>
@@ -359,13 +387,6 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
             <div className="anver-mm__accent" />
             <Link href="/contacts" className="anver-mm__link" onClick={onClose}>
               {t("nav.contacts")}
-            </Link>
-          </div>
-
-          <div className="anver-mm__item">
-            <div className="anver-mm__accent" />
-            <Link href="/reviews" className="anver-mm__link" onClick={onClose}>
-              {t("nav.reviews")}
             </Link>
           </div>
 
@@ -402,16 +423,7 @@ export default function MobileMenu({ open = false, onClose = () => {} }: MobileM
 
 function CartIcon() {
   return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#242424"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: "var(--color-text)" }}>
       <path d="M6 6h15l-1.5 9h-12L5 3H2" />
       <circle cx="9" cy="20" r="1.4" />
       <circle cx="17" cy="20" r="1.4" />
@@ -421,16 +433,7 @@ function CartIcon() {
 
 function LangIcon() {
   return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#242424"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      style={{ opacity: 0.5 }}
-    >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="1.6" strokeLinecap="round" style={{opacity: 0.5, stroke: "var(--color-text)"}}>
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18" />
       <path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
@@ -448,15 +451,7 @@ function CallIcon() {
 
 function CloseIcon() {
   return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#242424"
-      strokeWidth="2"
-      strokeLinecap="round"
-    >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" style={{ stroke: "var(--color-text)" }}>
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
@@ -465,16 +460,7 @@ function CloseIcon() {
 function ChevronIcon({ open }: { open: boolean }) {
   return (
     <span className="anver-mm__chev" data-open={open}>
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#242424"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: "var(--color-text)" }}>
         <path d="M6 9l6 6 6-6" />
       </svg>
     </span>

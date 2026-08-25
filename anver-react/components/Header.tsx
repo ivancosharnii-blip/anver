@@ -5,13 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
-import TopBanner from "./TopBanner";
 import MobileMenu from "./MobileMenu";
 
 // Оригинал главной: rec1480769801 (тёмная шапка поверх hero) + rec1497155991 (белая, фикс. при скролле).
 // Меню главной: «Постельное белье • Кухня (скоро) • Контакты» — БЕЗ «Подарок» и «Распродажа».
 // На каталог-страницах (rec1386247761): «Постель • Кухня (скоро) • Подарок • Распродажа (+до -50%) • Контакты».
-// Правые «пилюли»: корзина и язык — #f2f2f2, radius 8, высота 32px (rec1497155991).
+// Правые «пилюли»: корзина и язык — var(--color-bg-soft), radius 8, высота 32px (rec1497155991).
 
 // Блок рейтинга rec1506370021 перенесён в components/HomePage.tsx — под hero-секцию главной
 // (по просьбе: надпись «800 довольных клиентов» не должна висеть над шапкой).
@@ -26,8 +25,6 @@ export default function Header() {
 
   return (
     <>
-      <TopBanner />
-
       <header className="anver-hd">
         <style>{`
           .anver-hd {
@@ -58,20 +55,23 @@ export default function Header() {
             display: flex;
             align-items: center;
             gap: 0;
-            font-size: 14px;
+            font-size: var(--step-small);
           }
           .anver-hd__nav a,
           .anver-hd__nav span {
-            color: #242424;
+            color: var(--color-text);
             font-weight: 500;
             line-height: 1.55;
             border-radius: 30px;
-            padding: 6px 14px;
+            padding: 10px 14px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
             transition: background-color 0.2s ease, color 0.2s ease;
           }
           .anver-hd__nav a:hover {
-            background: #f2f2f2;
-            color: #242424;
+            background: var(--color-bg-soft);
+            color: var(--color-text);
           }
           .anver-hd__soon {
             opacity: 0.6;
@@ -85,10 +85,10 @@ export default function Header() {
             margin-left: 2px;
             padding: 2px 8px;
             border-radius: 100px;
-            font-size: 10px;
+            font-size: var(--step-small);
             font-weight: 400;
             line-height: 1.55;
-            color: #808080;
+            color: var(--color-muted);
             white-space: nowrap;
           }
           .anver-hd__actions {
@@ -98,19 +98,20 @@ export default function Header() {
             flex-shrink: 0;
           }
           .anver-hd__pill {
-            height: 32px;
+            min-height: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: #f2f2f2;
+            background: var(--color-bg-soft);
             border-radius: 8px;
             padding: 0 12px;
             white-space: nowrap;
           }
           .anver-hd__lang {
-            font-size: 14px;
-            color: #242424;
+            font-size: var(--step-small);
+            color: var(--color-text);
             opacity: 0.5;
             line-height: 1;
           }
@@ -122,15 +123,20 @@ export default function Header() {
             display: flex;
             align-items: center;
             padding: 0 12px;
+            min-height: 44px;
+            min-width: 44px;
           }
           .anver-hd__count {
-            font-size: 14px;
-            color: #242424;
+            font-size: var(--step-small);
+            color: var(--color-text);
             line-height: 1;
           }
           .anver-hd__burger {
             display: none;
             align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
             padding: 4px;
             margin-left: 2px;
           }
@@ -157,6 +163,7 @@ export default function Header() {
             href="/"
             className="anver-hd__brand"
             aria-label="Anver"
+            style={{ minHeight: 44, padding: "10px 0", display: "inline-flex", alignItems: "center" }}
             onClick={(e) => {
               // Уже на главной — просто прокрутить вверх к началу страницы.
               if (pathname === "/") {
@@ -185,14 +192,12 @@ export default function Header() {
               <>
                 <Link href="/#bedding">{t("nav.beddingHome")}</Link>
                 <Link href="/kitchen">{t("nav.kitchen")}</Link>
-                <Link href="/reviews">{t("nav.reviews")}</Link>
                 <Link href="/contacts">{t("nav.contacts")}</Link>
               </>
             ) : (
               <>
                 <Link href="/#bedding">{t("nav.bedding")}</Link>
                 <Link href="/kitchen">{t("nav.kitchen")}</Link>
-                <Link href="/reviews">{t("nav.reviews")}</Link>
                 <Link href="/contacts">{t("nav.contacts")}</Link>
               </>
             )}
@@ -211,10 +216,15 @@ export default function Header() {
                     border: "none",
                     background: "none",
                     fontFamily: "inherit",
-                    fontSize: 14,
+                    fontSize: "var(--step-small)",
                     lineHeight: 1,
-                    padding: 0,
-                    color: "#242424",
+                    padding: "12px 8px",
+                    minHeight: 44,
+                    minWidth: 44,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--color-text)",
                   }}
                 >
                   {lang === "ru" ? "RO" : "RU"}
@@ -256,10 +266,10 @@ function CartIcon() {
       height="15"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#242424"
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
+      style={{ stroke: "var(--color-text)" }}
     >
       <path d="M6 6h15l-1.5 9h-12L5 3H2" />
       <circle cx="9" cy="20" r="1.4" />
@@ -275,10 +285,9 @@ function LangIcon() {
       height="16"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#242424"
       strokeWidth="1.6"
       strokeLinecap="round"
-      style={{ opacity: 0.5 }}
+      style={{ opacity: 0.5, stroke: "var(--color-text)" }}
     >
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18" />
@@ -294,9 +303,9 @@ function BurgerIcon() {
       height="24"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#242424"
       strokeWidth="2"
       strokeLinecap="round"
+      style={{ stroke: "var(--color-text)" }}
     >
       <path d="M4 6h16M4 12h16M4 18h16" />
     </svg>

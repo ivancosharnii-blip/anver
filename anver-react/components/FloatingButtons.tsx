@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { CONTACTS } from "@/lib/site";
+import { useCart } from "@/context/CartContext";
 
-// Оригинал: t898 (rec1460420401). Главная кнопка — круг 60px #3a4f6a с Call_Icon_White.svg,
+// Оригинал: t898 (rec1460420401). Главная кнопка — круг 60px var(--color-primary) с Call_Icon_White.svg,
 // bottom 50px / right 65px. При открытии фон становится белым, показывается крестик.
 // Вверх выезжают 3 круга 50px: Phone (чёрный), Telegram (#1d98dc), WhatsApp (белый круг + #27D061).
-// Подсказки «Phone/Telegram/WhatsApp» — только при наведении (белая, текст #808080).
+// Подсказки «Phone/Telegram/WhatsApp» — только при наведении (белая, текст var(--color-muted)).
 
 const BUTTONS = [
   { key: "phone", label: "Phone", href: CONTACTS.phoneLink },
@@ -49,7 +50,7 @@ function Icon({ name, size = 50 }: { name: string; size?: number }) {
       return (
         <svg width={size} height={size} viewBox="0 0 50 50" aria-hidden="true">
           <path d={WA_CIRCLE_D} fill="#27D061" />
-          <path d={WA_TUBE_D} fill="#fff" />
+          <path d={WA_TUBE_D} style={{ fill: "var(--color-bg)" }} />
         </svg>
       );
     default:
@@ -59,6 +60,7 @@ function Icon({ name, size = 50 }: { name: string; size?: number }) {
 
 export default function FloatingButtons() {
   const [open, setOpen] = useState(false);
+  const { isOpen: cartOpen } = useCart();
 
   return (
     <>
@@ -67,8 +69,8 @@ export default function FloatingButtons() {
           width: 60px;
           height: 60px;
           border-radius: 50%;
-          background: #3a4f6a;
-          color: #fff;
+          background: var(--color-primary);
+          color: var(--color-bg);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -78,7 +80,7 @@ export default function FloatingButtons() {
           overflow: hidden;
         }
         .fb-main:hover { box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.4); }
-        .fb-main[data-open="true"] { background: #fff !important; }
+        .fb-main[data-open="true"] { background: var(--color-bg) !important; }
         .fb-main__bg {
           position: absolute;
           inset: 0;
@@ -94,7 +96,7 @@ export default function FloatingButtons() {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #242424;
+          color: var(--color-text);
           opacity: 0;
           visibility: hidden;
           transform: scale(0.1);
@@ -144,8 +146,8 @@ export default function FloatingButtons() {
           padding: 9px 13px;
           font-size: 15px;
           border-radius: 3px;
-          background: #ffffff;
-          color: #808080;
+          background: var(--color-bg);
+          color: var(--color-muted);
           opacity: 0;
           visibility: hidden;
           pointer-events: none;
@@ -161,7 +163,7 @@ export default function FloatingButtons() {
           top: 50%;
           right: -20px;
           transform: translateY(-50%);
-          border-left-color: #ffffff;
+          border-left-color: var(--color-bg);
         }
         .fb-item:hover .fb-item__tip { opacity: 1; visibility: visible; }
         .fb-svg-bg {
@@ -170,7 +172,7 @@ export default function FloatingButtons() {
           left: 50%;
           transform: translate(-50%, -50%);
           z-index: -1;
-          background-color: #fff;
+          background-color: var(--color-bg);
           border-radius: 50%;
           width: 40px;
           height: 40px;
@@ -184,6 +186,9 @@ export default function FloatingButtons() {
           right: 65,
           zIndex: 100000,
           pointerEvents: "none",
+          // Пока открыта корзина — скрываем, чтобы кружок не перекрывал
+          // итог/прогресс-бар оформления заказа (кнопки там не нужны).
+          display: cartOpen ? "none" : "block",
         }}
       >
         <div className="fb-list" data-open={open}>
