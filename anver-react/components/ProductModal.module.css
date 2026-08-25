@@ -15,7 +15,7 @@
   max-width: 900px;
   max-height: 90vh;
   overflow-y: auto;
-  background: #fff;
+  background: var(--color-bg);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 20px 60px rgba(36, 36, 36, 0.15);
@@ -44,6 +44,7 @@
 }
 
 .mainImage {
+  position: relative;
   aspect-ratio: 1 / 1;
   border-radius: 8px;
   overflow: hidden;
@@ -73,7 +74,7 @@
 }
 
 .thumbActive {
-  border-color: var(--color-accent, #5c7494);
+  border-color: var(--color-accent);
 }
 
 .thumb img {
@@ -91,7 +92,7 @@
 .title {
   font-size: 24px;
   font-weight: 500;
-  color: var(--color-text, #242424);
+  color: var(--color-text);
 }
 
 .priceRow {
@@ -103,19 +104,19 @@
 .price {
   font-size: 20px;
   font-weight: 600;
-  color: var(--color-text, #242424);
+  color: var(--color-text);
 }
 
 .priceOld {
   font-size: 16px;
-  color: #5c7494;
+  color: var(--color-accent);
   text-decoration: line-through;
 }
 
 .badge {
   align-self: flex-start;
-  background: var(--color-mark, #ced9e7);
-  color: var(--color-mark-text, #3a4f6a);
+  background: var(--color-mark);
+  color: var(--color-mark-text);
   font-size: 12px;
   border-radius: 4px;
   padding: 4px 8px;
@@ -124,7 +125,7 @@
 .text {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--color-text, #242424);
+  color: var(--color-text);
 }
 
 .option {
@@ -136,7 +137,7 @@
 .optionLabel {
   font-size: 14px;
   font-weight: 500;
-  color: var(--color-text, #242424);
+  color: var(--color-text);
 }
 
 .optionValues {
@@ -159,19 +160,19 @@
   align-items: center;
   gap: 6px;
   padding: 6px;
-  border: 1px solid var(--color-border, #dedede);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-bg);
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .colorCard:hover {
-  border-color: var(--color-accent, #5c7494);
+  border-color: var(--color-accent);
 }
 
 .colorCardActive {
-  border-color: var(--color-accent, #5c7494);
+  border-color: var(--color-accent);
   box-shadow: 0 0 0 2px rgba(92, 116, 148, 0.25);
 }
 
@@ -180,14 +181,14 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 5px;
-  background: var(--color-bg-soft, #f2f2f2);
+  background: var(--color-bg-soft);
 }
 
 .colorCardName {
   font-size: 11px;
   line-height: 1.2;
   text-align: center;
-  color: var(--color-text, #242424);
+  color: var(--color-text);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -196,20 +197,35 @@
 
 .colorBtn {
   padding: 8px 12px;
-  border: 1px solid var(--color-border, #dedede);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-bg);
   font-size: 13px;
-  color: var(--color-text, #242424);
+  color: var(--color-text);
 }
 
 .colorBtnActive {
-  border-color: var(--color-accent, #5c7494);
-  background: var(--color-accent-light, #e9eef4);
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
 }
 
 .addBtn {
   width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+/* «Добавлено ✓» — зелёный успех после клика */
+.addBtn.added {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.addBtn.added:active {
+  transform: scale(0.97);
 }
 
 @media (max-width: 768px) {
