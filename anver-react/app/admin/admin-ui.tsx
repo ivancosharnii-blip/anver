@@ -45,7 +45,7 @@ export function Modal({
           padding: 20px;
         }
         .adm-modal {
-          background: #fff; border-radius: 10px;
+          background: var(--color-bg); border-radius: 10px;
           width: 100%; max-width: 440px; max-height: 90vh; overflow: auto;
           box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
         }
@@ -53,24 +53,24 @@ export function Modal({
         .adm-modal-head {
           display: flex; align-items: center; justify-content: space-between;
           padding: 14px 20px; border-bottom: 1px solid #eee;
-          position: sticky; top: 0; background: #fff; z-index: 1;
+          position: sticky; top: 0; background: var(--color-bg); z-index: 1;
         }
-        .adm-modal-title { margin: 0; font-size: 16px; font-weight: 700; color: #3a4f6a; }
+        .adm-modal-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--color-primary); }
         .adm-modal-close {
           background: none; border: none; cursor: pointer;
           font-size: 26px; line-height: 1; color: #777; padding: 0 2px;
         }
-        .adm-modal-close:hover { color: #242424; }
+        .adm-modal-close:hover { color: var(--color-text); }
         .adm-modal-body { padding: 20px; }
 
         .adm-toast {
           position: fixed; bottom: 20px; right: 20px; z-index: 200;
-          padding: 12px 18px; border-radius: 8px; color: #fff;
+          padding: 12px 18px; border-radius: 8px; color: var(--color-bg);
           box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
           font-size: 14px; max-width: 380px;
         }
-        .adm-toast-ok { background: #3a4f6a; }
-        .adm-toast-err { background: #c0392b; }
+        .adm-toast-ok { background: var(--color-primary); }
+        .adm-toast-err { background: var(--color-error); }
       `}</style>
     </div>
   );

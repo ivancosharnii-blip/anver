@@ -28,6 +28,10 @@ alter table public.products enable row level security;
 alter table public.products
   add column if not exists json_options jsonb not null default '[]'::jsonb;
 
+-- size_options: варианты размера с ценами (для постельного, скатертей, фартуков).
+alter table public.products
+  add column if not exists size_options jsonb not null default '[]'::jsonb;
+
 -- Витрина: аноним читает каталог.
 drop policy if exists "anon_read_products" on public.products;
 create policy "anon_read_products" on public.products

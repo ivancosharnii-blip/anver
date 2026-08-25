@@ -137,6 +137,10 @@ export async function PATCH(req: NextRequest) {
     }
   }
   if (body.mark !== undefined) patch.mark = String(body.mark).trim();
+  if (body.size_options !== undefined) {
+    if (!Array.isArray(body.size_options)) return bad("size_options должен быть массивом");
+    patch.size_options = body.size_options;
+  }
 
   if (Object.keys(patch).length === 0) return bad("Нет полей для обновления");
 

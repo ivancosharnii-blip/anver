@@ -61,6 +61,12 @@ export default function AdminPage() {
   const [editError, setEditError] = useState("");
   const [editing, setEditing] = useState(false);
 
+  // Размеры
+  const [sizeProduct, setSizeProduct] = useState<Product | null>(null);
+  const [sizeForm, setSizeForm] = useState<{ label: string; price: string }[]>([]);
+  const [sizeError, setSizeError] = useState("");
+  const [savingSize, setSavingSize] = useState(false);
+
   // Удаление фото
   const [photosProduct, setPhotosProduct] = useState<Product | null>(null);
 
@@ -77,11 +83,32 @@ export default function AdminPage() {
     created_at: string;
   };
 
+  // Заказ из таблицы public.orders
+  type Order = {
+    id: string;
+    created_at: string;
+    name: string;
+    contact: string;
+    method: string | null;
+    message: string | null;
+    address: string | null;
+    payment: string | null;
+    delivery: string | null;
+    total: number | null;
+    currency: string | null;
+    lang: string | null;
+    items: { uid: number | string; title: string; qty: number; price: number; options?: { color?: string; size?: string } | null }[] | null;
+  };
+
   const [pendingReviews, setPendingReviews] = useState<Review[] | null>(null);
   const [reviewsLoading, setReviewsLoading] = useState(true);
 
+  const [orders, setOrders] = useState<Order[] | null>(null);
+  const [ordersLoading, setOrdersLoading] = useState(true);
+
   const reqId = useRef(0);
   const reviewReqId = useRef(0);
+  const orderReqId = useRef(0);
   const firstLoad = useRef(true);
 
   const load = useCallback(async (query?: string) => {
@@ -142,6 +169,33 @@ export default function AdminPage() {
   useEffect(() => {
     void loadReviews();
   }, [loadReviews]);
+
+  // Загрузка заказов
+  const loadOrders = useCallback(async () => {
+    const id = ++orderReqId.current;
+    setOrdersLoading(true);
+    try {
+      const res = await fetch("/api/admin/orders");
+      if (res.status === 401) {
+        window.location.href = "/admin/login";
+        return;
+      }
+      if (!res.ok) throw new Error("bad status " + res.status);
+      const data = (await res.json()) as { orders?: Order[] };
+      if (orderReqId.current !== id) return;
+      setOrders(data.orders ?? []);
+    } catch {
+      if (orderReqId.current !== id) return;
+      setOrders([]);
+    } finally {
+      if (orderReqId.current === id) setOrdersLoading(false);
+    }
+  }, []);
+
+  // Загружаем заказы при монтировании
+  useEffect(() => {
+    void loadOrders();
+  }, [loadOrders]);
 
   const approveReview = async (id: string) => {
     try {
@@ -287,6 +341,64 @@ export default function AdminPage() {
     setEditProduct(p);
   };
 
+  const openSizeEdit = (p: Product) => {
+    const sizeOptions = (p as any).size_options ?? [];
+    if (sizeOptions.length === 0) {
+      // Если размеров нет — показываем дефолтные
+      setSizeForm([
+        { label: "Полуторный", price: String(p.price) },
+        { label: "Двуспальный", price: String(p.price) },
+        { label: "Евро", price: String(p.price) },
+      ]);
+    } else {
+      setSizeForm(sizeOptions.map((s: { label: string; price: number }) => ({ label: s.label, price: String(s.price) })));
+    }
+    setSizeError("");
+    setSizeProduct(p);
+  };
+
+  const submitSize = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!sizeProduct) return;
+    const size_options = sizeForm.map((s) => ({
+      label: s.label,
+      price: Number(s.price),
+    }));
+    if (size_options.some((s) => !Number.isFinite(s.price) || s.price < 0)) {
+      setSizeError("Все цены должны быть корректными числами.");
+      return;
+    }
+    setSavingSize(true);
+    try {
+      const res = await fetch("/api/admin/products", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: sizeProduct.id, size_options }),
+      });
+      if (res.status === 401) {
+        window.location.href = "/admin/login";
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as { product?: Product; error?: string };
+      if (!res.ok) {
+        setSizeError(data.error ?? "Не удалось обновить размеры.");
+        return;
+      }
+      if (data.product) {
+        const product = data.product;
+        setProducts((prev) =>
+          prev === null ? prev : prev.map((p) => (p.id === product.id ? product : p)),
+        );
+      }
+      setSizeProduct(null);
+      setToast({ message: "Размеры обновлены", type: "ok" });
+    } catch {
+      setSizeError("Сеть недоступна. Попробуйте ещё раз.");
+    } finally {
+      setSavingSize(false);
+    }
+  };
+
   const submitEdit = async (e: FormEvent) => {
     e.preventDefault();
     if (!editProduct) return;
@@ -393,17 +505,17 @@ export default function AdminPage() {
     <div className="adm-page">
       <style>{`
         .adm-page {
-          min-height: 100vh; background: #f2f2f2; color: #242424;
+          min-height: 100vh; background: var(--color-bg-soft); color: var(--color-text);
           padding: 24px; font-size: 14px; line-height: 1.5;
         }
         .adm-header {
           display: flex; align-items: center; justify-content: space-between;
           gap: 16px; margin-bottom: 20px;
         }
-        .adm-title { margin: 0; font-size: 22px; font-weight: 700; color: #242424; }
+        .adm-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--color-text); }
         .adm-count {
           margin-left: 8px; font-size: 13px; font-weight: 600;
-          color: #3a4f6a; background: #eef2f6; border-radius: 999px;
+          color: var(--color-primary); background: #eef2f6; border-radius: 999px;
           padding: 2px 10px; vertical-align: middle;
         }
         .adm-toolbar {
@@ -412,26 +524,26 @@ export default function AdminPage() {
         }
         .adm-search {
           flex: 1; min-width: 220px; box-sizing: border-box;
-          padding: 9px 12px; border: 1px solid #dedede; border-radius: 6px;
-          background: #fff; font-size: 14px; color: #242424;
+          padding: 9px 12px; border: 1px solid var(--color-border); border-radius: 6px;
+          background: var(--color-bg); font-size: 14px; color: var(--color-text);
         }
         .adm-search:focus {
-          outline: none; border-color: #3a4f6a;
+          outline: none; border-color: var(--color-primary);
           box-shadow: 0 0 0 2px rgba(58, 79, 106, 0.15);
         }
         .adm-btn {
-          padding: 9px 16px; border-radius: 6px; border: 1px solid #dedede;
-          background: #fff; color: #242424; font-size: 14px;
+          padding: 9px 16px; border-radius: 6px; border: 1px solid var(--color-border);
+          background: var(--color-bg); color: var(--color-text); font-size: 14px;
           font-weight: 600; cursor: pointer; white-space: nowrap;
         }
-        .adm-btn:hover { border-color: #3a4f6a; color: #3a4f6a; }
+        .adm-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
         .adm-btn:disabled { opacity: 0.55; cursor: default; }
-        .adm-btn-primary { background: #3a4f6a; border-color: #3a4f6a; color: #fff; }
-        .adm-btn-primary:hover { background: #2e3f55; border-color: #2e3f55; color: #fff; }
-        .adm-btn-danger { color: #c0392b; }
-        .adm-btn-danger:hover { border-color: #c0392b; color: #c0392b; }
+        .adm-btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
+        .adm-btn-primary:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-bg); }
+        .adm-btn-danger { color: var(--color-error); }
+        .adm-btn-danger:hover { border-color: var(--color-error); color: var(--color-error); }
 
-        .adm-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+        .adm-card { background: var(--color-bg); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
         .adm-table-wrap { overflow-x: auto; }
         .adm-table { width: 100%; border-collapse: collapse; }
         .adm-table th, .adm-table td {
@@ -439,17 +551,17 @@ export default function AdminPage() {
           text-align: left; vertical-align: middle;
         }
         .adm-table th {
-          background: #fafafa; color: #3a4f6a; font-weight: 600;
+          background: #fafafa; color: var(--color-primary); font-weight: 600;
           white-space: nowrap; font-size: 13px;
         }
         .adm-table tr:last-child td { border-bottom: none; }
         .adm-thumb {
           width: 60px; height: 60px; object-fit: cover; display: block;
-          border-radius: 6px; border: 1px solid #dedede; background: #f2f2f2;
+          border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-bg-soft);
         }
         .adm-thumb-empty {
           width: 60px; height: 60px; display: flex; align-items: center;
-          justify-content: center; border-radius: 6px; border: 1px dashed #dedede;
+          justify-content: center; border-radius: 6px; border: 1px dashed var(--color-border);
           background: #f6f6f6; color: #bbb; font-size: 20px;
         }
         .adm-title-cell { font-weight: 600; }
@@ -457,15 +569,15 @@ export default function AdminPage() {
         .adm-old { text-decoration: line-through; color: #999; margin-left: 6px; }
         .adm-badge {
           display: inline-block; padding: 2px 8px; border-radius: 999px;
-          background: #eef2f6; color: #3a4f6a; font-size: 12px; font-weight: 600;
+          background: #eef2f6; color: var(--color-primary); font-size: 12px; font-weight: 600;
         }
         .adm-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .adm-link-btn {
           background: none; border: none; padding: 0; cursor: pointer;
-          color: #3a4f6a; font-size: 13px; text-decoration: underline;
+          color: var(--color-primary); font-size: 13px; text-decoration: underline;
         }
-        .adm-link-btn:hover { color: #2e3f55; }
-        .adm-link-danger { color: #c0392b; }
+        .adm-link-btn:hover { color: var(--color-primary-dark); }
+        .adm-link-danger { color: var(--color-error); }
         .adm-link-danger:hover { color: #a02f22; }
 
         .adm-status { padding: 48px 16px; text-align: center; color: #777; }
@@ -474,20 +586,20 @@ export default function AdminPage() {
         .adm-field { margin-bottom: 14px; }
         .adm-label {
           display: block; font-size: 13px; font-weight: 600;
-          color: #3a4f6a; margin-bottom: 6px;
+          color: var(--color-primary); margin-bottom: 6px;
         }
-        .adm-required { color: #c0392b; }
+        .adm-required { color: var(--color-error); }
         .adm-input {
           width: 100%; box-sizing: border-box; padding: 9px 12px;
-          border: 1px solid #dedede; border-radius: 6px;
-          background: #fff; font-size: 14px; color: #242424;
+          border: 1px solid var(--color-border); border-radius: 6px;
+          background: var(--color-bg); font-size: 14px; color: var(--color-text);
         }
         .adm-input:focus {
-          outline: none; border-color: #3a4f6a;
+          outline: none; border-color: var(--color-primary);
           box-shadow: 0 0 0 2px rgba(58, 79, 106, 0.15);
         }
         .adm-hint { font-size: 12px; color: #888; margin-top: 4px; }
-        .adm-form-error { color: #c0392b; font-size: 13px; margin: 4px 0 0; }
+        .adm-form-error { color: var(--color-error); font-size: 13px; margin: 4px 0 0; }
         .adm-form-actions {
           display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;
         }
@@ -499,12 +611,12 @@ export default function AdminPage() {
         .adm-photo-item { position: relative; }
         .adm-photo-item img {
           width: 100%; height: 104px; object-fit: cover;
-          border-radius: 8px; border: 1px solid #dedede; background: #f2f2f2;
+          border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-bg-soft);
         }
         .adm-photo-del {
           position: absolute; top: -8px; right: -8px; width: 22px; height: 22px;
-          border-radius: 50%; background: #c0392b; color: #fff;
-          border: 2px solid #fff; cursor: pointer; font-size: 13px; line-height: 1;
+          border-radius: 50%; background: var(--color-error); color: var(--color-bg);
+          border: 2px solid var(--color-bg); cursor: pointer; font-size: 13px; line-height: 1;
           padding: 0; display: flex; align-items: center; justify-content: center;
         }
         .adm-photo-del:hover { background: #a02f22; }
@@ -608,6 +720,13 @@ export default function AdminPage() {
                           Удалить фото
                         </button>
                         <button
+                          className="adm-link-btn"
+                          type="button"
+                          onClick={() => openSizeEdit(p)}
+                        >
+                          Размеры
+                        </button>
+                        <button
                           className="adm-link-btn adm-link-danger"
                           type="button"
                           onClick={() => void deleteProduct(p)}
@@ -707,7 +826,7 @@ export default function AdminPage() {
                 className="adm-input"
                 value={addForm.fabric}
                 onChange={(e) => setAddForm({ ...addForm, fabric: e.target.value })}
-                placeholder="Например: sateen / ranforce / sateen-stripe"
+                placeholder="Например: sateen / ranforce"
               />
             </div>
             <div className="adm-field">
@@ -796,6 +915,44 @@ export default function AdminPage() {
         </Modal>
       )}
 
+      {/* Редактирование размеров */}
+      {sizeProduct && (
+        <Modal title={`Размеры — ${sizeProduct.title}`} onClose={() => setSizeProduct(null)}>
+          <form onSubmit={(e) => void submitSize(e)}>
+            {sizeForm.map((s, i) => (
+              <div className="adm-field" key={i}>
+                <label className="adm-label">
+                  {s.label}
+                </label>
+                <input
+                  className="adm-input"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  inputMode="decimal"
+                  value={s.price}
+                  onChange={(e) => {
+                    const next = [...sizeForm];
+                    next[i] = { ...next[i], price: e.target.value };
+                    setSizeForm(next);
+                  }}
+                  placeholder="Цена MDL"
+                />
+              </div>
+            ))}
+            {sizeError && <p className="adm-form-error">{sizeError}</p>}
+            <div className="adm-form-actions">
+              <button className="adm-btn" type="button" onClick={() => setSizeProduct(null)}>
+                Отмена
+              </button>
+              <button className="adm-btn adm-btn-primary" type="submit" disabled={savingSize}>
+                {savingSize ? "Сохранение…" : "Сохранить"}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      )}
+
       {/* Удаление фото */}
       {photosProduct && (
         <Modal
@@ -831,6 +988,134 @@ export default function AdminPage() {
           </div>
         </Modal>
       )}
+
+      {/* Заказы */}
+      <div className="adm-card" style={{ marginTop: 24 }}>
+        <div className="adm-header" style={{ padding: "14px 20px", marginBottom: 0 }}>
+          <h2 className="adm-title" style={{ fontSize: 18 }}>
+            Заказы
+            {orders !== null && (
+              <span className="adm-count">{orders.length}</span>
+            )}
+          </h2>
+          <button className="adm-btn" type="button" onClick={() => void loadOrders()}>
+            Обновить
+          </button>
+        </div>
+        {ordersLoading && orders === null ? (
+          <div className="adm-status">Загрузка заказов…</div>
+        ) : orders === null || orders.length === 0 ? (
+          <div className="adm-status">Заказов пока нет</div>
+        ) : (
+          <div className="adm-table-wrap">
+            <table className="adm-table">
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Имя</th>
+                  <th>Контакт</th>
+                  <th>Способ связи</th>
+                  <th>Состав</th>
+                  <th>Сумма</th>
+                  <th>Оплата</th>
+                  <th>Доставка</th>
+                  <th>Адрес</th>
+                  <th>Комментарий</th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((o) => (
+                  <tr key={o.id}>
+                    <td style={{ whiteSpace: "nowrap", fontSize: 13 }}>
+                      {o.created_at
+                        ? new Date(o.created_at).toLocaleDateString("ru-RU", {
+                            day: "numeric",
+                            month: "short",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })
+                        : "—"}
+                    </td>
+                    <td className="adm-title-cell">{o.name || "—"}</td>
+                    <td>{o.contact || "—"}</td>
+                    <td>
+                      {o.method === "phone"
+                        ? "Телефон"
+                        : o.method === "telegram"
+                          ? "Telegram"
+                          : o.method === "whatsapp"
+                            ? "WhatsApp"
+                            : o.method === "viber"
+                              ? "Viber"
+                              : o.method && o.method.trim()
+                                ? o.method
+                                : "—"}
+                    </td>
+                    <td style={{ minWidth: 200 }}>
+                      {Array.isArray(o.items) && o.items.length > 0 ? (
+                        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                          {o.items.map((item, idx) => {
+                            const opts =
+                              item.options &&
+                              typeof item.options === "object" &&
+                              !Array.isArray(item.options)
+                                ? (item.options as { color?: string; size?: string })
+                                : null;
+                            const parts: string[] = [];
+                            if (opts?.color) parts.push(opts.color);
+                            if (opts?.size) parts.push(opts.size);
+                            const suffix = parts.length > 0 ? ` (${parts.join(", ")})` : "";
+                            const title =
+                              typeof item.title === "string" && item.title.trim() ? item.title : "—";
+                            const qty = Number.isFinite(item.qty) ? item.qty : "—";
+                            return (
+                              <div key={`${item.uid}-${idx}`} style={{ fontSize: 13 }}>
+                                {title} ×{qty}
+                                {suffix}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      {o.total != null && Number.isFinite(Number(o.total))
+                        ? `${o.total} ${o.currency || "MDL"}`
+                        : "—"}
+                    </td>
+                    <td>
+                      {o.payment === "card"
+                        ? "Карта"
+                        : o.payment === "cash"
+                          ? "Наличные"
+                          : o.payment && o.payment.trim()
+                            ? o.payment
+                            : "—"}
+                    </td>
+                    <td>
+                      {o.delivery === "courier"
+                        ? "Курьер"
+                        : o.delivery === "pickup"
+                          ? "Самовывоз"
+                          : o.delivery && o.delivery.trim()
+                            ? o.delivery
+                            : "—"}
+                    </td>
+                    <td style={{ maxWidth: 220, wordBreak: "break-word", fontSize: 13 }}>
+                      {o.address && o.address.trim() ? o.address : "—"}
+                    </td>
+                    <td style={{ maxWidth: 220, wordBreak: "break-word", fontSize: 13 }}>
+                      {o.message && o.message.trim() ? o.message : "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
 
       {/* Отзывы на модерации */}
       <div className="adm-card" style={{ marginTop: 24 }}>

@@ -37,7 +37,10 @@ export async function POST(req: NextRequest) {
       const res = await supabaseFetch(`/rest/v1/products?uid=eq.${p.uid}`, {
         method: "PATCH",
         headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({ json_options: p.json_options }),
+        body: JSON.stringify({
+          json_options: p.json_options,
+          size_options: p.sizeOptions ?? [],
+        }),
       });
       if (res.ok) updated++;
       else failed++;
@@ -65,6 +68,7 @@ export async function POST(req: NextRequest) {
     descr: p.descr,
     gallery: p.gallery,
     json_options: p.json_options,
+    size_options: p.sizeOptions ?? [],
     category: p.category,
     fabric: p.fabric,
     storepart: p.storepart,

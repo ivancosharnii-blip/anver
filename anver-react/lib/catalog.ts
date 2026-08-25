@@ -6,36 +6,60 @@
  *   - витрина читает каталог отсюда (с фолбэком на хардкод, если БД не готова);
  *   - админка создаёт/правит/удаляет товары и фото.
  *
- * Используется только anon-ключ (см. .env). Для MVP RLS разрешает анониму
- * полный CRUD над products (политики в supabase/schema.sql), защита админки —
- * пароль ADMIN_PASSWORD на уровне приложения. РЕКОМЕНДАЦИЯ: завести
- * SUPABASE_SERVICE_ROLE_KEY и в админ-роутах ходить под ним, тогда RLS-политики
- * на запись анониму можно снять.
+ * Серверные запросы идут под service_role-ключом (SUPABASE_SERVICE_ROLE_KEY),
+ * который обходит RLS. Поэтому в политиках анониму оставлено только чтение
+ * каталога и картинок — см. supabase/rls-hardening.sql.
  */
 import { products as hardcodedProducts, type Product, type ProductOption } from "@/lib/products";
 
 export const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+const SUPABASE_SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+
+/**
+ * Ключ для серверных запросов к Supabase.
+ *
+ * service_role обходит RLS — это позволяет убрать из политик разрешения на
+ * запись для роли anon (см. supabase/rls-hardening.sql). Если ключа нет в env,
+ * падаем на anon-ключ, чтобы витрина продолжала работать; админка в этом
+ * случае писать не сможет.
+ *
+ * ВНИМАНИЕ: этот модуль импортируется ТОЛЬКО серверным кодом — route handlers
+ * в app/api/**. Никогда не импортируй его в клиентские компоненты
+ * (файлы с "use client"), иначе service_role-ключ попадёт в браузер.
+ */
+const SUPABASE_KEY = SUPABASE_SERVICE || SUPABASE_ANON;
 
 export const STORAGE_BUCKET = "anver-images";
 
 /** Базовые заголовки для запросов к Supabase (REST + Storage). */
 export function supabaseHeaders(extra?: Record<string, string>) {
   return {
-    apikey: SUPABASE_ANON,
-    Authorization: `Bearer ${SUPABASE_ANON}`,
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
     "Content-Type": "application/json",
     ...extra,
   };
 }
 
-/** fetch к API Supabase с заголовками авторизации. */
+/**
+ * fetch к API Supabase с заголовками авторизации.
+ *
+ * Content-Type: application/json ставится ТОЛЬКО когда у запроса есть тело.
+ * Supabase Storage отклоняет DELETE без тела, если заголовок задан
+ * («Body cannot be empty when content-type is set to application/json»).
+ */
 export async function supabaseFetch(path: string, init?: RequestInit): Promise<Response> {
-  return fetch(`${SUPABASE_URL}${path}`, {
-    ...init,
-    headers: { ...supabaseHeaders(), ...(init?.headers ?? {}) },
-  });
+  const headers: Record<string, string> = {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
+    ...(init?.body !== undefined && init?.body !== null
+      ? { "Content-Type": "application/json" }
+      : {}),
+    ...((init?.headers as Record<string, string> | undefined) ?? {}),
+  };
+  return fetch(`${SUPABASE_URL}${path}`, { ...init, headers });
 }
 
 /** Строка таблицы public.products. */
@@ -50,6 +74,7 @@ export type CatalogRow = {
   descr: string;
   gallery: string[];
   json_options?: ProductOption[];
+  size_options?: { label: string; price: number }[];
   category: string;
   fabric: string;
   storepart: number;
@@ -69,6 +94,7 @@ export function rowToProduct(r: CatalogRow): Product {
     descr: r.descr ?? "",
     gallery: Array.isArray(r.gallery) ? r.gallery : [],
     json_options: Array.isArray(r.json_options) ? r.json_options : [],
+    sizeOptions: Array.isArray(r.size_options) ? r.size_options : undefined,
     partuids: [],
     storepart: Number(r.storepart),
     fabric: r.fabric ?? "",
@@ -98,19 +124,19 @@ export async function getCatalog(): Promise<Product[]> {
   return fromDb ?? hardcodedProducts;
 }
 
-/**
- * Удаляет файл из storage, если URL указывает на наш бакет (best-effort,
- * ошибки игнорируем — главное убрать ссылку из галереи).
- */
 export async function deleteStorageFile(url: string): Promise<void> {
   const prefix = `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/`;
   if (!url.startsWith(prefix)) return;
   const key = url.slice(prefix.length);
   try {
-    await supabaseFetch(`/storage/v1/object/${STORAGE_BUCKET}/${key}`, {
+    const res = await supabaseFetch(`/storage/v1/object/${STORAGE_BUCKET}/${key}`, {
       method: "DELETE",
     });
-  } catch {
-    // ignore
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.error(`[storage] не удалось удалить ${key}: HTTP ${res.status} ${detail}`);
+    }
+  } catch (err) {
+    console.error(`[storage] ошибка при удалении ${key}:`, err);
   }
 }

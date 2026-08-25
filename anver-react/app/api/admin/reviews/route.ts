@@ -1,3 +1,5 @@
+import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/admin-auth";
 import { getSupabaseClient } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -6,7 +8,10 @@ export const runtime = "nodejs";
  * GET /api/admin/reviews — отзывы, ожидающие модерации (moderated = false).
  * Ответ защищён middleware (требует cookie админки).
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
+
   const supabase = await getSupabaseClient();
   if (!supabase) {
     return Response.json(
@@ -39,10 +44,13 @@ export async function GET() {
  * PATCH /api/admin/reviews — одобрить отзыв (moderated = true).
  * Тело: { id: string }
  */
-export async function PATCH(request: Request) {
+export async function PATCH(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
+
   let body: { id?: unknown };
   try {
-    body = (await request.json()) as { id?: unknown };
+    body = (await req.json()) as { id?: unknown };
   } catch {
     return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
@@ -82,8 +90,11 @@ export async function PATCH(request: Request) {
  * DELETE /api/admin/reviews — удалить отзыв.
  * Параметр: ?id=...
  */
-export async function DELETE(request: Request) {
-  const { searchParams } = new URL(request.url);
+export async function DELETE(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
+
+  const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
 
   if (!id || !id.trim()) {
