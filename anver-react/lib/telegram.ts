@@ -99,6 +99,10 @@ export type TelegramOrderPayload = {
   contact: string;
   method?: string | null;
   message?: string | null;
+  address?: string | null;
+  payment?: string | null;
+  delivery?: string | null;
+  deliveryPrice?: number | null;
   items: TelegramOrderItem[];
   total: number;
   currency?: string;
@@ -110,6 +114,17 @@ const OPTION_LABELS: Record<string, string> = {
   color: "Цвет",
   size: "Размер",
   fabric: "Ткань",
+};
+
+/** Русские подписи для значений оплаты и доставки. */
+const PAYMENT_LABELS: Record<string, string> = {
+  card: "Карта",
+  cash: "Наличные",
+};
+
+const DELIVERY_LABELS: Record<string, string> = {
+  courier: "Курьер",
+  pickup: "Самовывоз",
 };
 
 /** Человекочитаемая строка опций товара: { color: "Синий" } → «Цвет: Синий». */
@@ -136,6 +151,9 @@ export function formatOrderMessage(order: TelegramOrderPayload): string {
   const lang = order.lang === "ro" ? "RO" : "RU";
   const method = order.method?.trim() ? order.method.trim() : null;
   const message = order.message?.trim() ? order.message.trim() : null;
+  const address = order.address?.trim() ? order.address.trim() : null;
+  const payment = order.payment?.trim() ? order.payment.trim() : null;
+  const delivery = order.delivery?.trim() ? order.delivery.trim() : null;
 
   const lines: string[] = [];
   lines.push(`🛒 <b>Новый заказ</b> #${escapeHtml(order.id.slice(0, 8))}`);
@@ -143,9 +161,20 @@ export function formatOrderMessage(order: TelegramOrderPayload): string {
   lines.push("");
   lines.push(`👤 <b>Имя:</b> ${escapeHtml(truncate(order.name, 100))}`);
   lines.push(`📞 <b>Контакт:</b> ${escapeHtml(truncate(order.contact, 100))}`);
-  if (method) lines.push(`💳 <b>Оплата:</b> ${escapeHtml(truncate(method, 50))}`);
+  if (method) lines.push(`📲 <b>Способ связи:</b> ${escapeHtml(truncate(method, 50))}`);
   if (message) {
     lines.push(`📝 <b>Комментарий:</b> ${escapeHtml(truncate(message, 500))}`);
+  }
+  if (address) {
+    lines.push(`📍 <b>Адрес:</b> ${escapeHtml(truncate(address, 500))}`);
+  }
+  if (payment) {
+    const label = PAYMENT_LABELS[payment] ?? payment;
+    lines.push(`💳 <b>Оплата:</b> ${escapeHtml(truncate(label, 50))}`);
+  }
+  if (delivery) {
+    const label = DELIVERY_LABELS[delivery] ?? delivery;
+    lines.push(`🚚 <b>Доставка:</b> ${escapeHtml(truncate(label, 50))}`);
   }
   lines.push("");
   lines.push("<b>Состав:</b>");
@@ -155,6 +184,9 @@ export function formatOrderMessage(order: TelegramOrderPayload): string {
     lines.push(`${index + 1}. ${title} ×${item.qty} — ${item.price * item.qty} ${currency}`);
   });
   lines.push("");
+  if (order.deliveryPrice && order.deliveryPrice > 0) {
+    lines.push(`📦 <b>Стоимость доставки:</b> ${order.deliveryPrice} ${currency}`);
+  }
   lines.push(`💰 <b>Итого:</b> ${order.total} ${currency}`);
 
   return lines.join("\n");

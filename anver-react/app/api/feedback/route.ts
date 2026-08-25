@@ -1,15 +1,33 @@
-import { getSupabaseClient } from "@/lib/supabase";
+import { supabaseFetch, SUPABASE_URL } from "@/lib/catalog";
 import {
   isTelegramConfigured,
   sendTelegramMessage,
 } from "@/lib/telegram";
+import { checkRateLimit, FEEDBACK_RATE_LIMIT, getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
+
+/** Экранирует спецсимволы HTML для Telegram. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/** Подписи способов связи для уведомления. */
+const METHOD_LABELS: Record<string, string> = {
+  phone: "Телефон",
+  telegram: "Telegram",
+  whatsapp: "WhatsApp",
+  viber: "Viber",
+};
 
 /** Тело POST /api/feedback. */
 type FeedbackPayload = {
   name?: unknown;
   contact?: unknown;
+  method?: unknown;
   message?: unknown;
   lang?: unknown;
 };
@@ -29,6 +47,20 @@ function cleanString(value: unknown, maxLength: number): string | null {
  * Если Supabase не сконфигурирован (нет ключей в env) — 503: сайт работает и без БД.
  */
 export async function POST(request: Request) {
+  // Лимит запросов — до чтения тела.
+  const ip = getClientIp(request);
+  const { allowed, retryAfter } = checkRateLimit(
+    `feedback:${ip}`,
+    FEEDBACK_RATE_LIMIT.limit,
+    FEEDBACK_RATE_LIMIT.windowSec,
+  );
+  if (!allowed) {
+    return Response.json(
+      { ok: false, error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
+  }
+
   let body: FeedbackPayload;
   try {
     body = (await request.json()) as FeedbackPayload;
@@ -38,6 +70,7 @@ export async function POST(request: Request) {
 
   const name = cleanString(body.name, 200);
   const contact = cleanString(body.contact, 200);
+  const method = cleanString(body.method, 50);
   const message = cleanString(body.message, 5000);
   const lang = cleanString(body.lang, 10) ?? "ru";
 
@@ -46,8 +79,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "validation_failed" }, { status: 400 });
   }
 
-  const supabase = await getSupabaseClient();
-  if (!supabase) {
+  if (!SUPABASE_URL) {
     // Ключей Supabase нет — БД недоступна, но сайт продолжает работать.
     return Response.json(
       { ok: false, error: "supabase_not_configured" },
@@ -60,16 +92,22 @@ export async function POST(request: Request) {
     // `return=representation` потребовал бы SELECT-политики RLS, которой нет
     // (чтение сообщений анонимам закрыто — только INSERT).
     const id = crypto.randomUUID();
-    const { error } = await supabase.from("feedback").insert({
-      id,
-      name,
-      contact,
-      message: message ?? null,
-      lang,
+    const res = await supabaseFetch("/rest/v1/feedback", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({
+        id,
+        name,
+        contact,
+        method: method ?? null,
+        message: message ?? null,
+        lang,
+      }),
     });
 
-    if (error) {
-      console.error("[api/feedback] ошибка записи в feedback:", error);
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.error("[api/feedback] ошибка записи в feedback:", res.status, detail);
       return Response.json({ ok: false, error: "db_error" }, { status: 500 });
     }
 
@@ -79,6 +117,7 @@ export async function POST(request: Request) {
         `✉️ <b>Обратная связь</b>`,
         `👤 <b>Имя:</b> ${escapeHtml(name)}`,
         `📞 <b>Контакт:</b> ${escapeHtml(contact)}`,
+        method ? `📲 <b>Способ связи:</b> ${escapeHtml(METHOD_LABELS[method] ?? method)}` : null,
         message ? `📝 <b>Сообщение:</b> ${escapeHtml(message.length > 300 ? message.slice(0, 300) + "…" : message)}` : null,
         `🌐 Язык: ${lang}`,
       ]
@@ -99,12 +138,4 @@ export async function POST(request: Request) {
     console.error("[api/feedback] непредвиденная ошибка:", err);
     return Response.json({ ok: false, error: "internal_error" }, { status: 500 });
   }
-
-/** Экранирует спецсимволы HTML для Telegram. */
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
 }

@@ -13,11 +13,20 @@ create table if not exists public.orders (
   contact    text        not null,                             -- телефон / ник в мессенджере
   method     text,                                             -- выбранный способ связи
   message    text,                                             -- комментарий к заказу
+  address    text,                                             -- адрес доставки
+  payment    text,                                             -- способ оплаты (card/cash)
+  delivery   text,                                             -- способ доставки (courier/pickup)
   total      numeric,                                          -- итоговая сумма
   currency   text        not null default 'MDL',               -- валюта (молдавский лей)
   lang       text        not null default 'ru',                -- язык интерфейса (ru/ro)
   items      jsonb       not null default '[]'::jsonb          -- состав заказа: [{uid,title,qty,price,options}]
 );
+
+-- Идемпотентная миграция для уже существующей таблицы: добавляем колонки
+-- адреса/оплаты/доставки, если их ещё нет (сайт работает с БД без них).
+alter table public.orders add column if not exists address text;
+alter table public.orders add column if not exists payment text;
+alter table public.orders add column if not exists delivery text;
 
 -- ---------- Таблица обратной связи ----------
 -- Сообщения из формы на странице /feedback.

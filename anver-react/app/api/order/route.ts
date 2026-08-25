@@ -1,19 +1,32 @@
-import { getSupabaseClient } from "@/lib/supabase";
+import { getCatalog, supabaseFetch, SUPABASE_URL } from "@/lib/catalog";
+import { kitchenProducts } from "@/lib/kitchen";
+import { apronProducts } from "@/lib/aprons";
+import { DELIVERY } from "@/lib/site";
+import type { Product } from "@/lib/products";
 import {
   formatOrderMessage,
   isTelegramConfigured,
   sendTelegramMessage,
 } from "@/lib/telegram";
+import { checkRateLimit, getClientIp, ORDER_RATE_LIMIT } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
-/** Одна позиция заказа (совпадает со структурой items корзины). */
+/** Позиция заказа после проверки: название и цена взяты из каталога. */
 type OrderItem = {
-  uid: number | string;
+  uid: number;
   title: string;
   qty: number;
   price: number;
-  options?: unknown;
+  options: Record<string, string>;
+};
+
+/** Позиция, как её прислал клиент: доверяем только uid, количеству и опциям. */
+type IncomingItem = {
+  uid: number;
+  qty: number;
+  color: string | null;
+  size: string | null;
 };
 
 /** Тело POST /api/order. */
@@ -22,8 +35,10 @@ type OrderPayload = {
   contact?: unknown;
   method?: unknown;
   message?: unknown;
+  address?: unknown;
+  payment?: unknown;
+  delivery?: unknown;
   items?: unknown;
-  total?: unknown;
   lang?: unknown;
 };
 
@@ -35,41 +50,75 @@ function cleanString(value: unknown, maxLength: number): string | null {
   return trimmed;
 }
 
-/** Проверяет и нормализует состав заказа; null — формат невалиден. */
-function parseItems(value: unknown): OrderItem[] | null {
-  if (!Array.isArray(value) || value.length === 0) return null;
-  const items: OrderItem[] = [];
+/** Проверяет состав заказа; null — формат невалиден. */
+function parseIncomingItems(value: unknown): IncomingItem[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 50) return null;
+  const items: IncomingItem[] = [];
   for (const raw of value) {
     if (typeof raw !== "object" || raw === null) return null;
     const item = raw as Record<string, unknown>;
-    const uid = item.uid;
-    const title = typeof item.title === "string" ? item.title.trim() : "";
-    const qty = typeof item.qty === "number" ? item.qty : NaN;
-    const price = typeof item.price === "number" ? item.price : NaN;
-    const uidValid = (typeof uid === "number" || typeof uid === "string") && uid !== "";
-    if (
-      !uidValid ||
-      title.length === 0 ||
-      title.length > 300 ||
-      !Number.isFinite(qty) ||
-      qty <= 0 ||
-      !Number.isFinite(price) ||
-      price < 0
-    ) {
+    const uid = Number(item.uid);
+    const qty = Math.floor(Number(item.qty));
+    if (!Number.isFinite(uid) || !Number.isFinite(qty) || qty <= 0 || qty > 99) {
       return null;
     }
-    items.push({ uid, title, qty, price, options: item.options ?? null });
+    const options =
+      typeof item.options === "object" && item.options !== null
+        ? (item.options as Record<string, unknown>)
+        : {};
+    items.push({
+      uid,
+      qty,
+      color: typeof options.color === "string" ? options.color.slice(0, 100) : null,
+      size: typeof options.size === "string" ? options.size.slice(0, 100) : null,
+    });
   }
   return items;
 }
 
+/** Каталог по uid: товары из Supabase плюс статические разделы. */
+async function buildCatalogIndex(): Promise<Map<number, Product>> {
+  const index = new Map<number, Product>();
+  const catalog = await getCatalog();
+  for (const product of [...catalog, ...kitchenProducts, ...apronProducts]) {
+    index.set(Number(product.uid), product);
+  }
+  return index;
+}
+
+/** Цена позиции: цена выбранного размера, иначе базовая цена товара. */
+function priceFor(product: Product, size: string | null): number {
+  if (size) {
+    const option = product.sizeOptions?.find((s) => s.label === size);
+    if (option) return Number(option.price);
+  }
+  return Number(product.price);
+}
+
 /**
  * POST /api/order — приём заказа с сайта.
- * Тело: { name, contact, method?, message?, items: [{uid,title,qty,price,options?}], total?, lang? }
+ * Тело: { name, contact, method?, message?, address?, payment?, delivery?,
+ *         items: [{uid, qty, options?}], lang? }
  * Ответ: { ok: true, id } или { ok: false, error }.
- * Если Supabase не сконфигурирован (нет ключей в env) — 503: сайт работает и без БД.
+ *
+ * Названия, цены и итоговая сумма берутся из каталога на сервере; суммы из тела
+ * запроса игнорируются. Запись идёт под service_role (см. lib/catalog.ts).
  */
 export async function POST(request: Request) {
+  // Лимит запросов — до чтения тела.
+  const ip = getClientIp(request);
+  const { allowed, retryAfter } = checkRateLimit(
+    `order:${ip}`,
+    ORDER_RATE_LIMIT.limit,
+    ORDER_RATE_LIMIT.windowSec,
+  );
+  if (!allowed) {
+    return Response.json(
+      { ok: false, error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
+  }
+
   let body: OrderPayload;
   try {
     body = (await request.json()) as OrderPayload;
@@ -81,23 +130,21 @@ export async function POST(request: Request) {
   const contact = cleanString(body.contact, 200);
   const method = cleanString(body.method, 50);
   const message = cleanString(body.message, 5000);
-  const items = parseItems(body.items);
-  const lang = cleanString(body.lang, 10) ?? "ru";
-  const clientTotal =
-    typeof body.total === "number" && Number.isFinite(body.total) && body.total >= 0
-      ? body.total
-      : null;
+  const address = cleanString(body.address, 500);
+  const paymentRaw = cleanString(body.payment, 20);
+  const deliveryRaw = cleanString(body.delivery, 20);
+  const payment = paymentRaw === "card" || paymentRaw === "cash" ? paymentRaw : null;
+  const delivery =
+    deliveryRaw === "courier" || deliveryRaw === "pickup" ? deliveryRaw : null;
+  const incoming = parseIncomingItems(body.items);
+  const lang = cleanString(body.lang, 10) === "ro" ? "ro" : "ru";
 
   // Обязательные поля: имя, контакт и хотя бы одна позиция в корзине.
-  if (!name || !contact || !items) {
+  if (!name || !contact || !incoming) {
     return Response.json({ ok: false, error: "validation_failed" }, { status: 400 });
   }
 
-  // Итоговая сумма считается на сервере; клиентская сумма — запасной вариант.
-  const total = clientTotal ?? items.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-  const supabase = await getSupabaseClient();
-  if (!supabase) {
+  if (!SUPABASE_URL) {
     // Ключей Supabase нет — БД недоступна, но сайт продолжает работать.
     return Response.json(
       { ok: false, error: "supabase_not_configured" },
@@ -105,25 +152,60 @@ export async function POST(request: Request) {
     );
   }
 
+  const items: OrderItem[] = [];
   try {
-    // id генерируем сами (crypto.randomUUID) и вставляем без .select():
-    // `return=representation` потребовал бы SELECT-политики RLS, которой нет
-    // (чтение заказов анонимам закрыто — только INSERT).
+    const index = await buildCatalogIndex();
+    for (const raw of incoming) {
+      const product = index.get(raw.uid);
+      if (!product) {
+        console.error(`[api/order] неизвестный товар uid=${raw.uid}`);
+        return Response.json({ ok: false, error: "unknown_item" }, { status: 400 });
+      }
+      items.push({
+        uid: Number(product.uid),
+        title: product.title,
+        qty: raw.qty,
+        price: priceFor(product, raw.size),
+        options: {
+          ...(raw.color ? { color: raw.color } : {}),
+          ...(raw.size ? { size: raw.size } : {}),
+        },
+      });
+    }
+  } catch (err) {
+    console.error("[api/order] не удалось прочитать каталог:", err);
+    return Response.json({ ok: false, error: "catalog_error" }, { status: 500 });
+  }
+
+  const itemsTotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const deliveryPrice =
+    delivery === "courier" && itemsTotal < DELIVERY.freeFrom ? DELIVERY.price : 0;
+  const total = itemsTotal + deliveryPrice;
+
+  try {
     const id = crypto.randomUUID();
-    const { error } = await supabase.from("orders").insert({
-      id,
-      name,
-      contact,
-      method: method ?? null,
-      message: message ?? null,
-      total,
-      currency: "MDL",
-      lang,
-      items,
+    const res = await supabaseFetch("/rest/v1/orders", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({
+        id,
+        name,
+        contact,
+        method: method ?? null,
+        message: message ?? null,
+        address: address ?? null,
+        payment,
+        delivery,
+        total,
+        currency: "MDL",
+        lang,
+        items,
+      }),
     });
 
-    if (error) {
-      console.error("[api/order] ошибка записи в orders:", error);
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.error("[api/order] ошибка записи в orders:", res.status, detail);
       return Response.json({ ok: false, error: "db_error" }, { status: 500 });
     }
 
@@ -137,8 +219,12 @@ export async function POST(request: Request) {
           contact,
           method,
           message,
+          address,
+          payment,
+          delivery,
           items,
           total,
+          deliveryPrice,
           currency: "MDL",
           lang,
         }),
