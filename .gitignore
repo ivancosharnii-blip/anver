@@ -17,3 +17,6 @@ build/
 *.log
 # staging для загрузки картинок в Supabase Storage (не в git)
 _anver-images-staging/
+
+# временные свалки для переноса ассетов — не в git
+_incoming/

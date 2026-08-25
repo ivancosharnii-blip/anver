@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "anver",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "anver-react", "run", "dev", "--", "-p", "3111"],
+      "port": 3111
+    }
+  ]
+}
