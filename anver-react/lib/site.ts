@@ -57,14 +57,20 @@ export const IMAGES = {
   faviconAndroid: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3633-3761-4935-a539-646539346538/Fav_Android.png",
   ranforceThumb: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild6262-6438-4533-a361-346439393565/12_6.jpg",
   sateenThumb: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3461-6233-4637-a661-663661326437/10_4.jpg",
-  stripeThumb: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3461-3032-4061-a334-313433636439/7_2.jpg",
   homeIcon: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3365-6464-4062-b561-663065346433/Home_Icon_2.svg",
+} as const;
+
+/** Доставка: цена и порог бесплатной доставки, в леях. */
+export const DELIVERY = {
+  price: 100,
+  freeFrom: 1000,
 } as const;
 
 export const CURRENCY = {
   code: "MDL",
   side: "right" as const,
   label: "лей",
+  labelRo: "lei",
 } as const;
 
 export const PROMO = {

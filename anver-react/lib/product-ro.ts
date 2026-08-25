@@ -66,36 +66,6 @@ export const productRo: Record<number, ProductRo> = {
       '<div style="font-size: 14px;" data-customstyle="yes">Satin</div>',
   },
 
-  // ── Сатин Страйп (Satin Stripe) ───────────────────────────────────────
-  585012466922: {
-    title: "Set de lenjerie de pat",
-    text:
-      "Lenjeria de pat din 100% bumbac Satin Stripe – o combinație elegantă de luciu și textură. Netezimea moale a satinului este completată de dungi delicate, care creează un joc rafinat de lumină și un efect de ușoară volumetrie. Țesătura este plăcută pentru piele, respirabilă și răcoroasă la atingere, păstrând totodată rezistența și forma chiar și după numeroase spălări. Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii, pentru ca așternutul să arate impecabil și să ofere o senzație de confort liniștit.<br /><br />✓ Husa de pilota este prevăzută cu fermoar de la un capăt la altul și cu o clapetă îngrijită care îl ascunde.<br /><br />ⓘ Nuanța țesăturii poate varia ușor din cauza luminii și a setărilor ecranului.",
-    descr:
-      '<div style="font-size: 14px;" data-customstyle="yes">Satin Stripe</div>',
-  },
-  627145228782: {
-    title: "Cearșaf",
-    text:
-      "Lenjeria de pat din 100% bumbac Satin Stripe – o combinație elegantă de luciu și textură. Netezimea moale a satinului este completată de dungi delicate, care creează un joc rafinat de lumină și un efect de ușoară volumetrie. Țesătura este plăcută pentru piele, respirabilă și răcoroasă la atingere, păstrând totodată rezistența și forma chiar și după numeroase spălări. Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii, pentru ca așternutul să arate impecabil și să ofere o senzație de confort liniștit.<br /><br />ⓘ Nuanța țesăturii poate varia ușor din cauza luminii și a setărilor ecranului.",
-    descr:
-      '<div style="font-size: 14px;" data-customstyle="yes">Satin Stripe</div>',
-  },
-  665933501622: {
-    title: "Fețe de pernă",
-    text:
-      "Lenjeria de pat din 100% bumbac Satin Stripe – o combinație elegantă de luciu și textură. Netezimea moale a satinului este completată de dungi delicate, care creează un joc rafinat de lumină și un efect de ușoară volumetrie. Țesătura este plăcută pentru piele, respirabilă și răcoroasă la atingere, păstrând totodată rezistența și forma chiar și după numeroase spălări. Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii, pentru ca așternutul să arate impecabil și să ofere o senzație de confort liniștit.<br /><br />✓ Husa de pilota este prevăzută cu fermoar de la un capăt la altul și cu o clapetă îngrijită care îl ascunde.<br /><br />ⓘ Nuanța țesăturii poate varia ușor din cauza luminii și a setărilor ecranului.",
-    descr:
-      '<div style="font-size: 14px;" data-customstyle="yes">Satin Stripe</div>',
-  },
-  816996603712: {
-    title: "Husă de pilota",
-    text:
-      "Lenjeria de pat din 100% bumbac Satin Stripe – o combinație elegantă de luciu și textură. Netezimea moale a satinului este completată de dungi delicate, care creează un joc rafinat de lumină și un efect de ușoară volumetrie. Țesătura este plăcută pentru piele, respirabilă și răcoroasă la atingere, păstrând totodată rezistența și forma chiar și după numeroase spălări. Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii, pentru ca așternutul să arate impecabil și să ofere o senzație de confort liniștit.<br /><br />✓ Husa de pilota este prevăzută cu fermoar de la un capăt la altul și cu o clapetă îngrijită care îl ascunde.<br /><br />ⓘ Nuanța țesăturii și direcția dungilor pot varia ușor din cauza luminii și a setărilor ecranului.",
-    descr:
-      '<div style="font-size: 14px;" data-customstyle="yes">Satin Stripe</div>',
-  },
-
   // ── Кухня (Bucătărie — fețe de masă) ────────────────────────────────
   90001: {
     title: "Lavandă",
@@ -117,12 +87,50 @@ export const productRo: Record<number, ProductRo> = {
     text:
       "Față de masă cusută manual din bumbac 100% dens – caldă, plăcută la atingere și rezistentă.<br />Cant frumos finisat, cusătură îngrijită și țesătură naturală, care rezistă la spălări frecvente și își păstrează aspectul mult timp.<br />Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii, pentru ca masa dumneavoastră să arate mereu îngrijită și primitoare.<br />Disponibilă în mai multe dimensiuni – alegeți-o pe cea potrivită pentru masa dumneavoastră.",
   },
+  // ── Фартуки (Șorțuri) ──────────────────────────────────────────────
+  90011: {
+    title: "Lavandă",
+    text:
+      "Șorț cusut manual din bumbac 100% dens – natural, respirabil și plăcut la atingere.<br />" +
+      "Cusătură îngrijită, croială comodă și țesătură rezistentă, care suportă spălări frecvente și își păstrează aspectul mult timp.<br />" +
+      "Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii.<br />" +
+      "Disponibil în mai multe dimensiuni – alegeți-l pe cel potrivit.<br />" +
+      "De asemenea, putem coase la comandă în orice dimensiuni!",
+  },
+  90012: {
+    title: "Provence",
+    text:
+      "Șorț cusut manual din bumbac 100% dens – natural, respirabil și plăcut la atingere.<br />" +
+      "Cusătură îngrijită, croială comodă și țesătură rezistentă, care suportă spălări frecvente și își păstrează aspectul mult timp.<br />" +
+      "Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii.<br />" +
+      "Disponibil în mai multe dimensiuni – alegeți-l pe cel potrivit.<br />" +
+      "De asemenea, putem coase la comandă în orice dimensiuni!",
+  },
+  90013: {
+    title: "Château",
+    text:
+      "Șorț cusut manual din bumbac 100% dens – natural, respirabil și plăcut la atingere.<br />" +
+      "Cusătură îngrijită, croială comodă și țesătură rezistentă, care suportă spălări frecvente și își păstrează aspectul mult timp.<br />" +
+      "Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii.<br />" +
+      "Disponibil în mai multe dimensiuni – alegeți-l pe cel potrivit.<br />" +
+      "De asemenea, putem coase la comandă în orice dimensiuni!",
+  },
+  90014: {
+    title: "Grădina de Lămâi",
+    text:
+      "Șorț cusut manual din bumbac 100% dens – natural, respirabil și plăcut la atingere.<br />" +
+      "Cusătură îngrijită, croială comodă și țesătură rezistentă, care suportă spălări frecvente și își păstrează aspectul mult timp.<br />" +
+      "Fiecare produs îl coasem manual la Ceadîr-Lunga, cu atenție la detalii.<br />" +
+      "Disponibil în mai multe dimensiuni – alegeți-l pe cel potrivit.<br />" +
+      "De asemenea, putem coase la comandă în orice dimensiuni!",
+  },
 };
 
 // перевод бейджей скидок
 export const productMarkRo: Record<string, string> = {
   "Выгода 10%": "Reducere 10%",
   "Выгода 20%": "Reducere 20%",
+  "Не промокаемая": "Impermeabilă",
 };
 
 // перевод названий опций
