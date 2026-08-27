@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CatalogPage from "@/components/CatalogPage";
 import { getSeoText } from "@/lib/i18n";
+import { RANFORCE_STOREPART } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [title, description] = await Promise.all([
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RanforcePage() {
   return (
     <CatalogPage
-      storepart={387894771902}
+      storepart={RANFORCE_STOREPART}
       titleKey="page.ranforce"
       crumbKey="page.ranforce"
       descrKey="page.ranforceDescr"

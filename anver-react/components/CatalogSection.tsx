@@ -24,6 +24,8 @@ export default function CatalogSection({
 
   const items = useCatalogItems({ storepart });
 
+  if (items.length === 0) return null;
+
   return (
     <section id={anchor} className="section" style={{ paddingBottom: 0 }}>
       <div className="container">

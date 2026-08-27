@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { CSSProperties } from "react";
-import { CONTACTS, IMAGES } from "@/lib/site";
+import { CONTACTS, IMAGES, SATEEN_PRINT_ENABLED } from "@/lib/site";
 import { useLang } from "@/context/LanguageContext";
 import FooterCatalog from "./FooterCatalog";
 
@@ -16,6 +16,7 @@ const NAV = {
   bedding: [
     { key: "nav.ranforce", href: "/#bedding" },
     { key: "nav.sateen", href: "/#bedding-sateen" },
+    ...(SATEEN_PRINT_ENABLED ? [{ key: "nav.sateenPrint", href: "/#bedding-print" } as const] : []),
   ],
   clients: [
     { key: "footer.returns", href: "/contacts#returns" },

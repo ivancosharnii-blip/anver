@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
+import { IMAGES, SATEEN_PRINT_ENABLED } from "@/lib/site";
 
 const LOGO_URL =
   "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3936-6637-4939-b739-313337343731/anver_logo.svg";
@@ -19,13 +20,22 @@ const HOME_FABRICS = [
   {
     key: "nav.ranforce",
     href: "/#bedding",
-    image: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild6262-6438-4533-a361-346439393565/12_6.jpg",
+    image: IMAGES.ranforceThumb,
   },
   {
     key: "nav.sateen",
     href: "/#bedding-sateen",
-    image: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3461-6233-4637-a661-663661326437/10_4.jpg",
+    image: IMAGES.sateenThumb,
   },
+  ...(SATEEN_PRINT_ENABLED
+    ? [
+        {
+          key: "nav.sateenPrint",
+          href: "/#bedding-print",
+          image: IMAGES.sateenPrintThumb,
+        },
+      ]
+    : []),
 ];
 
 const CATALOG_CATEGORIES = [

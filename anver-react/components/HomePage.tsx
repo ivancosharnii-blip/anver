@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import CatalogSection from "./CatalogSection";
-import { IMAGES, RATING } from "@/lib/site";
+import { IMAGES, RATING, RANFORCE_STOREPART, SATEEN_STOREPART, SATEEN_PRINT_STOREPART } from "@/lib/site";
 import { useLang } from "@/context/LanguageContext";
 
 const ADVANTAGES = [
@@ -420,16 +420,22 @@ export default function HomePage() {
 
       {/* Catalogs */}
       <CatalogSection
-        storepart={387894771902}
+        storepart={RANFORCE_STOREPART}
         title={t("home.catRanforce")}
         description={t("home.catRanforceDescr")}
         anchor="bedding"
       />
       <CatalogSection
-        storepart={377460312512}
+        storepart={SATEEN_STOREPART}
         title={t("home.catSateen")}
         description={t("home.catSateenDescr")}
         anchor="bedding-sateen"
+      />
+      <CatalogSection
+        storepart={SATEEN_PRINT_STOREPART}
+        title={t("home.catSateenPrint")}
+        description={t("home.catSateenPrintDescr")}
+        anchor="bedding-print"
       />
 
       {/* Kitchen CTA band */}

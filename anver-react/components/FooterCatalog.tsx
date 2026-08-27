@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { CONTACTS, IMAGES } from "@/lib/site";
+import { CONTACTS, IMAGES, SATEEN_PRINT_ENABLED } from "@/lib/site";
 import { useLang } from "@/context/LanguageContext";
 
 // Оригинал каталога: t977 (rec1451505561) в site/ranforce.html и во всех каталог-страницах (одинаковый).
@@ -29,6 +29,7 @@ const NAV = {
     // pure-cotton-ranforce → /ranforce.
     { key: "footer.fabricSateenPremium", href: "/sateen" },
     { key: "footer.fabricRanforce", href: "/ranforce" },
+    ...(SATEEN_PRINT_ENABLED ? [{ key: "footer.fabricSateenPrint", href: "/sateen-print" } as const] : []),
   ],
   clients: [
     { key: "footer.returns", href: "/contacts#returns" },

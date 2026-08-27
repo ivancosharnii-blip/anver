@@ -25,6 +25,7 @@ export const ru = {
     sateenLuxe: "Sateen Luxe",
     ranforce: "Ранфорс",
     sateen: "Сатин",
+    sateenPrint: "Сатин с принтом",
     pureCottonRanforce: "100% Хлопок Ранфорс",
   },
   footer: {
@@ -35,6 +36,7 @@ export const ru = {
     sheets: "Простынь",
     pillowcases: "Наволочки",
     fabricSateenPremium: "Сатин Премиум",
+    fabricSateenPrint: "Сатин с принтом",
     fabricRanforce: "100% Хлопок Ранфорс",
     forClients: "Для клиентов",
     contacts: "Контакты",
@@ -70,6 +72,9 @@ export const ru = {
     catSateen: "Бельё из Сатина",
     catSateenDescr:
       "Премиум Хлопок с гладкой, почти шелковой поверхностью: мягче ранфорса, приятно скользит и дарит ощущение «отельного» сна. Дышащий и износостойкий для тех, кто любит тактильную нежность без компромиссов.",
+    catSateenPrint: "Бельё из сатина с принтом",
+    catSateenPrintDescr:
+      "Тот же гладкий сатин, только с рисунком: крупные цветы на белом и кремовом фоне. Ткань с деликатным блеском, приятно скользит и держит цвет — постель, которая сама задаёт настроение комнате.",
     kitchenBtn: "Смотреть кухню",
     pageRanforce: "Ранфорс",
     pageSateen: "Сатин",
@@ -144,6 +149,9 @@ export const ru = {
       "Плотный 100% хлопок с естественной матовой фактурой: дышит, не электризуется и уверенно держит форму после стирок. Простой, надёжный комфорт на каждый день.",
     sateen: "Сатин",
     sateenDescr: "Шелковистый и благородный. Роскошь, которую чувствуешь с первого прикосновения.",
+    sateenPrint: "Сатин с принтом",
+    sateenPrintDescr:
+      "Гладкий сатин с цветочным рисунком. Мягкий блеск ткани делает цвета глубже, а рисунок остаётся ярким после стирок.",
     sateenPremiumCrumb: "Сатин Премиум",
     sets: "Комплекты",
     bundles: "Наборы",
@@ -234,6 +242,11 @@ export const ru = {
         "<li>Сроки указаны в рабочих днях; в праздничные даты возможны задержки.</li><li>Курьер связывается заранее, чтобы уточнить удобное время доставки.</li><li>Мы всегда стараемся предупредить о возможных изменениях в сроках и сделать процесс максимально удобным.</li>",
     },
   },
+  reviews: {
+    title: "Отзывы наших клиентов",
+    subtitle: "Мы ценим каждое мнение — это помогает нам становиться лучше",
+    empty: "Отзывы скоро появятся.",
+  },
   form: {
     contactMethod: "Удобный способ связи",
     contactAria: "Номер телефона или username",
@@ -315,6 +328,9 @@ export const ru = {
       "Плотный 100% хлопок с естественной матовой фактурой: дышит, не электризуется и уверенно держит форму после стирок. Простой, надёжный комфорт на каждый день.",
     sateen: "Сатин",
     sateenDescr: "Постельное бельё из 100% хлопка Сатин — гладкое, мягкое и благородно блестящее.",
+    sateenPrint: "Сатин с принтом — постельное бельё с цветочным рисунком",
+    sateenPrintDescr:
+      "Постельное бельё из 100% хлопка: сатин с цветочным принтом. Сшито вручную в Молдове. Бесплатная доставка по Молдове от 1000 лей.",
     sets: "Комплекты",
     bundles: "Наборы",
     sheets: "Простыни",
@@ -351,6 +367,7 @@ export const ro = {
     sateenLuxe: "Sateen Luxe",
     ranforce: "Ranforce",
     sateen: "Satin",
+    sateenPrint: "Satin cu imprimeu",
     pureCottonRanforce: "100% Bumbac Ranforce",
   },
   footer: {
@@ -361,6 +378,7 @@ export const ro = {
     sheets: "Cearșafuri",
     pillowcases: "Fețe de pernă",
     fabricSateenPremium: "Satin Premium",
+    fabricSateenPrint: "Satin cu imprimeu",
     fabricRanforce: "100% Bumbac Ranforce",
     forClients: "Pentru clienți",
     contacts: "Contacte",
@@ -396,6 +414,9 @@ export const ro = {
     catSateen: "Lenjerie din Satin",
     catSateenDescr:
       "Bumbac premium cu suprafață netedă, aproape mătăsoasă: mai moale decât Ranforce, alunecă plăcut și oferă senzația de somn „de hotel”. Respirabil și rezistent pentru cei care iubesc tandrețea tactilă fără compromisuri.",
+    catSateenPrint: "Lenjerie din satin cu imprimeu",
+    catSateenPrintDescr:
+      "Același satin fin, dar cu imprimeu: flori mari pe fundal alb și crem. Țesătură cu luciu delicat, alunecă plăcut și își păstrează culoarea — o lenjerie care dă tonul întregii camere.",
     kitchenBtn: "Vezi bucătăria",
     pageRanforce: "Ranforce",
     pageSateen: "Satin",
@@ -472,6 +493,9 @@ export const ro = {
     sateen: "Satin",
     sateenDescr:
       "Mătăsos și nobil. Luxul pe care îl simți de la prima atingere.",
+    sateenPrint: "Satin cu imprimeu",
+    sateenPrintDescr:
+      "Satin fin cu imprimeu floral. Luciul discret al țesăturii adâncește culorile, iar imprimeul rămâne viu după spălări.",
     sateenPremiumCrumb: "Satin Premium",
     sets: "Seturi",
     bundles: "Truse",
@@ -562,6 +586,11 @@ export const ro = {
         "<li>Termenele sunt exprimate în zile lucrătoare; în zilele de sărbătoare pot apărea întârzieri.</li><li>Curierul vă contactează din timp pentru a stabili ora convenabilă de livrare.</li><li>Ne străduim mereu să vă anunțăm despre eventualele modificări ale termenelor și să facem procesul cât mai convenabil.</li>",
     },
   },
+  reviews: {
+    title: "Recenziile clienților noștri",
+    subtitle: "Apreciem fiecare opinie — ne ajută să devenim mai buni",
+    empty: "Recenziile vor apărea în curând.",
+  },
   form: {
     contactMethod: "Modalitate convenabilă de contact",
     contactAria: "Număr de telefon sau nume de utilizator",
@@ -643,6 +672,9 @@ export const ro = {
       "Bumbac 100% dens cu textură mată naturală: respiră, nu se electrizează și își păstrează forma după spălări. Confort simplu și sigur pentru fiecare zi.",
     sateen: "Satin",
     sateenDescr: "Lenjerie de pat din bumbac 100% Satin — netedă, moale și cu un luciu nobil.",
+    sateenPrint: "Satin cu imprimeu — lenjerie de pat cu model floral",
+    sateenPrintDescr:
+      "Lenjerie de pat din bumbac 100%: satin cu imprimeu floral. Cusută manual în Moldova. Livrare gratuită în Moldova de la 1000 lei.",
     sets: "Seturi",
     bundles: "Truse",
     sheets: "Cearșafuri",

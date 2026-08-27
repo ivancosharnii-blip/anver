@@ -24,6 +24,11 @@ export const CONTACTS = {
   deliveryFreeFrom: "1000 лей",
 } as const;
 
+export const RANFORCE_STOREPART = 387894771902;
+export const SATEEN_STOREPART = 377460312512;
+export const SATEEN_PRINT_STOREPART = 900000000001;
+export const SATEEN_PRINT_ENABLED = false;
+
 export const IMAGES = {
   logo: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3936-6637-4939-b739-313337343731/anver_logo.svg",
   logoWhite: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3562-6134-4032-b336-313839306666/anver_logo_white.svg",
@@ -57,6 +62,7 @@ export const IMAGES = {
   faviconAndroid: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3633-3761-4935-a539-646539346538/Fav_Android.png",
   ranforceThumb: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild6262-6438-4533-a361-346439393565/12_6.jpg",
   sateenThumb: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3461-6233-4637-a661-663661326437/10_4.jpg",
+  sateenPrintThumb: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/uploads/sateen-print/magnolia-bed.jpg",
   homeIcon: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3365-6464-4062-b561-663065346433/Home_Icon_2.svg",
 } as const;
 
