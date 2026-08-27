@@ -15,15 +15,30 @@ type UseCatalogOpts = {
   category?: string;
 };
 
+const CATEGORY_ORDER: Record<string, number> = {
+  "Комплект": 0,
+  "Пододеяльник": 1,
+  "Простынь": 2,
+  "Наволочки": 3,
+};
+
+function sortByCategory(list: Product[]): Product[] {
+  return [...list].sort((a, b) => {
+    const ao = CATEGORY_ORDER[a.category] ?? 999;
+    const bo = CATEGORY_ORDER[b.category] ?? 999;
+    return ao - bo;
+  });
+}
+
 export function useCatalogItems({ storepart, category }: UseCatalogOpts): Product[] {
   const [items, setItems] = useState<Product[]>(() => {
     if (storepart !== undefined) {
-      return hardcodedProducts.filter((p) => p.storepart === storepart);
+      return sortByCategory(hardcodedProducts.filter((p) => p.storepart === storepart));
     }
     if (category !== undefined) {
-      return hardcodedProducts.filter((p) => p.category === category);
+      return sortByCategory(hardcodedProducts.filter((p) => p.category === category));
     }
-    return hardcodedProducts;
+    return sortByCategory(hardcodedProducts);
   });
 
   useEffect(() => {
@@ -33,12 +48,13 @@ export function useCatalogItems({ storepart, category }: UseCatalogOpts): Produc
       )
       .then((data: { products?: Product[] }) => {
         if (cancelled || !Array.isArray(data.products)) return;
-        const filtered =
+        const filtered = sortByCategory(
           storepart !== undefined
             ? data.products.filter((p) => p.storepart === storepart)
             : category !== undefined
               ? data.products.filter((p) => p.category === category)
-              : data.products;
+              : data.products,
+        );
         if (filtered.length > 0) setItems(filtered);
       })
       .catch(() => {

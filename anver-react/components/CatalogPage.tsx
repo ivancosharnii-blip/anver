@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import type { Product } from "@/lib/products";
 import { useCatalogItems } from "@/lib/useCatalog";
-import { IMAGES } from "@/lib/site";
+import { IMAGES, SATEEN_PRINT_ENABLED } from "@/lib/site";
 import ProductCard from "./ProductCard";
+import ProductModal from "./ProductModal";
 import { useLang } from "@/context/LanguageContext";
 
 // Панель категорий — точная копия t978 (rec1386247771) из site/ranforce.html.
@@ -27,6 +30,7 @@ const CATEGORY_GROUPS = [
       // pure-cotton-ranforce→/ranforce; Sateen Luxe убран (товаров нет в выгрузке).
       { labelKey: "nav.sateenPremium", href: "/sateen" },
       { labelKey: "nav.pureCottonRanforce", href: "/ranforce" },
+      ...(SATEEN_PRINT_ENABLED ? [{ labelKey: "nav.sateenPrint", href: "/sateen-print" } as const] : []),
     ],
   },
 ];
@@ -67,6 +71,7 @@ export default function CatalogPage({
   showRating = false,
 }: CatalogPageProps) {
   const { t } = useLang();
+  const [active, setActive] = useState<Product | null>(null);
 
   const items = useCatalogItems({ storepart, category });
 
@@ -122,10 +127,11 @@ export default function CatalogPage({
           }}
         >
           {items.map((product) => (
-            <ProductCard key={product.uid} product={product} />
+            <ProductCard key={product.uid} product={product} onQuickView={setActive} />
           ))}
         </div>
       </div>
+      <ProductModal product={active} onClose={() => setActive(null)} />
     </section>
   );
 }
