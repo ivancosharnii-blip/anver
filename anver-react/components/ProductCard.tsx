@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatPrice, useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
-import { productRo, productMarkRo } from "@/lib/product-ro";
+import { productRo, productMarkRo, colorNameRo } from "@/lib/product-ro";
 import { colorHex } from "@/lib/colors";
 import styles from "./ProductCard.module.css";
 
@@ -134,7 +134,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
 
         {colors.length > 1 ? (
           <div className={styles.colors}>
-            <span className={styles.colorName}>{selectedColor}</span>
+            <span className={styles.colorName}>{lang === "ro" ? colorNameRo[selectedColor] ?? selectedColor : selectedColor}</span>
             <div className={styles.colorSwatches}>
               {colors.map((value, ci) => {
                 const preview = product.gallery[ci * perColor];
@@ -145,8 +145,8 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                     type="button"
                     className={`${styles.swatch} ${active ? styles.swatchActive : ""}`}
                     onClick={() => setSelectedColor(value)}
-                    aria-label={value}
-                    title={value}
+                    aria-label={lang === "ro" ? colorNameRo[value] ?? value : value}
+                    title={lang === "ro" ? colorNameRo[value] ?? value : value}
                   >
                     {colorHex(value) ? (
                       <span

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatPrice, useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
-import { productRo, productMarkRo, optionTitleRo } from "@/lib/product-ro";
+import { productRo, productMarkRo, optionTitleRo, colorNameRo } from "@/lib/product-ro";
 import { colorHex } from "@/lib/colors";
 import SizeTable from "./SizeTable";
 import styles from "./ProductModal.module.css";
@@ -340,7 +340,7 @@ function ProductModalInner({
                               style={{ objectFit: "cover" }}
                             />
                           ) : null}
-                          <span className={styles.colorCardName}>{value}</span>
+                          <span className={styles.colorCardName}>{lang === "ro" ? colorNameRo[value] ?? value : value}</span>
                         </button>
                       );
                     })}

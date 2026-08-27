@@ -28,6 +28,9 @@ export const COLOR_HEX: Record<string, string> = {
   "Shadow": "#161616",
   "Silver": "#bbbbbb",
   "Snow": "#e8e6e2",
+  "Магнолия": "#EFE2C8",
+  "Эвкалипт": "#B7C4AE",
+  "Камелия": "#E8D3C4",
 };
 
 /** Цвет расцветки или null, если она не описана. */

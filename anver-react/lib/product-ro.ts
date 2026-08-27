@@ -138,3 +138,10 @@ export const optionTitleRo: Record<string, string> = {
   Цвет: "Culoare",
   Размер: "Dimensiune",
 };
+
+// перевод названий расцветок (printed sateen)
+export const colorNameRo: Record<string, string> = {
+  "Магнолия": "Magnolia",
+  "Эвкалипт": "Eucalipt",
+  "Камелия": "Camelie",
+};
