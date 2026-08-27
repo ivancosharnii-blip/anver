@@ -6,6 +6,7 @@ import {
   STORAGE_BUCKET,
   deleteStorageFile,
 } from "@/lib/catalog";
+import { RANFORCE_STOREPART } from "@/lib/site";
 
 function bad(message: string) {
   return NextResponse.json({ error: message }, { status: 400 });
@@ -51,7 +52,7 @@ export async function POST(req: NextRequest) {
   const mark = String(form.get("mark") ?? "").trim();
   const category = String(form.get("category") ?? "").trim();
   const fabric = String(form.get("fabric") ?? "").trim();
-  const storepartRaw = Number(form.get("storepart") ?? 387894771902);
+  const storepartRaw = Number(form.get("storepart") ?? RANFORCE_STOREPART);
   const photo = form.get("photo");
 
   if (!title) return bad("Укажите название");
@@ -93,7 +94,7 @@ export async function POST(req: NextRequest) {
     mark,
     category,
     fabric,
-    storepart: Number.isFinite(storepartRaw) ? storepartRaw : 387894771902,
+    storepart: Number.isFinite(storepartRaw) ? storepartRaw : RANFORCE_STOREPART,
     gallery: [photoUrl],
     text: "",
     descr: "",
@@ -137,6 +138,11 @@ export async function PATCH(req: NextRequest) {
     }
   }
   if (body.mark !== undefined) patch.mark = String(body.mark).trim();
+  if (body.storepart !== undefined) {
+    const sp = Number(body.storepart);
+    if (!Number.isFinite(sp)) return bad("Некорректный storepart");
+    patch.storepart = sp;
+  }
   if (body.size_options !== undefined) {
     if (!Array.isArray(body.size_options)) return bad("size_options должен быть массивом");
     patch.size_options = body.size_options;

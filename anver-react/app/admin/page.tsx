@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Modal, Toast } from "./admin-ui";
+import { RANFORCE_STOREPART, SATEEN_STOREPART, SATEEN_PRINT_STOREPART } from "@/lib/site";
 
 /**
  * Главный дашборд админ-панели каталога.
@@ -27,7 +28,15 @@ type Product = {
 
 type ToastState = { message: string; type: "ok" | "err" };
 
-const EMPTY_ADD = { title: "", price: "", priceold: "", mark: "", category: "", fabric: "" };
+const EMPTY_ADD = {
+  title: "",
+  price: "",
+  priceold: "",
+  mark: "",
+  category: "",
+  fabric: "",
+  storepart: String(RANFORCE_STOREPART),
+};
 
 function fmtPrice(n: number | null | undefined): string {
   if (n === null || n === undefined) return "";
@@ -57,7 +66,7 @@ export default function AdminPage() {
 
   // Изменение цены
   const [editProduct, setEditProduct] = useState<Product | null>(null);
-  const [editForm, setEditForm] = useState({ price: "", priceold: "", mark: "" });
+  const [editForm, setEditForm] = useState({ price: "", priceold: "", mark: "", storepart: String(RANFORCE_STOREPART) });
   const [editError, setEditError] = useState("");
   const [editing, setEditing] = useState(false);
 
@@ -69,19 +78,6 @@ export default function AdminPage() {
 
   // Удаление фото
   const [photosProduct, setPhotosProduct] = useState<Product | null>(null);
-
-  // Отзывы на модерацию
-  type Review = {
-    id: string;
-    name: string;
-    text: string;
-    rating: number;
-    photo_url: string | null;
-    product_uid: string | null;
-    city: string | null;
-    moderated: boolean;
-    created_at: string;
-  };
 
   // Заказ из таблицы public.orders
   type Order = {
@@ -100,14 +96,10 @@ export default function AdminPage() {
     items: { uid: number | string; title: string; qty: number; price: number; options?: { color?: string; size?: string } | null }[] | null;
   };
 
-  const [pendingReviews, setPendingReviews] = useState<Review[] | null>(null);
-  const [reviewsLoading, setReviewsLoading] = useState(true);
-
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [ordersLoading, setOrdersLoading] = useState(true);
 
   const reqId = useRef(0);
-  const reviewReqId = useRef(0);
   const orderReqId = useRef(0);
   const firstLoad = useRef(true);
 
@@ -143,33 +135,6 @@ export default function AdminPage() {
     return () => clearTimeout(t);
   }, [q, load]);
 
-  // Загрузка отзывов на модерацию
-  const loadReviews = useCallback(async () => {
-    const id = ++reviewReqId.current;
-    setReviewsLoading(true);
-    try {
-      const res = await fetch("/api/admin/reviews");
-      if (res.status === 401) {
-        window.location.href = "/admin/login";
-        return;
-      }
-      if (!res.ok) throw new Error("bad status " + res.status);
-      const data = (await res.json()) as { reviews?: Review[] };
-      if (reviewReqId.current !== id) return;
-      setPendingReviews(data.reviews ?? []);
-    } catch {
-      if (reviewReqId.current !== id) return;
-      setPendingReviews([]);
-    } finally {
-      if (reviewReqId.current === id) setReviewsLoading(false);
-    }
-  }, []);
-
-  // Загружаем отзывы при монтировании
-  useEffect(() => {
-    void loadReviews();
-  }, [loadReviews]);
-
   // Загрузка заказов
   const loadOrders = useCallback(async () => {
     const id = ++orderReqId.current;
@@ -196,42 +161,6 @@ export default function AdminPage() {
   useEffect(() => {
     void loadOrders();
   }, [loadOrders]);
-
-  const approveReview = async (id: string) => {
-    try {
-      const res = await fetch("/api/admin/reviews", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id }),
-      });
-      if (res.status === 401) {
-        window.location.href = "/admin/login";
-        return;
-      }
-      if (!res.ok) throw new Error("bad status");
-      setToast({ message: "Отзыв одобрен", type: "ok" });
-      void loadReviews();
-    } catch {
-      setToast({ message: "Не удалось одобрить отзыв", type: "err" });
-    }
-  };
-
-  const rejectReview = async (id: string) => {
-    try {
-      const res = await fetch(`/api/admin/reviews?id=${encodeURIComponent(id)}`, {
-        method: "DELETE",
-      });
-      if (res.status === 401) {
-        window.location.href = "/admin/login";
-        return;
-      }
-      if (!res.ok) throw new Error("bad status");
-      setToast({ message: "Отзыв отклонён", type: "ok" });
-      void loadReviews();
-    } catch {
-      setToast({ message: "Не удалось отклонить отзыв", type: "err" });
-    }
-  };
 
   // Автоскрытие уведомлений.
   useEffect(() => {
@@ -304,7 +233,7 @@ export default function AdminPage() {
     if (addForm.mark.trim() !== "") fd.set("mark", addForm.mark.trim());
     if (addForm.category.trim() !== "") fd.set("category", addForm.category.trim());
     if (addForm.fabric.trim() !== "") fd.set("fabric", addForm.fabric.trim());
-    fd.set("storepart", "387894771902");
+    fd.set("storepart", addForm.storepart);
     fd.set("photo", addPhoto);
 
     setAdding(true);
@@ -336,6 +265,7 @@ export default function AdminPage() {
       price: String(p.price),
       priceold: p.priceold != null ? String(p.priceold) : "",
       mark: p.mark ?? "",
+      storepart: String(p.storepart ?? RANFORCE_STOREPART),
     });
     setEditError("");
     setEditProduct(p);
@@ -418,7 +348,13 @@ export default function AdminPage() {
       const res = await fetch("/api/admin/products", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: editProduct.id, price, priceold, mark: editForm.mark.trim() }),
+        body: JSON.stringify({
+          id: editProduct.id,
+          price,
+          priceold,
+          mark: editForm.mark.trim(),
+          storepart: Number(editForm.storepart),
+        }),
       });
       if (res.status === 401) {
         window.location.href = "/admin/login";
@@ -830,6 +766,22 @@ export default function AdminPage() {
               />
             </div>
             <div className="adm-field">
+              <label className="adm-label" htmlFor="adm-add-storepart">
+                Ткань <span className="adm-required">*</span>
+              </label>
+              <select
+                id="adm-add-storepart"
+                className="adm-input"
+                value={addForm.storepart}
+                onChange={(e) => setAddForm({ ...addForm, storepart: e.target.value })}
+                required
+              >
+                <option value={String(RANFORCE_STOREPART)}>Ранфорс</option>
+                <option value={String(SATEEN_STOREPART)}>Сатин</option>
+                <option value={String(SATEEN_PRINT_STOREPART)}>Сатин с принтом</option>
+              </select>
+            </div>
+            <div className="adm-field">
               <label className="adm-label" htmlFor="adm-add-photo">
                 Фото <span className="adm-required">*</span>
               </label>
@@ -901,6 +853,22 @@ export default function AdminPage() {
                 onChange={(e) => setEditForm({ ...editForm, mark: e.target.value })}
                 placeholder="Например: Выгода 10%"
               />
+            </div>
+            <div className="adm-field">
+              <label className="adm-label" htmlFor="adm-edit-storepart">
+                Ткань <span className="adm-required">*</span>
+              </label>
+              <select
+                id="adm-edit-storepart"
+                className="adm-input"
+                value={editForm.storepart}
+                onChange={(e) => setEditForm({ ...editForm, storepart: e.target.value })}
+                required
+              >
+                <option value={String(RANFORCE_STOREPART)}>Ранфорс</option>
+                <option value={String(SATEEN_STOREPART)}>Сатин</option>
+                <option value={String(SATEEN_PRINT_STOREPART)}>Сатин с принтом</option>
+              </select>
             </div>
             {editError && <p className="adm-form-error">{editError}</p>}
             <div className="adm-form-actions">
@@ -1108,82 +1076,6 @@ export default function AdminPage() {
                     </td>
                     <td style={{ maxWidth: 220, wordBreak: "break-word", fontSize: 13 }}>
                       {o.message && o.message.trim() ? o.message : "—"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-
-      {/* Отзывы на модерации */}
-      <div className="adm-card" style={{ marginTop: 24 }}>
-        <div className="adm-header" style={{ padding: "14px 20px", marginBottom: 0 }}>
-          <h2 className="adm-title" style={{ fontSize: 18 }}>
-            Отзывы на модерации
-            {pendingReviews !== null && (
-              <span className="adm-count">{pendingReviews.length}</span>
-            )}
-          </h2>
-          <button className="adm-btn" type="button" onClick={() => void loadReviews()}>
-            Обновить
-          </button>
-        </div>
-        {reviewsLoading && pendingReviews === null ? (
-          <div className="adm-status">Загрузка отзывов…</div>
-        ) : pendingReviews === null || pendingReviews.length === 0 ? (
-          <div className="adm-status">Нет отзывов на модерации</div>
-        ) : (
-          <div className="adm-table-wrap">
-            <table className="adm-table">
-              <thead>
-                <tr>
-                  <th>Дата</th>
-                  <th>Имя</th>
-                  <th>Город</th>
-                  <th>Рейтинг</th>
-                  <th>Текст</th>
-                  <th>Товар</th>
-                  <th>Действия</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pendingReviews.map((r) => (
-                  <tr key={r.id}>
-                    <td style={{ whiteSpace: "nowrap", fontSize: 13 }}>
-                      {new Date(r.created_at).toLocaleDateString("ru-RU", {
-                        day: "numeric",
-                        month: "short",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </td>
-                    <td className="adm-title-cell">{r.name}</td>
-                    <td>{r.city || "—"}</td>
-                    <td>{"★".repeat(r.rating) + "☆".repeat(5 - r.rating)}</td>
-                    <td style={{ maxWidth: 300, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                      {r.text}
-                    </td>
-                    <td style={{ fontSize: 13 }}>{r.product_uid || "—"}</td>
-                    <td>
-                      <div className="adm-actions">
-                        <button
-                          className="adm-link-btn"
-                          style={{ color: "#2e7d32" }}
-                          type="button"
-                          onClick={() => void approveReview(r.id)}
-                        >
-                          Одобрить
-                        </button>
-                        <button
-                          className="adm-link-btn adm-link-danger"
-                          type="button"
-                          onClick={() => void rejectReview(r.id)}
-                        >
-                          Отклонить
-                        </button>
-                      </div>
                     </td>
                   </tr>
                 ))}
