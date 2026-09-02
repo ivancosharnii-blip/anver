@@ -171,6 +171,19 @@
   padding: 12px 14px 14px;
 }
 
+.titlePriceWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.titlePriceWrap:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
 .title {
   font-size: var(--step-small);
   font-weight: 500;
@@ -225,6 +238,7 @@
 }
 
 .colorSwatches {
+  position: relative;
   display: flex;
   flex-wrap: nowrap;
   gap: var(--space-2);
@@ -233,6 +247,26 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Мягкая подсказка что ряд скроллится — градиент справа */
+.colorSwatches::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 6px;
+  width: 24px;
+  background: linear-gradient(to right, transparent, var(--color-surface));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@media (pointer: coarse) {
+  .colorSwatches::after {
+    opacity: 1;
+  }
 }
 
 .colorSwatches::-webkit-scrollbar {
@@ -258,6 +292,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* На touch-устройствах — минимум 44×44 без визуального увеличения точки */
+@media (pointer: coarse) {
+  .swatch {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+  }
 }
 
 .swatch img {
@@ -338,4 +383,25 @@
 .sizeBtn:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+/* Мобильная сетка 2 в ряд: компактнее карточка, чтобы страница не была 12400px */
+@media (max-width: 640px) {
+  .body {
+    padding: 10px 10px 12px;
+    gap: 4px;
+  }
+  .title {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .price {
+    font-size: 15px;
+  }
+  .priceOld {
+    font-size: 12px;
+  }
+  .colorName {
+    font-size: 12px;
+  }
 }

@@ -7,6 +7,7 @@ import { CONTACTS, DELIVERY, IMAGES } from "@/lib/site";
 import { formatPrice, getCartItemKey, useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
 import { productRo } from "@/lib/product-ro";
+import { displayBedSizeLabel } from "@/lib/bed-sizes";
 import { postJson } from "@/lib/post-json";
 import { CROSS_SELL } from "@/lib/cross-sell";
 
@@ -28,6 +29,21 @@ const drawerStyle: CSSProperties = {
   width: "min(560px, 100%)",
   background: "var(--color-bg)",
   boxShadow: "-8px 0 24px rgba(0, 0, 0, 0.15)",
+  display: "flex",
+  flexDirection: "column",
+  overflow: "hidden",
+};
+
+// Скроллируемая область под шапкой: все ниже заголовка — линии, кросс-селл, форма, итоги и кнопка
+// живут в одном скролле, чтобы на любом экране всё было достижимо.
+// flex:1 + minHeight:0 позволяет сжиматься, -webkit-overflow-scrolling даёт инерцию на iOS,
+// env(safe-area-inset-bottom) уважает вырез на телефонах с чёлкой.
+const scrollBodyStyle: CSSProperties = {
+  flex: "1 1 auto",
+  minHeight: 0,
+  overflowY: "auto",
+  // @ts-ignore — вендорное свойство для инерционного скролла на iOS
+  WebkitOverflowScrolling: "touch",
   display: "flex",
   flexDirection: "column",
 };
@@ -165,8 +181,7 @@ export default function CartDrawer() {
         {ctx.items.length === 0 ? (
           <div
             style={{
-              flex: 1,
-              display: "flex",
+              ...scrollBodyStyle,
               alignItems: "center",
               justifyContent: "center",
               color: "var(--color-muted)",
@@ -177,11 +192,11 @@ export default function CartDrawer() {
             {t("cart.empty")}
           </div>
         ) : (
-          <>
+          <div style={scrollBodyStyle}>
             <ul
               style={{
-                flex: 1,
-                overflowY: "auto",
+                flex: "0 0 auto",
+                overflow: "visible",
                 listStyle: "none",
                 padding: "16px 24px",
                 margin: 0,
@@ -210,7 +225,7 @@ export default function CartDrawer() {
                     ) : null}
                     {item.size ? (
                       <div style={{ fontSize: 13, color: "var(--color-muted)", marginTop: 2 }}>
-                        {item.size}
+                        {displayBedSizeLabel(item.size, lang)}
                       </div>
                     ) : null}
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--color-text)", marginTop: 6 }}>
@@ -308,7 +323,14 @@ export default function CartDrawer() {
                 </div>
               </div>
             ) : null}
-            <div style={{ flexShrink: 0, padding: "20px 24px", borderTop: "1px solid var(--color-border)" }}>
+            <div
+              style={{
+                flexShrink: 0,
+                padding: "20px 24px",
+                paddingBottom: "calc(20px + env(safe-area-inset-bottom))",
+                borderTop: "1px solid var(--color-border)",
+              }}
+            >
               <div style={{ display: "grid", gap: 12, marginBottom: 16 }}>
                 <div>
                   <input
@@ -538,7 +560,7 @@ export default function CartDrawer() {
                 {sending ? t("cart.sending") : sendError ? t("cart.retry") : t("cart.checkout")}
               </button>
             </div>
-          </>
+          </div>
         )}
       </aside>
     </>

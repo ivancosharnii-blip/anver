@@ -151,6 +151,7 @@ export default function FeedbackForm() {
           type="text"
           name="name"
           autoComplete="name"
+          placeholder={t("feedback.nameAria")}
           aria-label={t("feedback.nameAria")}
           style={fieldStyle}
         />

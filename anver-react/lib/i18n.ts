@@ -13,6 +13,7 @@ export const ru = {
     saleBadge: "до -50%",
     contacts: "Контакты",
     reviews: "Отзывы",
+    menu: "Меню",
     constructor: "Конструктор белья (скоро)",
     categories: "Категории",
     fabrics: "Ткани",
@@ -76,6 +77,7 @@ export const ru = {
     catSateenPrintDescr:
       "Тот же гладкий сатин, только с рисунком: крупные цветы на белом и кремовом фоне. Ткань с деликатным блеском, приятно скользит и держит цвет — постель, которая сама задаёт настроение комнате.",
     kitchenBtn: "Смотреть кухню",
+    reviewsTitle: "Что говорят покупатели",
     pageRanforce: "Ранфорс",
     pageSateen: "Сатин",
     pageSateenDescr: "Шелковистый и благородный. Роскошь, которую чувствуешь с первого прикосновения.",
@@ -246,6 +248,8 @@ export const ru = {
     title: "Отзывы наших клиентов",
     subtitle: "Мы ценим каждое мнение — это помогает нам становиться лучше",
     empty: "Отзывы скоро появятся.",
+    prev: "Предыдущий отзыв",
+    next: "Следующий отзыв",
   },
   form: {
     contactMethod: "Удобный способ связи",
@@ -355,6 +359,7 @@ export const ro = {
     saleBadge: "până la -50%",
     contacts: "Contacte",
     reviews: "Recenzii",
+    menu: "Meniu",
     constructor: "Configurator lenjerie (în curând)",
     categories: "Categorii",
     fabrics: "Țesături",
@@ -418,6 +423,7 @@ export const ro = {
     catSateenPrintDescr:
       "Același satin fin, dar cu imprimeu: flori mari pe fundal alb și crem. Țesătură cu luciu delicat, alunecă plăcut și își păstrează culoarea — o lenjerie care dă tonul întregii camere.",
     kitchenBtn: "Vezi bucătăria",
+    reviewsTitle: "Ce spun clienții",
     pageRanforce: "Ranforce",
     pageSateen: "Satin",
     pageSateenDescr:
@@ -590,6 +596,8 @@ export const ro = {
     title: "Recenziile clienților noștri",
     subtitle: "Apreciem fiecare opinie — ne ajută să devenim mai buni",
     empty: "Recenziile vor apărea în curând.",
+    prev: "Recenzia anterioară",
+    next: "Recenzia următoare",
   },
   form: {
     contactMethod: "Modalitate convenabilă de contact",

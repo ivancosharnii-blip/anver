@@ -65,6 +65,20 @@ export default function FloatingButtons() {
   return (
     <>
       <style>{`
+        /* Контейнер плавающей кнопки: z-index ниже модалки (1000) и липкой панели (1100), чтобы не перекрывать */
+        .fb-wrap {
+          position: fixed;
+          bottom: 50px;
+          right: 65px;
+          z-index: 850;
+          pointer-events: none;
+        }
+        @media (max-width: 640px) {
+          .fb-wrap {
+            bottom: 90px;
+            right: 16px;
+          }
+        }
         .fb-main {
           width: 60px;
           height: 60px;
@@ -180,12 +194,8 @@ export default function FloatingButtons() {
       `}</style>
 
       <div
+        className="fb-wrap"
         style={{
-          position: "fixed",
-          bottom: 50,
-          right: 65,
-          zIndex: 100000,
-          pointerEvents: "none",
           // Пока открыта корзина — скрываем, чтобы кружок не перекрывал
           // итог/прогресс-бар оформления заказа (кнопки там не нужны).
           display: cartOpen ? "none" : "block",

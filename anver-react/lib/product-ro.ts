@@ -66,6 +66,24 @@ export const productRo: Record<number, ProductRo> = {
       '<div style="font-size: 14px;" data-customstyle="yes">Satin</div>',
   },
 
+  // ── Сатин с принтом (Satin cu imprimeu) ─────────────────────────────
+  1787848258002: {
+    title: "Husă de pilota",
+    text: "Husă de pilota din Satin cu imprimeu: țesătură netedă cu luciu delicat, imprimeu floral mare care își păstrează culoarea după spălări. 100% bumbac, cusută manual la Ceadîr-Lunga.",
+  },
+  1787848258013: {
+    title: "Cearșaf",
+    text: "Cearșaf din Satin cu imprimeu. Țesătură netedă, răcoroasă la atingere, imprimeul nu se decolorează. 100% bumbac, cusut manual.",
+  },
+  1787848258017: {
+    title: "Fețe de pernă",
+    text: "Fețe de pernă din Satin cu imprimeu, două bucăți în set. Luciu delicat al țesăturii, cusătură îngrijită pe margine. 100% bumbac.",
+  },
+  1787848258022: {
+    title: "Set de lenjerie de pat",
+    text: "Set din Satin cu imprimeu: husă de pilota, cearșaf și două fețe de pernă. Țesătură netedă cu luciu delicat, imprimeu floral mare. 100% bumbac, cusut manual la Ceadîr-Lunga.",
+  },
+
   // ── Кухня (Bucătărie — fețe de masă) ────────────────────────────────
   90001: {
     title: "Lavandă",

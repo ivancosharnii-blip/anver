@@ -824,7 +824,11 @@ export default function AdminPage() {
                 inputMode="decimal"
                 value={editForm.price}
                 onChange={(e) => setEditForm({ ...editForm, price: e.target.value })}
+                disabled={((editProduct as unknown as { size_options?: unknown[] })?.size_options?.length ?? 0) > 0}
               />
+              {((editProduct as unknown as { size_options?: unknown[] })?.size_options?.length ?? 0) > 0 ? (
+                <div className="adm-hint">Цена берётся из размеров. Измените цены в «Размеры».</div>
+              ) : null}
             </div>
             <div className="adm-field">
               <label className="adm-label" htmlFor="adm-edit-priceold">

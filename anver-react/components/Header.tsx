@@ -246,7 +246,7 @@ export default function Header() {
               type="button"
               className="anver-hd__burger"
               onClick={() => setMenuOpen(true)}
-              aria-label={t("nav.contacts")}
+              aria-label={t("nav.menu")}
             >
               <BurgerIcon />
             </button>

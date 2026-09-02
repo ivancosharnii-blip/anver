@@ -21,6 +21,9 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = LANG_STORAGE_KEY;
 
+// Fallback для первого визита без cookie: читает localStorage и язык браузера.
+// Вызывается только после гидратации (в useEffect), чтобы сервер и клиент
+// отрендерили одинаковую разметку и не было "Hydration failed".
 function getInitialLang(): Lang {
   if (typeof window === "undefined") return "ru";
   const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -31,8 +34,26 @@ function getInitialLang(): Lang {
   return "ru";
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(getInitialLang);
+export function LanguageProvider({
+  children,
+  initialLang = "ru" as Lang,
+}: {
+  children: ReactNode;
+  initialLang?: Lang;
+}) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
+
+  // После гидратации: если cookie отсутствует, откатываемся на localStorage / navigator.
+  // Когда cookie есть, уважаем значение с сервера и ничего не меняем.
+  useEffect(() => {
+    const hasCookie = document.cookie
+      .split("; ")
+      .some((c) => c.startsWith(`${STORAGE_KEY}=`));
+    if (hasCookie) return;
+    const fallback = getInitialLang();
+    if (fallback !== initialLang) setLangState(fallback);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, lang);

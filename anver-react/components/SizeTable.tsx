@@ -1,23 +1,13 @@
 "use client";
 
 import { useLang } from "@/context/LanguageContext";
+import { BED_SIZES } from "@/lib/bed-sizes";
 
 type SizeTablePopupProps = {
   onClose: () => void;
 };
 
-// Реальные размеры постельного белья Anver
-const SIZES_RU = [
-  { label: "Полуторный", duvet: "150×225", sheet: "150×240", pillows: "50×70 (2)" },
-  { label: "Двуспальный", duvet: "180×225", sheet: "200×240", pillows: "50×70 (2)" },
-  { label: "Евро", duvet: "200×225", sheet: "220×240", pillows: "50×70 (2)" },
-];
-
-const SIZES_RO = [
-  { label: "Set Single", duvet: "150×225", sheet: "150×240", pillows: "50×70 (2)" },
-  { label: "Set Dublu", duvet: "180×225", sheet: "200×240", pillows: "50×70 (2)" },
-  { label: "Set Euro", duvet: "200×225", sheet: "220×240", pillows: "50×70 (2)" },
-];
+// Реальные размеры постельного белья Anver — берутся из единого источника lib/bed-sizes.ts
 
 /** Заголовки столбцов таблицы: RU/RO */
 const HEADERS_RU = ["Размер", "Пододеяльник", "Простыня", "Наволочки"] as const;
@@ -25,7 +15,6 @@ const HEADERS_RO = ["Dimensiune", "Cearșaf de plapumă", "Cearșaf", "2 fețe d
 
 export default function SizeTable({ onClose }: SizeTablePopupProps) {
   const { t, lang } = useLang();
-  const sizes = lang === "ro" ? SIZES_RO : SIZES_RU;
   const headers = lang === "ro" ? HEADERS_RO : HEADERS_RU;
 
   return (
@@ -102,27 +91,30 @@ export default function SizeTable({ onClose }: SizeTablePopupProps) {
             </tr>
           </thead>
           <tbody>
-            {sizes.map((row) => (
-              <tr
-                key={row.label}
-                style={{
-                  borderBottom: "1px solid #eee",
-                }}
-              >
-                <td style={{ padding: "10px 12px", fontWeight: 500, color: "var(--color-text)" }}>
-                  {row.label}
-                </td>
-                <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
-                  {row.duvet}
-                </td>
-                <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
-                  {row.sheet}
-                </td>
-                <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
-                  {row.pillows}
-                </td>
-              </tr>
-            ))}
+            {BED_SIZES.map((row) => {
+              const label = lang === "ro" ? row.labelRo : row.labelRu;
+              return (
+                <tr
+                  key={row.labelRu}
+                  style={{
+                    borderBottom: "1px solid #eee",
+                  }}
+                >
+                  <td style={{ padding: "10px 12px", fontWeight: 500, color: "var(--color-text)" }}>
+                    {label}
+                  </td>
+                  <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
+                    {row.duvet}
+                  </td>
+                  <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
+                    {row.sheet}
+                  </td>
+                  <td style={{ padding: "10px 12px", textAlign: "center", color: "var(--color-text)" }}>
+                    {row.pillowcases}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
 

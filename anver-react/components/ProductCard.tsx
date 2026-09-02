@@ -35,6 +35,13 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
   const title = ro?.title ?? product.title;
   const mark = product.mark ? (lang === "ro" ? productMarkRo[product.mark] ?? product.mark : product.mark) : null;
 
+  // Цена на карточке: если есть размеры — минимальная из них (инвариант проекта, см. lib/kitchen.ts),
+  // иначе базовая цена товара. priceold и скидка не трогаем.
+  const displayPrice =
+    product.sizeOptions && product.sizeOptions.length > 0
+      ? Math.min(...product.sizeOptions.map((s) => s.price))
+      : product.price;
+
   useEffect(() => {
     return () => {
       if (timer.current) clearTimeout(timer.current);
@@ -120,17 +127,32 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
         </button>
       </div>
       <div className={styles.body}>
-        <h3 className={styles.title}>{title}</h3>
-        {product.price > 0 ? (
-          <div className={styles.prices}>
-            <span className={`${styles.price} ${product.priceold ? styles.discount : ""}`}>
-              {formatPrice(product.price, lang)}
-            </span>
-            {product.priceold ? (
-              <span className={styles.priceOld}>{formatPrice(product.priceold, lang)}</span>
-            ) : null}
-          </div>
-        ) : null}
+        {/* Заголовок и цена открывают карточку — один доступный контрол, без вложенности */}
+        <div
+          className={styles.titlePriceWrap}
+          role="button"
+          tabIndex={0}
+          onClick={() => onQuickView?.(product)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onQuickView?.(product);
+            }
+          }}
+          aria-label={title}
+        >
+          <h3 className={styles.title}>{title}</h3>
+          {displayPrice > 0 ? (
+            <div className={styles.prices}>
+              <span className={`${styles.price} ${product.priceold ? styles.discount : ""}`}>
+                {formatPrice(displayPrice, lang)}
+              </span>
+              {product.priceold ? (
+                <span className={styles.priceOld}>{formatPrice(product.priceold, lang)}</span>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
 
         {colors.length > 1 ? (
           <div className={styles.colors}>

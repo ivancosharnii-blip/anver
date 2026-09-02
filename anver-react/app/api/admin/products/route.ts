@@ -145,7 +145,33 @@ export async function PATCH(req: NextRequest) {
   }
   if (body.size_options !== undefined) {
     if (!Array.isArray(body.size_options)) return bad("size_options должен быть массивом");
+    // Валидация элементов: каждый — {label: string, price: finite number >=0}
+    for (const entry of body.size_options as unknown[]) {
+      const e = entry as { label?: unknown; price?: unknown };
+      if (
+        typeof e !== "object" ||
+        e === null ||
+        typeof e.label !== "string" ||
+        e.label.trim() === "" ||
+        typeof e.price !== "number" ||
+        !Number.isFinite(e.price) ||
+        e.price < 0
+      ) {
+        return bad("Некорректные размеры");
+      }
+    }
     patch.size_options = body.size_options;
+    // Инвариант проекта: базовая цена равна минимальной цене среди размеров (см. lib/kitchen.ts — price из SIZES[0].price).
+    // Если размеры переданы непустым массивом и явная цена не указана — синхронизируем price.
+    if (
+      Array.isArray(body.size_options) &&
+      body.size_options.length > 0 &&
+      patch.price === undefined
+    ) {
+      const prices = (body.size_options as { price: number }[]).map((s) => s.price);
+      const minPrice = Math.min(...prices);
+      if (Number.isFinite(minPrice)) patch.price = minPrice;
+    }
   }
 
   if (Object.keys(patch).length === 0) return bad("Нет полей для обновления");

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import CatalogSection from "./CatalogSection";
+import ReviewsStrip from "./ReviewsStrip";
 import { IMAGES, RATING, RANFORCE_STOREPART, SATEEN_STOREPART, SATEEN_PRINT_STOREPART } from "@/lib/site";
 import { useLang } from "@/context/LanguageContext";
 
@@ -237,37 +238,6 @@ export default function HomePage() {
           .anv-about__img-tall-wrap { width: 100%; }
         }
 
-        /* Kitchen CTA band — full-bleed warm */
-        .anv-kitchen-band {
-          background: var(--color-bg-warm);
-          border-top: 1px solid var(--color-border-warm);
-          border-bottom: 1px solid var(--color-border-warm);
-        }
-        .anv-kitchen-cta {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-          padding: 48px 20px;
-        }
-        .anv-kitchen-cta h2 {
-          font-family: var(--font-display);
-          font-size: var(--step-h2);
-          font-weight: 500;
-          color: var(--color-text);
-          margin-bottom: 12px;
-        }
-        .anv-kitchen-cta p {
-          font-size: var(--step-body);
-          color: var(--color-text-soft);
-          max-width: 52ch;
-          margin-bottom: 24px;
-          line-height: 1.65;
-        }
-        @media (max-width: 640px) {
-          .anv-kitchen-cta { padding: 32px 16px; }
-        }
-
         /* Contacts / consultation */
         .anv-contacts { background: var(--color-bg-warm); padding: var(--space-9) 0; }
         @media (max-width: 640px) {
@@ -438,16 +408,14 @@ export default function HomePage() {
         anchor="bedding-print"
       />
 
-      {/* Kitchen CTA band */}
-      <section id="kitchen" className="anv-kitchen-band section">
-        <div className="container">
-          <div className="anv-kitchen-cta">
-            <h2>{t("page.kitchen")}</h2>
-            <p>{t("page.kitchenDescr")}</p>
-            <a href="/kitchen" className="btn btn-primary">
-              {t("home.kitchenBtn")}
-            </a>
-          </div>
+      <ReviewsStrip />
+
+      {/* Kitchen link — centred pill */}
+      <section id="kitchen" style={{ background: "var(--color-bg)", padding: "var(--space-6) 0" }}>
+        <div className="container" style={{ display: "flex", justifyContent: "center" }}>
+          <a href="/kitchen" className="btn btn-primary">
+            {t("home.kitchenBtn")}
+          </a>
         </div>
       </section>
 

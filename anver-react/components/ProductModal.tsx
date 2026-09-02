@@ -7,6 +7,7 @@ import { formatPrice, useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
 import { productRo, productMarkRo, optionTitleRo, colorNameRo } from "@/lib/product-ro";
 import { colorHex } from "@/lib/colors";
+import { displayBedSizeLabel, bedSizeDimensions } from "@/lib/bed-sizes";
 import SizeTable from "./SizeTable";
 import styles from "./ProductModal.module.css";
 
@@ -398,6 +399,12 @@ function ProductModalInner({
                   <div className={styles.optionValues}>
                     {sizeOptions.map((s) => {
                       const active = selectedSize === s.label;
+                      // Для отображения переводим метку размера (как для цвета через colorNameRo),
+                      // в корзину/заказ уходит каноническая русская метка s.label.
+                      const displayLabel = displayBedSizeLabel(s.label, lang);
+                      // Размеры под кнопкой — по категории товара, берём из lib/bed-sizes.ts.
+                      // Для кухни/фартуков bedSizeDimensions вернёт null — не показываем.
+                      const dims = bedSizeDimensions(s.label, product.category);
                       return (
                         <button
                           key={s.label}
@@ -405,11 +412,33 @@ function ProductModalInner({
                           className={`${styles.colorBtn} ${active ? styles.colorBtnActive : ""}`}
                           onClick={() => setSelectedSize(s.label)}
                           aria-pressed={active}
+                          style={{
+                            display: "inline-flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            gap: 2,
+                            whiteSpace: "normal",
+                            wordBreak: "break-word",
+                            textAlign: "center",
+                          }}
                         >
-                          {s.label}{" "}
-                          <span style={{ opacity: 0.65, fontSize: 12 }}>
-                            {formatPrice(s.price, lang)}
+                          <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
+                            <span>{displayLabel}</span>
+                            <span style={{ opacity: 0.65, fontSize: 12 }}>{formatPrice(s.price, lang)}</span>
                           </span>
+                          {dims ? (
+                            <span
+                              style={{
+                                fontSize: 11,
+                                lineHeight: 1.3,
+                                color: "var(--color-muted)",
+                                whiteSpace: "normal",
+                                wordBreak: "break-word",
+                              }}
+                            >
+                              {dims}
+                            </span>
+                          ) : null}
                         </button>
                       );
                     })}
