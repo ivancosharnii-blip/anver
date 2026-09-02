@@ -20,3 +20,6 @@ _anver-images-staging/
 
 # временные свалки для переноса ассетов — не в git
 _incoming/
+
+.vercel
+.env*

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkAdmin } from "@/lib/admin-auth";
+import { checkAdmin } from "./lib/admin-auth";
 
 // Проверка токена использует ADMIN_SESSION_SECRET (см. lib/admin-auth.ts).
 
