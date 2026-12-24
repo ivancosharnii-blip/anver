@@ -14,6 +14,10 @@ import {
 import type { Product } from "@/lib/products";
 import { CURRENCY } from "@/lib/site";
 
+/** Событие «товар добавлен в корзину». */
+export const ADDED_EVENT = "anver:added";
+export type AddedDetail = { uid: number; title: string; image: string; color?: string; size?: string; quantity: number };
+
 export type CartItem = {
   uid: number;
   title: string;
@@ -159,6 +163,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
           },
         ];
       });
+      // Событие для отклика интерфейса: всплывашка «Добавлено» и прыжок счётчика (components/rd/AddedToast.tsx).
+      if (typeof window !== "undefined") {
+        const detail: AddedDetail = {
+          uid: product.uid,
+          title: product.title,
+          image: (color ? colorPhotos(product, color)[0] : undefined) ?? product.gallery[0] ?? "",
+          color,
+          size,
+          quantity,
+        };
+        window.dispatchEvent(new CustomEvent<AddedDetail>(ADDED_EVENT, { detail }));
+      }
     },
     [],
   );

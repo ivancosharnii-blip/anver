@@ -11,6 +11,8 @@ import Footer from "@/components/Footer";
 import MobileMenu from "@/components/MobileMenu";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingButtons from "@/components/FloatingButtons";
+import AddedToast from "@/components/rd/AddedToast";
+import Motion from "@/components/rd/Motion";
 import { dictionaries, LANG_STORAGE_KEY, type Lang } from "@/lib/i18n";
 
 // Палитра Е «Молдавский синий» (решение Вани 2026-12-24): текст Onest, заголовки Jost.
@@ -67,6 +69,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <Footer />
             <MobileMenu />
             <CartDrawer />
+            <AddedToast />
+            <Motion />
             <FloatingButtons />
           </CartProvider>
         </LanguageProvider>

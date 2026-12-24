@@ -7,6 +7,14 @@ import { useLang } from "@/context/LanguageContext";
 
 const ru = {
   common: {
+    added: "Добавлено в корзину",
+    checkout: "Оформить заказ",
+    openCart: "Открыть корзину",
+    close: "Закрыть",
+    pause: "Остановить бегущую строку",
+    play: "Запустить бегущую строку",
+    recent: "Вы смотрели",
+    photo: "Фото",
     lei: "лей",
     from: "от",
     see: "Смотреть",
@@ -262,6 +270,14 @@ export type RdDict = typeof ru;
 
 const ro: RdDict = {
   common: {
+    added: "Adăugat în coș",
+    checkout: "Plasează comanda",
+    openCart: "Deschide coșul",
+    close: "Închide",
+    pause: "Oprește banda",
+    play: "Pornește banda",
+    recent: "Ai văzut",
+    photo: "Fotografia",
     lei: "lei",
     from: "de la",
     see: "Vezi",

@@ -651,3 +651,83 @@
     .consult{margin:48px 0 64px}
   }
 }
+/* ===== Отклик и движение (2026-12-24) ===== */
+/* проявление при прокрутке: components/rd/Motion.tsx */
+@media (prefers-reduced-motion:no-preference){
+  .rd-page [data-rv][data-rv]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+  .rd-page [data-rv][data-rv].is-in{opacity:1;transform:none}
+  /* первый экран собирается при загрузке */
+  .rd .hero-txt > *{animation:rd-rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .rd .hero-txt > :nth-child(2){animation-delay:.08s}
+  .rd .hero-txt > :nth-child(3){animation-delay:.16s}
+  .rd .hero-txt > :nth-child(4){animation-delay:.24s}
+  .rd .hero-photo{animation:rd-fade 1s cubic-bezier(.2,.7,.2,1) both}
+  .rd .cat-txt > *{animation:rd-rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .rd .cat-txt > :nth-child(2){animation-delay:.07s}
+  .rd .cat-txt > :nth-child(3){animation-delay:.14s}
+  .rd .cat-txt > :nth-child(4){animation-delay:.21s}
+}
+@keyframes rd-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rd-fade{from{opacity:0}to{opacity:1}}
+.rd .hero-photo img,.rd .cat-photo img{will-change:transform}
+
+.rd{
+  /* нажатие: кнопка чуть проседает */
+  .btn,.chip,.icon-btn,.tab,.size,.sw,.mini-add,.q button,.qty button{transition:background-color .15s ease-out,color .15s ease-out,transform .12s ease-out,box-shadow .15s ease-out}
+  .btn:active,.chip:active,.icon-btn:active,.tab:active,.size:active,.mini-add:active{transform:scale(.97)}
+  .btn-link{text-decoration-style:solid}
+  .btn-link:hover{text-decoration-style:dashed}
+  .btn-ghost{background:var(--surface);color:var(--text)}
+  .btn-ghost:hover{background:var(--line)}
+  /* карточки приподнимаются под курсором */
+  @media (hover:hover){
+    .ccard,.pcard,.fcard,.rev{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+    .ccard:hover,.pcard:hover,.fcard:hover{transform:translateY(-6px)}
+    .ccard img{transition:opacity .35s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+    .ccard:hover img{transform:scale(1.04)}
+    .ccard .add,.pcard .add{transition:background-color .15s ease-out,color .15s ease-out,transform .25s cubic-bezier(.2,.7,.2,1)}
+    .ccard:hover .add,.pcard:hover .add{transform:scale(1.08)}
+  }
+  /* счётчик корзины */
+  .cnt{display:inline-block}
+  .cnt.bump{animation:rd-bump .45s cubic-bezier(.3,1.6,.5,1)}
+  /* шапка при прокрутке */
+  &.hdr{transition:box-shadow .2s ease-out}
+  &.hdr.is-scrolled{box-shadow:0 1px 0 var(--line)}
+  /* строчка: пунктир, как шов, на синем блоке консультации */
+  .consult{position:relative;isolation:isolate}
+  .consult::before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(255,255,255,.28);border-radius:20px;pointer-events:none}
+  .consult::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.07;pointer-events:none;background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 6px)}
+  &.foot{position:relative}
+  &.foot::before{content:"";position:absolute;left:0;right:0;top:10px;height:0;border-top:1.5px dashed rgba(255,255,255,.14)}
+}
+@keyframes rd-bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rd .cnt.bump{animation:none}}
+
+/* полёт фото в корзину: lib/fx.ts */
+.fly-ghost{position:fixed;z-index:1300;border-radius:16px;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(21,27,46,.25)}
+
+/* всплывашка «Добавлено» */
+.rd.toast{position:fixed;z-index:1200;top:88px;right:24px;width:min(380px,calc(100vw - 32px));background:var(--white);border-radius:20px;padding:16px 16px 16px 18px;box-shadow:0 18px 50px rgba(21,27,46,.22),0 0 0 1px rgba(21,27,46,.05);animation:toast-in .35s cubic-bezier(.2,.8,.2,1) both}
+.rd.toast.is-out{animation:toast-out .2s ease-in both}
+.rd.toast{
+  .toast-top{display:flex;align-items:center;justify-content:space-between}
+  .toast-ok{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:#2E6B3E;font-size:15px}
+  .toast-ok svg{width:18px;height:18px}
+  .toast-x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--soft);margin-right:-6px}
+  .toast-x:hover{background:var(--surface-2);color:var(--text)}
+  .toast-x svg{width:18px;height:18px}
+  .toast-item{margin-top:10px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+  .toast-item img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surface)}
+  .toast-item b{display:block;font:500 16px/1.3 var(--display)}
+  .toast-item small{display:block;margin-top:2px;font-size:14px;color:var(--soft)}
+  .toast-act{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .toast-act .btn{height:46px;padding:0 12px;font-size:15px}
+  @media (max-width:900px){
+    top:auto;bottom:calc(12px + env(safe-area-inset-bottom));right:16px;left:16px;width:auto;
+  }
+}
+@keyframes toast-in{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toast-out{to{opacity:0;transform:translateY(-6px)}}
+@media (max-width:900px){@keyframes toast-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){.rd.toast,.rd.toast.is-out{animation-duration:.15s;animation-name:rd-fade}}

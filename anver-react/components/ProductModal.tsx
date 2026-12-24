@@ -12,6 +12,7 @@ import { colorsOf, colorPhotos, orderedPhotos } from "@/lib/gallery";
 import { displayBedSizeLabel, BED_SIZE_BY_RU } from "@/lib/bed-sizes";
 import { RANFORCE_STOREPART } from "@/lib/site";
 import { IconBox, IconCheck, IconReturn } from "./rd/icons";
+import { flyToCart } from "@/lib/fx";
 
 // Карточка товара редизайна 2026-12 (design/product.html) в окне поверх страницы.
 // Стили — app/rd.css (.rd.rd-product и .pm-*).
@@ -81,6 +82,7 @@ function Inner({ product, onClose, initialColor }: { product: Product; onClose: 
   }, [onClose]);
 
   const add = () => {
+    flyToCart(document.querySelector(".pm .gal img"));
     addItem(product, color || undefined, qty, sizes.length ? size : undefined);
     setAdded(true);
     if (timer.current) clearTimeout(timer.current);
