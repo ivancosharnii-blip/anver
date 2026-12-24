@@ -23,3 +23,6 @@ _incoming/
 
 .vercel
 .env*
+
+# Исходники новых фото (286 МБ), не в git
+photos-src/
