@@ -42,6 +42,7 @@ const ru = {
     sizes: "Таблица размеров",
   },
   home: {
+    marquee: ["100% хлопок, без синтетики", "Шьём вручную в Чадыр-Лунге", "Бесплатная доставка почтой по Молдове", "Обмен и возврат 14 дней", "Пододеяльник на молнии"],
     heroTitle: "Постельное бельё из 100% хлопка, сшитое в\u00a0Молдове",
     heroLead: "Ранфорс, сатин и сатин с принтом. Шьём вручную в Чадыр-Лунге, семейным делом с 2018 года.",
     heroBtn: "Выбрать комплект",
@@ -305,6 +306,7 @@ const ro: RdDict = {
     sizes: "Tabelul mărimilor",
   },
   home: {
+    marquee: ["Bumbac 100%, fără sintetice", "Coasem manual la Ceadîr-Lunga", "Livrare gratuită prin poștă în Moldova", "Schimb și retur în 14 zile", "Față de plapumă cu fermoar"],
     heroTitle: "Lenjerie de pat din bumbac 100%, cusută în\u00a0Moldova",
     heroLead: "Ranforce, satin și satin imprimat. Coasem manual la Ceadîr-Lunga, afacere de familie din 2018.",
     heroBtn: "Alege un set",

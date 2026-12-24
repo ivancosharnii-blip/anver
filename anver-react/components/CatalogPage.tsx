@@ -12,6 +12,7 @@ import { useLang } from "@/context/LanguageContext";
 import { useRd } from "@/lib/rd-i18n";
 import ProductModal from "./ProductModal";
 import Consult from "./rd/Consult";
+import Recent from "./rd/Recent";
 import { IconBag, IconCheck } from "./rd/icons";
 
 // Каталог редизайна 2026-12 (design/catalog.html): каждая расцветка — своя карточка.
@@ -340,6 +341,8 @@ export default function CatalogPage({ titleKey, crumbKey, descrKey, storepart, c
           </section>
         ) : null}
       </div>
+
+      <Recent />
 
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">

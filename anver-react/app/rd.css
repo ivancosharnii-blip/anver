@@ -43,7 +43,7 @@
   .icon-btn svg{width:20px;height:20px}
 
   /* Первый экран */
-  .hero{padding:24px 0 96px}
+  .hero{padding:24px 0 64px}
   .hero .wrap{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:stretch}
   .hero-txt{display:flex;flex-direction:column;justify-content:center;padding:40px 0}
   .hero h1{font-size:clamp(44px,4.6vw,68px);line-height:1.02;letter-spacing:-.025em}
@@ -697,7 +697,7 @@
   /* строчка: пунктир, как шов, на синем блоке консультации */
   .consult{position:relative;isolation:isolate}
   .consult::before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(255,255,255,.28);border-radius:20px;pointer-events:none}
-  .consult::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.07;pointer-events:none;background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 6px)}
+  .consult::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.05;pointer-events:none;background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 6px)}
   &.foot{position:relative}
   &.foot::before{content:"";position:absolute;left:0;right:0;top:10px;height:0;border-top:1.5px dashed rgba(255,255,255,.14)}
 }
@@ -731,3 +731,43 @@
 @keyframes toast-out{to{opacity:0;transform:translateY(-6px)}}
 @media (max-width:900px){@keyframes toast-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
 @media (prefers-reduced-motion:reduce){.rd.toast,.rd.toast.is-out{animation-duration:.15s;animation-name:rd-fade}}
+/* бегущая строка: components/rd/Marquee.tsx */
+.rd .mq{position:relative;height:68px;display:flex;align-items:center;overflow:hidden;background:var(--accent);color:var(--on-accent)}
+.rd .mq::before,.rd .mq::after{content:"";position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.3);pointer-events:none}
+.rd .mq::before{top:8px}
+.rd .mq::after{bottom:8px}
+.rd .mq-track{display:flex;width:max-content;animation:mq 42s linear infinite}
+.rd .mq:hover .mq-track,.rd .mq.is-paused .mq-track{animation-play-state:paused}
+.rd .mq-row{display:flex;list-style:none;margin:0;padding:0}
+.rd .mq-row li{display:flex;align-items:center;gap:14px;padding-right:56px;white-space:nowrap;font:500 18px/1 var(--display);letter-spacing:.01em}
+.rd .mq-row svg{width:26px;height:26px;opacity:.75;flex:none}
+.rd .mq-btn{position:absolute;right:0;top:0;bottom:0;width:104px;display:flex;align-items:center;justify-content:flex-end;padding-right:16px;cursor:pointer;color:var(--on-accent);background:linear-gradient(90deg,transparent,var(--accent) 50%);z-index:1}
+.rd .mq-btn::before{content:"";position:absolute;right:16px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(255,255,255,.14);transition:background-color .15s}
+.rd .mq-btn:hover::before{background:rgba(255,255,255,.26)}
+.rd .mq-btn svg{position:relative;width:16px;height:16px;margin-right:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:900px){.rd .mq{height:56px}.rd .mq-row li{font-size:16px;padding-right:40px}.rd .mq-row svg{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){.rd .mq-track{animation:none}.rd .mq-btn{display:none}}
+/* «Вы смотрели»: components/rd/Recent.tsx */
+.rd .recent{padding-bottom:72px}
+.rd .recent h2{font-size:clamp(26px,2.4vw,34px);margin-bottom:20px}
+.rd .recent-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,220px);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}
+.rd .recent-row::-webkit-scrollbar{display:none}
+.rd .recent-card{display:grid;gap:4px;text-align:left;cursor:pointer;scroll-snap-align:start;border-radius:16px}
+.rd .recent-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--surface);margin-bottom:8px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.rd .recent-card:hover img{transform:scale(1.03)}
+.rd .recent-card b{font:500 16px/1.25 var(--display)}
+.rd .recent-card small{font-size:14px;color:var(--soft)}
+@media (max-width:900px){.rd .recent{padding-bottom:48px}.rd .recent-row{grid-auto-columns:42%;margin:0 -20px;padding:0 20px 4px;scroll-padding-inline:20px}}
+/* точки цветов на карточке главной */
+.rd .pcard .swatches i{cursor:pointer;transition:transform .15s ease-out,box-shadow .15s ease-out}
+.rd .pcard .swatches i:hover{transform:scale(1.2)}
+.rd .pcard .swatches i.on{box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 3.5px rgba(21,27,46,.55)}
+@media (prefers-reduced-motion:no-preference){.rd .pcard-img{animation:rd-fade .35s ease-out}}
+/* точки галереи в окне товара (телефон) */
+.rd .pm-dots{display:none}
+@media (max-width:900px){
+  .rd .pm-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .rd .pm-dots span{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .25s cubic-bezier(.2,.7,.2,1),background-color .25s}
+  .rd .pm-dots span.on{width:18px;background:var(--accent)}
+}

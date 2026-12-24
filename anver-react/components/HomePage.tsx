@@ -6,12 +6,15 @@ import type { Product } from "@/lib/products";
 import { useCatalogItems } from "@/lib/useCatalog";
 import { reviews } from "@/lib/reviews";
 import { colorHex } from "@/lib/colors";
-import { productRo } from "@/lib/product-ro";
+import { productRo, colorNameRo } from "@/lib/product-ro";
 import { CONTACTS, RANFORCE_STOREPART, SATEEN_STOREPART, SATEEN_PRINT_STOREPART, SATEEN_PRINT_ENABLED } from "@/lib/site";
 import { useLang } from "@/context/LanguageContext";
 import { useRd } from "@/lib/rd-i18n";
 import ProductModal from "./ProductModal";
 import Consult from "./rd/Consult";
+import Marquee from "./rd/Marquee";
+import Recent from "./rd/Recent";
+import { colorPhotos } from "@/lib/gallery";
 import { IconArrow, IconBag, IconBox, IconLeaf, IconNeedle, IconReturn } from "./rd/icons";
 
 // Главная редизайна 2026-12 (design/home.html). Стили — app/rd.css.
@@ -35,7 +38,7 @@ export default function HomePage() {
   const r = useRd();
   const h = r.home;
   const [fabric, setFabric] = useState<number>(SATEEN_STOREPART);
-  const [active, setActive] = useState<Product | null>(null);
+  const [active, setActive] = useState<{ p: Product; color: string } | null>(null);
   const all = useCatalogItems({});
   const items = pickFour(all.filter((p) => p.storepart === fabric));
 
@@ -75,6 +78,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Marquee />
 
       <section className="sec" id="fabrics">
         <div className="wrap">
@@ -123,57 +128,9 @@ export default function HomePage() {
             </div>
           </div>
           <div className="products">
-            {items.map((p) => {
-              const ro = lang === "ro" ? productRo[p.uid] : undefined;
-              const title = ro?.title ?? p.title;
-              const cs = colorsOf(p);
-              return (
-                <div
-                  key={p.uid}
-                  className="pcard"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setActive(p)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActive(p);
-                    }
-                  }}
-                  style={{ cursor: "pointer" }}
-                >
-                  <img src={p.gallery[0]} alt={title} loading="lazy" />
-                  <div className="blur">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <span className="add" aria-hidden="true">
-                    <IconBag />
-                  </span>
-                  <div className="info">
-                    <span className="name">{title}</span>
-                    <div className="row">
-                      <span className="price">
-                        {p.price} {r.common.lei}
-                        {p.priceold ? (
-                          <s>
-                            {p.priceold} {r.common.lei}
-                          </s>
-                        ) : null}
-                      </span>
-                      <span className="swatches">
-                        {cs.slice(0, 3).map((c) => (
-                          <i key={c} style={{ background: colorHex(c) ?? "#ccc" }} />
-                        ))}
-                        {cs.length > 3 ? <em>+{cs.length - 3}</em> : null}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {items.map((p) => (
+              <PCard key={p.uid} p={p} onOpen={(color) => setActive({ p, color })} />
+            ))}
           </div>
         </div>
       </section>
@@ -337,13 +294,84 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Recent />
+
       <section className="sec" id="contacts" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <Consult />
         </div>
       </section>
 
-      <ProductModal product={active} onClose={() => setActive(null)} />
+      <ProductModal product={active?.p ?? null} initialColor={active?.color} onClose={() => setActive(null)} />
+    </div>
+  );
+}
+
+/** Карточка товара на главной: точки цветов под курсором меняют фото, клик открывает выбранный цвет. */
+function PCard({ p, onOpen }: { p: Product; onOpen: (color: string) => void }) {
+  const { lang } = useLang();
+  const r = useRd();
+  const cs = colorsOf(p);
+  const [color, setColor] = useState(cs[0] ?? "");
+  const ro = lang === "ro" ? productRo[p.uid] : undefined;
+  const title = ro?.title ?? p.title;
+  const g = color ? colorPhotos(p, color) : p.gallery;
+  const img = g[0] ?? p.gallery[0];
+  const shown = cs.slice(0, 5);
+  return (
+    <div
+      className="pcard"
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpen(color)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen(color);
+        }
+      }}
+      style={{ cursor: "pointer" }}
+    >
+      <img key={img} className="pcard-img" src={img} alt={color ? `${title}, ${lang === "ro" ? colorNameRo[color] ?? color : color}` : title} loading="lazy" />
+      <div className="blur">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+      <span className="add" aria-hidden="true">
+        <IconBag />
+      </span>
+      <div className="info">
+        <span className="name">{title}</span>
+        <div className="row">
+          <span className="price">
+            {p.price} {r.common.lei}
+            {p.priceold ? (
+              <s>
+                {p.priceold} {r.common.lei}
+              </s>
+            ) : null}
+          </span>
+          <span className="swatches">
+            {shown.map((c) => (
+              <i
+                key={c}
+                className={c === color ? "on" : undefined}
+                title={lang === "ro" ? colorNameRo[c] ?? c : c}
+                style={{ background: colorHex(c) ?? "#ccc" }}
+                onMouseEnter={() => setColor(c)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (c === color) onOpen(c);
+                  else setColor(c);
+                }}
+              />
+            ))}
+            {cs.length > shown.length ? <em>+{cs.length - shown.length}</em> : null}
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

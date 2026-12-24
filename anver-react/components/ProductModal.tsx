@@ -13,6 +13,7 @@ import { displayBedSizeLabel, BED_SIZE_BY_RU } from "@/lib/bed-sizes";
 import { RANFORCE_STOREPART } from "@/lib/site";
 import { IconBox, IconCheck, IconReturn } from "./rd/icons";
 import { flyToCart } from "@/lib/fx";
+import { pushRecent } from "@/lib/recent";
 
 // Карточка товара редизайна 2026-12 (design/product.html) в окне поверх страницы.
 // Стили — app/rd.css (.rd.rd-product и .pm-*).
@@ -49,6 +50,7 @@ function Inner({ product, onClose, initialColor }: { product: Product; onClose: 
   const [size, setSize] = useState(sizes[0]?.label ?? "");
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [gi, setGi] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const price = sizes.find((s) => s.label === size)?.price ?? product.price;
@@ -68,6 +70,12 @@ function Inner({ product, onClose, initialColor }: { product: Product; onClose: 
       : r.careSateen
     : t("modal.careText");
   const bed = BED_SIZE_BY_RU[size];
+
+  // Запомнить для ленты «Вы смотрели».
+  useEffect(() => {
+    pushRecent(Number(product.uid), initialColor && colors.includes(initialColor) ? initialColor : colors[0] ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -99,13 +107,30 @@ function Inner({ product, onClose, initialColor }: { product: Product; onClose: 
         </button>
 
         <section className="pdp">
-          <div className="gal">
+          <div className="pm-media">
+          <div
+            className="gal"
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              const first = el.firstElementChild as HTMLElement | null;
+              if (!first) return;
+              setGi(Math.round(el.scrollLeft / (first.offsetWidth + 12)));
+            }}
+          >
             {photos.map((src, i) => (
               <img key={src} src={src} alt={color ? `${title}, ${colorName(color)}` : title} loading={i < 2 ? "eager" : "lazy"} />
             ))}
             {kitchen ? (
               <video src="/aprons/waterproof-demo.mp4" controls muted loop playsInline preload="metadata" aria-label={t("modal.waterproofVideo")} />
             ) : null}
+          </div>
+          {photos.length > 1 ? (
+            <div className="pm-dots" aria-hidden="true">
+              {photos.map((src, i) => (
+                <span key={src} className={i === gi ? "on" : undefined} />
+              ))}
+            </div>
+          ) : null}
           </div>
 
           <div className="panel">
@@ -137,7 +162,11 @@ function Inner({ product, onClose, initialColor }: { product: Product; onClose: 
                         aria-label={colorName(c)}
                         title={colorName(c)}
                         style={{ ["--c" as string]: bg }}
-                        onClick={() => setColor(c)}
+                        onClick={() => {
+                          setColor(c);
+                          setGi(0);
+                          document.querySelector(".pm .gal")?.scrollTo({ left: 0 });
+                        }}
                       />
                     );
                   })}
