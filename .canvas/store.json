@@ -11,13 +11,13 @@
       "props": {
         "path": "plans/redesign.html",
         "title": "Anver: редизайн anver.md",
-        "version": 5,
+        "version": 6,
         "status": "review",
         "preset": "desktop",
         "w": 1440,
         "h": 900,
         "clip": true,
-        "fullH": 1872
+        "fullH": 1880
       },
       "meta": {},
       "rotation": 0,
