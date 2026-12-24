@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Onest, Jost } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
+import "./rd.css";
 import { CartProvider } from "@/context/CartContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import Header from "@/components/Header";

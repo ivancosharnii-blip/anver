@@ -1,507 +1,348 @@
 "use client";
 
-import Image from "next/image";
-import CatalogSection from "./CatalogSection";
-import ReviewsStrip from "./ReviewsStrip";
-import { IMAGES, RATING, RANFORCE_STOREPART, SATEEN_STOREPART, SATEEN_PRINT_STOREPART } from "@/lib/site";
+import { useState } from "react";
+import Link from "next/link";
+import type { Product } from "@/lib/products";
+import { useCatalogItems } from "@/lib/useCatalog";
+import { reviews } from "@/lib/reviews";
+import { colorHex } from "@/lib/colors";
+import { productRo } from "@/lib/product-ro";
+import { CONTACTS, RANFORCE_STOREPART, SATEEN_STOREPART, SATEEN_PRINT_STOREPART, SATEEN_PRINT_ENABLED } from "@/lib/site";
 import { useLang } from "@/context/LanguageContext";
+import { useRd } from "@/lib/rd-i18n";
+import ProductModal from "./ProductModal";
+import Consult from "./rd/Consult";
+import { IconArrow, IconBag, IconBox, IconLeaf, IconNeedle, IconReturn } from "./rd/icons";
 
-const ADVANTAGES = [
-  { icon: IMAGES.deliveryIcon, lines: ["home.advDelivery", "home.advDeliverySub"] },
-  { icon: IMAGES.moldovaIcon, lines: ["home.advHandmade", "home.advHandmadeSub"] },
-  { icon: IMAGES.syncIcon, lines: ["home.advReturns", "home.advReturnsSub"] },
-  { icon: IMAGES.oekoIcon, lines: ["home.advCotton", "home.advCottonSub"] },
-];
+// Главная редизайна 2026-12 (design/home.html). Стили — app/rd.css.
 
-const CONTACT_BUTTONS = [
-  {
-    label: "+373 794 76 327",
-    href: "tel:+37379476327",
-    external: false,
-    icon: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3833-3332-4065-a631-636137383066/icons8-call-90.png",
-    filled: true,
-  },
-  {
-    label: "WhatsApp",
-    href: "https://wa.me/qr/Y7IWXEYL46C3N1",
-    external: true,
-    icon: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3166-3662-4665-b830-353239333965/icons8-whatsapp-100.png",
-    filled: false,
-  },
-  {
-    label: "Telegram",
-    href: "https://t.me/+37379476327",
-    external: true,
-    icon: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3561-3539-4135-a230-303239356461/icons8-telegram-100.png",
-    filled: false,
-  },
-  {
-    label: "Viber",
-    href: "viber://chat?number=%2B37379476327",
-    external: false,
-    icon: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild6635-3535-4930-a433-323734323465/icons8-viber-100.png",
-    filled: false,
-  },
-];
+const SB = "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/";
+const CATEGORY_ORDER = ["Комплект", "Пододеяльник", "Простынь", "Наволочки"];
+
+function pickFour(items: Product[]): Product[] {
+  return CATEGORY_ORDER.map((c) => items.find((p) => p.category === c && !/кант/i.test(p.title))).filter(
+    (p): p is Product => Boolean(p),
+  );
+}
+
+function colorsOf(p: Product): string[] {
+  const o = p.json_options.find((x) => x.title.toLowerCase().includes("цвет")) ?? p.json_options[0];
+  return o?.values ?? [];
+}
 
 export default function HomePage() {
-  const { t } = useLang();
+  const { lang } = useLang();
+  const r = useRd();
+  const h = r.home;
+  const [fabric, setFabric] = useState<number>(SATEEN_STOREPART);
+  const [active, setActive] = useState<Product | null>(null);
+  const items = pickFour(useCatalogItems({ storepart: fabric }));
 
-  const aboutParagraphs = t("home.aboutText").split("\n\n");
+  const fabrics = [
+    { sp: RANFORCE_STOREPART, name: lang === "ro" ? "Ranforce" : "Ранфорс", href: "/ranforce", descr: h.ranforceDescr, from: 850, img: `${SB}stor3364-3931-4337-a366-356339616633/67079725.jpg` },
+    { sp: SATEEN_STOREPART, name: lang === "ro" ? "Satin" : "Сатин", href: "/sateen", descr: h.sateenDescr, from: 1100, img: `${SB}stor6436-6634-4636-b733-303131613166/68042864.jpg` },
+    ...(SATEEN_PRINT_ENABLED
+      ? [{ sp: SATEEN_PRINT_STOREPART, name: lang === "ro" ? "Satin imprimat" : "Сатин с принтом", href: "/sateen-print", descr: h.printDescr, from: 1100, img: "/photos/7812.webp" }]
+      : []),
+  ];
+
+  const sizes = [
+    [r.common.single, "150×225", "150×240"],
+    [r.common.double, "180×225", "200×240"],
+    [r.common.euro, "200×225", "260×240"],
+  ];
 
   return (
-    <>
-      <style>{`
-        .anv-hero {
-          position: relative;
-          width: 100%;
-          height: min(88vh, 760px);
-          min-height: 520px;
-          display: flex;
-          align-items: center;
-          overflow: hidden;
-        }
-        .anv-hero__filter {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(to bottom, rgba(26,14,6,0.55) 0%, rgba(26,14,6,0.12) 38%, rgba(26,14,6,0.12) 62%, rgba(26,14,6,0.62) 100%);
-          z-index: 1;
-        }
-        .anv-hero__inner {
-          position: relative;
-          z-index: 2;
-          width: 100%;
-          text-align: center;
-          padding: 0 10px;
-        }
-        .anv-hero__title {
-          color: var(--color-bg);
-          font-family: var(--font-display);
-          font-size: var(--step-hero);
-          font-weight: 500;
-          letter-spacing: 0;
-          line-height: 1.1;
-          padding: 24px 0 38px;
-        }
-        .anv-hero__descr {
-          color: var(--color-bg);
-          font-size: var(--step-body);
-          line-height: 1.6;
-          font-weight: 400;
-          max-width: 46ch;
-          margin: 0 auto;
-          padding: 0 0 60px;
-        }
-        @media (min-width: 961px) {
-          .anv-hero__descr { font-size: 20px; }
-        }
-        .anv-hero__rating {
-          margin-top: 28px;
-          opacity: 0;
-          transform: translateY(16px);
-          animation: heroFadeIn 0.8s 0.6s ease forwards;
-        }
-        .anv-hero__rating-stars {
-          color: var(--color-stars);
-          font-size: 20px;
-          letter-spacing: 3px;
-        }
-        .anv-hero__rating-text {
-          color: var(--color-bg);
-          font-size: var(--step-small);
-          font-weight: 400;
-          margin-left: 10px;
-          opacity: 0.9;
-        }
-        @keyframes heroFadeIn {
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .anv-hero__title {
-          animation: heroFadeIn 0.8s ease forwards;
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        .anv-hero__descr {
-          animation: heroFadeIn 0.8s 0.2s ease forwards;
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        .anv-hero__btn-anim {
-          animation: heroFadeIn 0.8s 0.4s ease forwards;
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        .anv-hero__btn-icon {
-          width: 21px;
-          height: 21px;
-          flex-shrink: 0;
-          background-image: url(https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/lib/icons/tilda/-/paint/242424--3-0-100/discount_percent_benefit_offer.svg);
-          background-size: contain;
-          background-repeat: no-repeat;
-          background-position: center;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .anv-hero__title,
-          .anv-hero__descr,
-          .anv-hero__btn-anim,
-          .anv-hero__rating {
-            animation: none;
-            opacity: 1;
-            transform: none;
-          }
-        }
-
-        /* Advantages strip */
-        .anv-advantages {
-          background: var(--color-bg-warm);
-          border-bottom: 1px solid var(--color-border-warm);
-          padding: var(--space-6) 0;
-        }
-        .anv-advantages__grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: var(--space-6);
-        }
-        .anv-advantages__item {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-        }
-        .anv-advantages__item img {
-          width: 32px;
-          height: 32px;
-          object-fit: contain;
-          flex-shrink: 0;
-        }
-        .anv-advantages__text {
-          font-size: var(--step-small);
-          line-height: 1.5;
-          text-align: left;
-        }
-        .anv-advantages__text-main {
-          font-size: var(--step-small);
-          font-weight: 600;
-          color: var(--color-text);
-        }
-        .anv-advantages__text-sub {
-          font-size: var(--step-small);
-          color: var(--color-text-soft);
-        }
-        @media (max-width: 960px) {
-          .anv-advantages__grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
-        }
-        @media (max-width: 640px) {
-          .anv-advantages__grid { gap: var(--space-4); }
-          .anv-advantages__item img { width: 28px; height: 28px; }
-          .anv-advantages__item { gap: 12px; }
-        }
-
-        /* About */
-        .anv-about {
-          display: grid;
-          grid-template-columns: 1fr auto;
-          gap: 60px;
-          align-items: start;
-        }
-        .anv-about__left { max-width: 749px; }
-        .anv-about__title {
-          font-family: var(--font-display);
-          font-size: var(--step-h2);
-          font-weight: 500;
-          color: var(--color-text);
-          line-height: 1.2;
-          margin-bottom: 16px;
-        }
-        .anv-about__text {
-          font-size: var(--step-body);
-          line-height: 1.75;
-          color: var(--color-text-soft);
-          font-weight: 400;
-          max-width: 68ch;
-        }
-        .anv-about__text p + p { margin-top: var(--space-5); }
-        .anv-about__img-wide-wrap {
-          margin-top: 40px;
-          border-radius: 12px;
-          overflow: hidden;
-          width: 100%;
-          max-width: 760px;
-        }
-        .anv-about__img-tall-wrap {
-          border-radius: 12px;
-          overflow: hidden;
-          width: 360px;
-          max-width: 100%;
-        }
-        @media (max-width: 960px) {
-          .anv-about { grid-template-columns: 1fr; }
-          .anv-about__img-tall-wrap { width: 100%; }
-        }
-
-        /* Contacts / consultation */
-        .anv-contacts { background: var(--color-bg-warm); padding: var(--space-9) 0; }
-        @media (max-width: 640px) {
-          .anv-contacts { padding: var(--space-7) 0; }
-        }
-        .anv-contacts__card {
-          background: var(--color-surface);
-          border: 1px solid var(--color-border-warm);
-          border-radius: 16px;
-          padding: var(--space-7) var(--space-7);
-          display: flex;
-          align-items: flex-start;
-          justify-content: space-between;
-          gap: 40px;
-          flex-wrap: wrap;
-        }
-        @media (max-width: 640px) {
-          .anv-contacts__card { padding: var(--space-5); }
-        }
-        .anv-contacts__title {
-          font-family: var(--font-display);
-          font-size: var(--step-h3);
-          font-weight: 500;
-          color: var(--color-text);
-          line-height: 1.3;
-        }
-        @media (min-width: 961px) {
-          .anv-contacts__title { font-size: var(--step-h2); }
-        }
-        .anv-contacts__descr {
-          margin-top: 8px;
-          font-size: var(--step-small);
-          color: var(--color-text-soft);
-          line-height: 1.55;
-        }
-        .anv-contacts__buttons {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 20px;
-          margin-top: 28px;
-        }
-        .anv-contacts__btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 12px;
-          min-height: 44px;
-          min-width: 44px;
-          padding: 0 20px;
-          border-radius: 8px;
-          font-size: 14px;
-          font-weight: 600;
-          line-height: 1.55;
-          transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-        .anv-contacts__btn img { width: 24px; height: 24px; }
-        .anv-contacts__btn_filled {
-          background: var(--color-accent);
-          color: var(--color-bg);
-          padding: 0 20px;
-        }
-        .anv-contacts__btn_filled:hover { background: var(--color-primary); }
-        .anv-contacts__btn_outline {
-          background: var(--color-bg);
-          color: var(--color-text);
-          border: 1px solid var(--color-border);
-          padding: 0 24px;
-        }
-        .anv-contacts__btn_outline:hover { border-color: var(--color-accent); }
-        .anv-contacts__right { display: flex; flex-direction: column; align-items: flex-end; gap: 28px; }
-        .anv-contacts__note {
-          font-size: var(--step-small);
-          color: var(--color-text-soft);
-          line-height: 1.55;
-          white-space: nowrap;
-        }
-        .anv-contacts__manager { display: flex; align-items: center; gap: 16px; }
-        .anv-contacts__manager-info { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-        .anv-contacts__manager-name {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 16px;
-          font-weight: 500;
-          color: var(--color-text);
-          line-height: 1.3;
-        }
-        .anv-contacts__manager-dot {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          background: var(--color-online);
-          flex-shrink: 0;
-        }
-        .anv-contacts__manager-role {
-          font-size: var(--step-small);
-          color: var(--color-text-soft);
-          line-height: 1.3;
-        }
-        @media (max-width: 960px) {
-          .anv-contacts__card { flex-direction: column; }
-          .anv-contacts__right { align-items: flex-start; }
-          .anv-contacts__manager-info { align-items: flex-start; }
-        }
-      `}</style>
-
-      {/* 1. Hero */}
-      <section className="anv-hero">
-        <Image
-          src={IMAGES.heroBg}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "center" }}
-        />
-        <div className="anv-hero__filter" />
-
-        <div className="anv-hero__inner">
-          <h1 className="anv-hero__title">{t("home.heroTitle")}</h1>
-          <p className="anv-hero__descr">{t("home.heroDescr")}</p>
-          <div className="anv-hero__btn-anim">
-            <a href={"#" + "bedding"} className="btn btn-primary" style={{ gap: "1ch" }}>
-              <span className="anv-hero__btn-icon" aria-hidden="true" />
-              <span>{t("home.heroBtn")}</span>
-            </a>
+    <div className="rd rd-page">
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-txt">
+            <h1>{h.heroTitle}</h1>
+            <p className="hero-lead">{h.heroLead}</p>
+            <div className="hero-cta">
+              <a className="btn btn-primary" href="#fabrics">
+                {h.heroBtn}
+              </a>
+              <a className="btn btn-link" href="#sizes">
+                {r.common.sizesTable}
+              </a>
+            </div>
+            <p className="hero-trust">{h.heroTrust}</p>
           </div>
-          <div className="anv-hero__rating">
-            <span className="anv-hero__rating-stars">{RATING.stars}</span>
-            <span className="anv-hero__rating-text">{t("home.rating")}</span>
+          <div className="hero-photo">
+            <img src="/photos/7922.webp" alt={h.heroAlt} fetchPriority="high" />
           </div>
         </div>
       </section>
 
-      {/* Advantages strip */}
-      <section className="anv-advantages">
-        <div className="container">
-          <div className="anv-advantages__grid">
-            {ADVANTAGES.map((item) => (
-              <div key={item.lines[0]} className="anv-advantages__item">
-                <img src={item.icon} alt="" />
-                <div className="anv-advantages__text">
-                  <div className="anv-advantages__text-main">{t(item.lines[0])}</div>
-                  <div className="anv-advantages__text-sub">{t(item.lines[1])}</div>
+      <section className="sec" id="fabrics">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>{h.fabricsTitle}</h2>
+            <p>{h.fabricsLead}</p>
+          </div>
+          <div className="fabrics">
+            {fabrics.map((f) => (
+              <Link className="fcard" href={f.href} key={f.href}>
+                <img src={f.img} alt={f.name} loading="lazy" />
+                <div className="blur">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
                 </div>
-              </div>
+                <div className="info">
+                  <h3>{f.name}</h3>
+                  <p>{f.descr}</p>
+                  <div className="more">
+                    <span>
+                      {h.setFrom} {f.from} {r.common.lei}
+                    </span>
+                    <span>
+                      {r.common.see} <IconArrow />
+                    </span>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Catalogs */}
-      <CatalogSection
-        storepart={RANFORCE_STOREPART}
-        title={t("home.catRanforce")}
-        description={t("home.catRanforceDescr")}
-        anchor="bedding"
-      />
-      <CatalogSection
-        storepart={SATEEN_STOREPART}
-        title={t("home.catSateen")}
-        description={t("home.catSateenDescr")}
-        anchor="bedding-sateen"
-      />
-      <CatalogSection
-        storepart={SATEEN_PRINT_STOREPART}
-        title={t("home.catSateenPrint")}
-        description={t("home.catSateenPrintDescr")}
-        anchor="bedding-print"
-      />
-
-      <ReviewsStrip />
-
-      {/* Kitchen link — centred pill */}
-      <section id="kitchen" style={{ background: "var(--color-bg)", padding: "var(--space-6) 0" }}>
-        <div className="container" style={{ display: "flex", justifyContent: "center" }}>
-          <a href="/kitchen" className="btn btn-primary">
-            {t("home.kitchenBtn")}
-          </a>
-        </div>
-      </section>
-
-      {/* About */}
-      <section className="section" style={{ background: "var(--color-bg)" }}>
-        <div className="container">
-          <div className="anv-about">
-            <div className="anv-about__left">
-              <h2 className="anv-about__title">{t("home.aboutTitle")}</h2>
-              <div className="anv-about__text">
-                {aboutParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-              <div className="anv-about__img-wide-wrap">
-                <Image
-                  src="https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3663-6534-4362-a162-653230373664/84948565_10212897115.jpg"
-                  alt="Семейное производство постельного белья Anver"
-                  width={760}
-                  height={480}
-                  sizes="760px"
-                  style={{ objectFit: "cover", width: "100%", height: "auto" }}
-                />
-              </div>
-            </div>
-            <div>
-              <div className="anv-about__img-tall-wrap">
-                <Image
-                  src="https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3431-3662-4130-a239-386235636535/122091802_1224158167.jpg"
-                  alt="Семейное производство постельного белья Anver"
-                  width={360}
-                  height={480}
-                  sizes="360px"
-                  style={{ objectFit: "cover", width: "100%", height: "auto" }}
-                />
-              </div>
+      <section className="sec" id="catalog" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>{h.catalogTitle}</h2>
+            <div className="tabs" role="tablist" aria-label={h.fabricTabs}>
+              {fabrics.map((f) => (
+                <button key={f.sp} className="tab" role="tab" type="button" aria-selected={fabric === f.sp} onClick={() => setFabric(f.sp)}>
+                  {f.name}
+                </button>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Consultation */}
-      <section className="anv-contacts">
-        <div className="container">
-          <div className="anv-contacts__card">
-            <div>
-              <h2 className="anv-contacts__title">{t("home.consultTitle")}</h2>
-              <p className="anv-contacts__descr">{t("home.consultDescr")}</p>
-              <div className="anv-contacts__buttons">
-                {CONTACT_BUTTONS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className={`anv-contacts__btn ${
-                      link.filled
-                        ? "anv-contacts__btn_filled"
-                        : "anv-contacts__btn_outline"
-                    }`}
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  >
-                    <img src={link.icon} alt="" aria-hidden="true" />
-                    <span>{link.label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="anv-contacts__right">
-              <p className="anv-contacts__note">{t("home.consultNote")}</p>
-              <div className="anv-contacts__manager">
-                <div className="anv-contacts__manager-info">
-                  <div className="anv-contacts__manager-name">
-                    Вера
-                    <span className="anv-contacts__manager-dot" />
+          <div className="products">
+            {items.map((p) => {
+              const ro = lang === "ro" ? productRo[p.uid] : undefined;
+              const title = ro?.title ?? p.title;
+              const cs = colorsOf(p);
+              return (
+                <div
+                  key={p.uid}
+                  className="pcard"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setActive(p)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActive(p);
+                    }
+                  }}
+                  style={{ cursor: "pointer" }}
+                >
+                  <img src={p.gallery[0]} alt={title} loading="lazy" />
+                  <div className="blur">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
                   </div>
-                  <div className="anv-contacts__manager-role">
-                    {t("home.managerRole")}
+                  <span className="add" aria-hidden="true">
+                    <IconBag />
+                  </span>
+                  <div className="info">
+                    <span className="name">{title}</span>
+                    <div className="row">
+                      <span className="price">
+                        {p.price} {r.common.lei}
+                        {p.priceold ? (
+                          <s>
+                            {p.priceold} {r.common.lei}
+                          </s>
+                        ) : null}
+                      </span>
+                      <span className="swatches">
+                        {cs.slice(0, 3).map((c) => (
+                          <i key={c} style={{ background: colorHex(c) ?? "#ccc" }} />
+                        ))}
+                        {cs.length > 3 ? <em>+{cs.length - 3}</em> : null}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="new" style={{ paddingTop: 0 }}>
+        <div className="wrap new">
+          <div className="new-photos">
+            <img src="/photos/7788.webp" alt={h.newSalvie} loading="lazy" />
+            <img src="/photos/7849.webp" alt={h.newCrem} loading="lazy" />
+          </div>
+          <div>
+            <h2>{h.newTitle}</h2>
+            <p>{h.newText}</p>
+            <div className="colors">
+              <span>
+                <i style={{ background: "#5F7059" }} />
+                {h.newSalvie}
+              </span>
+              <span>
+                <i style={{ background: "#EDE5D3" }} />
+                {h.newCrem}
+              </span>
+            </div>
+            <Link className="btn btn-primary" href="/sateen">
+              {h.newBtn}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec why">
+        <div className="wrap">
+          <div className="why-grid">
+            <div className="why-item">
+              <IconLeaf />
+              <h3>{h.whyCotton}</h3>
+              <p>{h.whyCottonSub}</p>
+            </div>
+            <div className="why-item">
+              <IconNeedle />
+              <h3>{h.whyHand}</h3>
+              <p>{h.whyHandSub}</p>
+            </div>
+            <div className="why-item">
+              <IconBox />
+              <h3>{h.whyShip}</h3>
+              <p>{h.whyShipSub}</p>
+            </div>
+            <div className="why-item">
+              <IconReturn />
+              <h3>{h.whyReturn}</h3>
+              <p>{h.whyReturnSub}</p>
             </div>
           </div>
         </div>
       </section>
-    </>
+
+      <section className="sec" id="about">
+        <div className="wrap about">
+          <div>
+            <h2>{h.aboutTitle}</h2>
+            <p>{h.about1}</p>
+            <p>{h.about2}</p>
+            <p className="sign">{h.aboutSign}</p>
+          </div>
+          <div className="about-photos">
+            <img src="/photos/7929.webp" alt="" loading="lazy" />
+            <img src="/photos/7924.webp" alt="" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="reviews">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>{h.reviewsTitle}</h2>
+            <p>{h.reviewsLead}</p>
+          </div>
+          <div className="reviews">
+            {reviews.map((rv) => {
+              const name = lang === "ro" ? rv.nameRo ?? rv.name : rv.name;
+              return (
+                <figure className="rev" key={rv.id}>
+                  <img src={rv.image} alt={lang === "ro" ? rv.altRo : rv.altRu} loading="lazy" />
+                  <figcaption>
+                    <q>{lang === "ro" ? rv.textRo : rv.textRu}</q>
+                    {name ? <b>{name}</b> : null}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="gift">
+            <img src="/photos/7893.webp" alt={h.giftTitle} loading="lazy" />
+            <div className="gift-txt">
+              <h2>{h.giftTitle}</h2>
+              <p>{h.giftText}</p>
+              <a className="btn btn-primary" href="#catalog">
+                {h.giftBtn}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="sizes" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>{h.sizesTitle}</h2>
+            <p>{h.sizesLead}</p>
+          </div>
+          <table className="sizes">
+            <thead>
+              <tr>
+                <th>{r.common.set}</th>
+                <th>{r.common.duvet}</th>
+                <th>{r.common.sheet}</th>
+                <th>{r.common.pillows}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sizes.map(([n, d, s]) => (
+                <tr key={n}>
+                  <td>{n}</td>
+                  <td data-l={r.common.duvet}>{d} {lang === "ro" ? "cm" : "см"}</td>
+                  <td data-l={r.common.sheet}>{s} {lang === "ro" ? "cm" : "см"}</td>
+                  <td data-l={r.common.pillows}>{r.common.pcs2}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="sizes-note">{h.sizesNote}</p>
+        </div>
+      </section>
+
+      <section className="sec" id="faq" style={{ paddingTop: 0 }}>
+        <div className="wrap faq">
+          <div className="faq-side">
+            <h2>{h.faqTitle}</h2>
+            <p>
+              {h.faqLead} <a href={CONTACTS.phoneLink}>{CONTACTS.phoneDisplay}</a>.
+            </p>
+          </div>
+          <div>
+            {h.faq.map((f, i) => (
+              <details className="qa" key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <div>
+                  {f.a.map((x) => (
+                    <p key={x}>{x}</p>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="contacts" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <Consult />
+        </div>
+      </section>
+
+      <ProductModal product={active} onClose={() => setActive(null)} />
+    </div>
   );
 }
