@@ -27,7 +27,7 @@ export const CONTACTS = {
 export const RANFORCE_STOREPART = 387894771902;
 export const SATEEN_STOREPART = 377460312512;
 export const SATEEN_PRINT_STOREPART = 900000000001;
-export const SATEEN_PRINT_ENABLED = false;
+export const SATEEN_PRINT_ENABLED = true;
 
 export const IMAGES = {
   logo: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3936-6637-4939-b739-313337343731/anver_logo.svg",

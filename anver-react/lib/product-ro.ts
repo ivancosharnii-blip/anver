@@ -36,6 +36,13 @@ export const productRo: Record<number, ProductRo> = {
     descr: '<div style="font-size: 14px;" data-customstyle="yes"></div>',
   },
 
+  // ── Комплект с кантом (2026-12-24, создан в базе мозгом проекта) ──────
+  1787848258101: {
+    title: "Set de lenjerie cu paspoal",
+    text:
+      "Set de lenjerie de pat cu paspoal contrastant pe margine: husă de pilotă, cearșaf și două fețe de pernă. 100% bumbac, cusut manual la Ceadîr-Lunga.<br /><br />ⓘ Nuanța țesăturii poate varia ușor din cauza luminii și a setărilor ecranului.",
+  },
+
   // ── Сатин (Satin) ─────────────────────────────────────────────────────
   565706235402: {
     title: "Set de lenjerie de pat",
@@ -161,5 +168,7 @@ export const optionTitleRo: Record<string, string> = {
 export const colorNameRo: Record<string, string> = {
   "Магнолия": "Magnolia",
   "Эвкалипт": "Eucalipt",
+  "Шалфей": "Salvie",
+  "Крем": "Crem",
   "Камелия": "Camelie",
 };
