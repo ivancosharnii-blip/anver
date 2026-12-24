@@ -5,7 +5,7 @@
       "id": "page:page",
       "name": "plans",
       "folder": "plans",
-      "frames": 1
+      "frames": 2
     }
   ],
   "frames": [
@@ -21,6 +21,22 @@
       "y": 0,
       "w": 1440,
       "h": 1880,
+      "page": "page:page",
+      "pageName": "plans",
+      "notes": []
+    },
+    {
+      "id": "shape:1e0978298ca2b256",
+      "section": "",
+      "path": "design/palettes.html",
+      "title": "Anver, палитра и шрифты, 3 варианта, 1440",
+      "version": 8,
+      "status": "review",
+      "preset": "desktop",
+      "x": 1560,
+      "y": 0,
+      "w": 1440,
+      "h": 3712,
       "page": "page:page",
       "pageName": "plans",
       "notes": []

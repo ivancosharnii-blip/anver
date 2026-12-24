@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anver, палитра и шрифты, 3 варианта, 1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Tenor+Sans&family=Geologica:wght@300;400;500;600&family=Onest:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Inter+Tight:wght@400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:clip}
+  body{font:16px/1.55 system-ui,sans-serif;background:#ECEAE6;color:#222}
+  .intro{padding:72px 80px 40px;max-width:1440px}
+  .intro h1{font:600 40px/1.15 system-ui;letter-spacing:-.02em}
+  .intro p{margin-top:12px;max-width:68ch;color:#555}
+  .variant{margin:0 40px 48px;border-radius:24px;padding:64px 56px;background:var(--bg);color:var(--text);font-family:var(--body);
+    display:grid;grid-template-columns:440px 1fr;gap:56px}
+  .variant h2{font:500 32px/1.15 var(--display);letter-spacing:-.01em}
+  .mood{margin-top:12px;color:var(--muted);max-width:40ch}
+  .pending{color:#777;margin-top:12px}
+  .sw{margin-top:40px;display:grid;gap:12px}
+  .sw div{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:16px}
+  .sw i{display:block;width:56px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .sw b{font-weight:500}
+  .sw code{font:13px/1 ui-monospace,Consolas,monospace;color:var(--muted)}
+  .type{margin-top:40px;padding:28px;border-radius:16px;background:var(--surface)}
+  .type .big{font:400 56px/1 var(--display);letter-spacing:-.02em}
+  .type .names{margin-top:12px;font-size:14px;color:var(--muted)}
+  .type h3{margin-top:24px;font:500 24px/1.2 var(--display)}
+  .type p{margin-top:12px;font-size:16px;line-height:1.6;max-width:60ch}
+  .stage{display:grid;grid-template-columns:1fr 300px;gap:24px;align-content:start}
+  .hero{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:var(--surface);min-height:440px}
+  .hero .txt{padding:48px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+  .hero h4{font:500 40px/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+  .hero p{color:var(--muted);max-width:36ch}
+  .hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .btns{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+  .btn{height:48px;padding:0 24px;border-radius:12px;display:inline-flex;align-items:center;font:500 16px/1 var(--body);white-space:nowrap;border:0}
+  .btn.p{background:var(--accent);color:var(--on-accent)}
+  .btn.s{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .perks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-content:start}
+  .perk{padding:24px;border-radius:16px;background:var(--surface)}
+  .perk b{display:block;font:500 18px/1.25 var(--display)}
+  .perk span{display:block;margin-top:6px;color:var(--muted);font-size:15px}
+  .card{position:relative;border-radius:20px;overflow:hidden;height:400px;color:#fff;isolation:isolate}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .card .blur{position:absolute;inset:auto 0 0 0;height:55%;z-index:-1}
+  .card .blur span{position:absolute;inset:0}
+  .card .blur span:nth-child(1){backdrop-filter:blur(2px);mask:linear-gradient(transparent 0%,#000 25%)}
+  .card .blur span:nth-child(2){backdrop-filter:blur(6px);mask:linear-gradient(transparent 25%,#000 50%)}
+  .card .blur span:nth-child(3){backdrop-filter:blur(12px);mask:linear-gradient(transparent 50%,#000 75%)}
+  .card .blur span:nth-child(4){background:linear-gradient(transparent,var(--shade) 85%)}
+  .card .info{position:absolute;inset:auto 0 0 0;padding:24px}
+  .card .info b{display:block;font:500 20px/1.2 var(--display)}
+  .card .info .row{margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+  .dots{display:flex;gap:6px}
+  .dots i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Палитра и шрифты Anver</h1>
+  <p>Три варианта на реальных фото. Цвета сняты с ткани, коробки и спальни на новых снимках. Выбери один или скажи, что взять из разных.</p>
+</header>
+
+<section class="variant" id="a" style="--bg:#F2F0E8;--surface:#E5E3D6;--text:#232823;--muted:#5A6157;--accent:#3B5243;--on-accent:#F7F5EE;--line:#9BA595;--shade:rgba(28,36,30,.72);--display:'Tenor Sans',sans-serif;--body:'Golos Text',sans-serif">
+  <div>
+    <h2>Вариант А. Шалфей и молоко</h2>
+    <p class="mood">Спокойно и натурально, как сама ткань. Зелёный взят с нового комплекта с кантом, фон с кремового сатина.</p>
+    <div class="sw">
+      <div><i style="background:#F2F0E8"></i><b>Фон</b><code>#F2F0E8</code></div>
+      <div><i style="background:#E5E3D6"></i><b>Плашки и карточки</b><code>#E5E3D6</code></div>
+      <div><i style="background:#232823"></i><b>Текст</b><code>#232823</code></div>
+      <div><i style="background:#3B5243"></i><b>Кнопки и акцент</b><code>#3B5243</code></div>
+      <div><i style="background:#9BA595"></i><b>Обводки, второстепенное</b><code>#9BA595</code></div>
+    </div>
+    <div class="type">
+      <div class="big">Аа Șș</div>
+      <div class="names">Заголовки Tenor Sans, текст Golos Text</div>
+      <h3>Белье из Сатина</h3>
+      <p>Премиум хлопок с гладкой, почти шёлковой поверхностью: мягче ранфорса, приятно скользит и дарит ощущение «отельного» сна.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="hero">
+      <div class="txt">
+        <h4>Постельное бельё из 100% хлопка, сшитое в Молдове</h4>
+        <p>Ранфорс, сатин и страйп-сатин. Семейное дело Веры и Андрея из Чадыр-Лунги.</p>
+        <div class="btns"><span class="btn p">Выбрать комплект</span><span class="btn s">Наши ткани</span></div>
+      </div>
+      <img src="../content/photos/7922.webp" alt="Кровать с бельём в травяной принт у графитовой стены">
+    </div>
+    <div class="perks">
+      <div class="perk"><b>Только 100% хлопок</b><span>OEKO-TEX Standard 100</span></div>
+      <div class="perk"><b>Сшито вручную</b><span>в Молдове, по высоким стандартам</span></div>
+      <div class="perk"><b>Бесплатная доставка</b><span>от 1000 лей по всей Молдове</span></div>
+      <div class="perk"><b>Возврат или обмен</b><span>в течение 14 дней</span></div>
+    </div>
+    <div class="card">
+      <img src="../content/photos/7869.webp" alt="Кремовый комплект с тёмным кантом">
+      <div class="blur"><span></span><span></span><span></span><span></span></div>
+      <div class="info"><b>Комплект из сатина</b>
+        <div class="row"><span class="dots"><i style="background:#EDE5D3"></i><i style="background:#5F7059"></i><i style="background:#2E3236"></i></span><span>1 520 лей</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="variant" id="b" style="--bg:#FBF8F6;--surface:#F0E6EA;--text:#2D2930;--muted:#655C68;--accent:#5A4560;--on-accent:#FBF8F6;--line:#B9A9B6;--shade:rgba(40,30,44,.72);--display:'Geologica',sans-serif;--body:'Onest',sans-serif">
+  <div>
+    <h2>Вариант Б. Подарочная коробка</h2>
+    <p class="mood">Светло и нежно, как упаковка Anver. Пудровый взят с полосок коробки, сливовый работает акцентом. Сайт сразу говорит «это можно подарить».</p>
+    <div class="sw">
+      <div><i style="background:#FBF8F6"></i><b>Фон</b><code>#FBF8F6</code></div>
+      <div><i style="background:#F0E6EA"></i><b>Плашки и карточки</b><code>#F0E6EA</code></div>
+      <div><i style="background:#2D2930"></i><b>Текст</b><code>#2D2930</code></div>
+      <div><i style="background:#5A4560"></i><b>Кнопки и акцент</b><code>#5A4560</code></div>
+      <div><i style="background:#B9A9B6"></i><b>Обводки, второстепенное</b><code>#B9A9B6</code></div>
+    </div>
+    <div class="type">
+      <div class="big" style="font-weight:300">Аа Șș</div>
+      <div class="names">Заголовки Geologica, текст Onest</div>
+      <h3>Белье из Сатина</h3>
+      <p>Премиум хлопок с гладкой, почти шёлковой поверхностью: мягче ранфорса, приятно скользит и дарит ощущение «отельного» сна.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="hero">
+      <div class="txt">
+        <h4 style="font-weight:400">Постельное бельё из 100% хлопка, сшитое в Молдове</h4>
+        <p>Ранфорс, сатин и страйп-сатин. Каждый комплект приходит в фирменной коробке.</p>
+        <div class="btns"><span class="btn p">Выбрать комплект</span><span class="btn s">Наши ткани</span></div>
+      </div>
+      <img src="../content/photos/7812.webp" alt="Коробка Anver и комплект с цветочным принтом">
+    </div>
+    <div class="perks">
+      <div class="perk"><b>Только 100% хлопок</b><span>OEKO-TEX Standard 100</span></div>
+      <div class="perk"><b>Сшито вручную</b><span>в Молдове, по высоким стандартам</span></div>
+      <div class="perk"><b>Бесплатная доставка</b><span>от 1000 лей по всей Молдове</span></div>
+      <div class="perk"><b>Возврат или обмен</b><span>в течение 14 дней</span></div>
+    </div>
+    <div class="card">
+      <img src="../content/photos/7889.webp" alt="Коробки Anver на белье с травяным принтом">
+      <div class="blur"><span></span><span></span><span></span><span></span></div>
+      <div class="info"><b>Комплект из сатина</b>
+        <div class="row"><span class="dots"><i style="background:#EDE5D3"></i><i style="background:#5F7059"></i><i style="background:#B8AEC0"></i></span><span>1 520 лей</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="variant" id="c"><h2>Вариант В. Вечерняя спальня</h2><p class="pending">Собираю: цвета, шрифты, первый экран, карточка товара</p></section>
+</body>
+</html>

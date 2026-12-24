@@ -34,6 +34,25 @@
         "h": 1880
       },
       "meta": {}
+    },
+    "shape:1e0978298ca2b256": {
+      "id": "shape:1e0978298ca2b256",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:page",
+      "index": "a1",
+      "x": 1560,
+      "y": 0,
+      "props": {
+        "path": "design/palettes.html",
+        "title": "Anver, палитра и шрифты, 3 варианта, 1440",
+        "version": 8,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3712
+      },
+      "meta": {}
     }
   },
   "schema": {
