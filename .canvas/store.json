@@ -1,21 +1,5 @@
 {
   "store": {
-    "document:document": {
-      "gridSize": 10,
-      "name": "",
-      "meta": {},
-      "typeName": "document",
-      "id": "document:document"
-    },
-    "page:page": {
-      "name": "plans",
-      "index": "a1",
-      "typeName": "page",
-      "id": "page:page",
-      "meta": {
-        "folder": "plans"
-      }
-    },
     "shape:6cff0bfa2347fab4": {
       "id": "shape:6cff0bfa2347fab4",
       "typeName": "shape",
@@ -27,13 +11,18 @@
       "props": {
         "path": "plans/redesign.html",
         "title": "Anver: редизайн anver.md",
-        "version": 1,
+        "version": 2,
         "status": "review",
         "preset": "desktop",
         "w": 1440,
-        "h": 1880
+        "h": 900,
+        "clip": true,
+        "fullH": 600
       },
-      "meta": {}
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
     },
     "shape:1e0978298ca2b256": {
       "id": "shape:1e0978298ca2b256",
@@ -41,32 +30,115 @@
       "type": "htmlframe",
       "parentId": "page:page",
       "index": "a1",
-      "x": 1560,
-      "y": 0,
+      "x": 1610.3367737232065,
+      "y": 25.264870562800525,
       "props": {
         "path": "design/palettes.html",
         "title": "Anver, палитра и шрифты, 3 варианта, 1440",
-        "version": 8,
+        "version": 9,
         "status": "review",
         "preset": "desktop",
         "w": 1440,
-        "h": 3712
+        "h": 900,
+        "clip": true,
+        "fullH": 600
       },
-      "meta": {}
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "user:wGehJqOF9K_LqaNEYBItM": {
+      "name": "",
+      "color": "#FF802B",
+      "imageUrl": "",
+      "meta": {},
+      "id": "user:wGehJqOF9K_LqaNEYBItM",
+      "typeName": "user"
+    },
+    "page:9d7af6e843ef1cbc": {
+      "id": "page:9d7af6e843ef1cbc",
+      "typeName": "page",
+      "name": "design",
+      "index": "a2",
+      "meta": {
+        "folder": "design"
+      }
+    },
+    "page:page": {
+      "name": "plans",
+      "index": "a1",
+      "typeName": "page",
+      "id": "page:page",
+      "meta": {
+        "folder": "plans"
+      }
+    },
+    "document:document": {
+      "gridSize": 10,
+      "name": "",
+      "meta": {},
+      "typeName": "document",
+      "id": "document:document"
+    },
+    "shape:c89cccefaa1e9f46": {
+      "id": "shape:c89cccefaa1e9f46",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:page",
+      "index": "a2",
+      "x": 3170.3367737232065,
+      "y": 25.264870562800525,
+      "props": {
+        "path": "design/palettes-2.html",
+        "title": "Anver, палитра и шрифты, ещё 3 варианта, 1440",
+        "version": 1,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3728,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
     }
   },
   "schema": {
     "schemaVersion": 2,
     "sequences": {
-      "com.tldraw.store": 4,
+      "com.tldraw.store": 5,
       "com.tldraw.asset": 1,
       "com.tldraw.camera": 1,
       "com.tldraw.document": 2,
-      "com.tldraw.instance": 25,
+      "com.tldraw.instance": 26,
       "com.tldraw.instance_page_state": 5,
+      "com.tldraw.page": 1,
+      "com.tldraw.instance_presence": 6,
       "com.tldraw.pointer": 1,
       "com.tldraw.shape": 4,
-      "com.tldraw.instance_presence": 5
+      "com.tldraw.user": 1,
+      "com.tldraw.asset.image": 6,
+      "com.tldraw.asset.video": 5,
+      "com.tldraw.asset.bookmark": 2,
+      "com.tldraw.shape.group": 0,
+      "com.tldraw.shape.text": 4,
+      "com.tldraw.shape.bookmark": 2,
+      "com.tldraw.shape.draw": 5,
+      "com.tldraw.shape.geo": 12,
+      "com.tldraw.shape.note": 13,
+      "com.tldraw.shape.line": 5,
+      "com.tldraw.shape.frame": 1,
+      "com.tldraw.shape.arrow": 8,
+      "com.tldraw.shape.highlight": 4,
+      "com.tldraw.shape.embed": 4,
+      "com.tldraw.shape.image": 5,
+      "com.tldraw.shape.video": 4,
+      "com.tldraw.shape.htmlframe": 0,
+      "com.tldraw.shape.section": 0,
+      "com.tldraw.binding.arrow": 1
     }
   }
 }

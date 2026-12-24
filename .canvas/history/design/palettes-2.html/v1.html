@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anver, палитра и шрифты, ещё 3 варианта, 1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600&family=Jost:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=Unbounded:wght@300;400;500&family=Onest:wght@400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:clip}
+  body{font:16px/1.55 system-ui,sans-serif;background:#ECEAE6;color:#222}
+  .intro{padding:72px 80px 40px;max-width:1440px}
+  .intro h1{font:600 40px/1.15 system-ui;letter-spacing:-.02em}
+  .intro p{margin-top:12px;max-width:68ch;color:#555}
+  .variant{margin:0 40px 48px;border-radius:24px;padding:64px 56px;background:var(--bg);color:var(--text);font-family:var(--body);
+    display:grid;grid-template-columns:440px 1fr;gap:56px}
+  .variant h2{font:500 32px/1.15 var(--display);letter-spacing:-.01em}
+  .mood{margin-top:12px;color:var(--muted);max-width:40ch}
+  .pending{color:#777;margin-top:12px}
+  .sw{margin-top:40px;display:grid;gap:12px}
+  .sw div{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:16px}
+  .sw i{display:block;width:56px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .sw b{font-weight:500}
+  .sw code{font:13px/1 ui-monospace,Consolas,monospace;color:var(--muted)}
+  .type{margin-top:40px;padding:28px;border-radius:16px;background:var(--surface)}
+  .type .big{font:400 56px/1 var(--display);letter-spacing:-.02em}
+  .type .names{margin-top:12px;font-size:14px;color:var(--muted)}
+  .type h3{margin-top:24px;font:500 24px/1.2 var(--display)}
+  .type p{margin-top:12px;font-size:16px;line-height:1.6;max-width:60ch}
+  .stage{display:grid;grid-template-columns:1fr 300px;gap:24px;align-content:start}
+  .hero{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:var(--surface);min-height:440px}
+  .hero .txt{padding:48px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+  .hero h4{font:500 40px/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+  .hero p{color:var(--muted);max-width:36ch}
+  .hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .btns{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+  .btn{height:48px;padding:0 24px;border-radius:12px;display:inline-flex;align-items:center;font:500 16px/1 var(--body);white-space:nowrap;border:0}
+  .btn.p{background:var(--accent);color:var(--on-accent)}
+  .btn.s{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .perks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-content:start}
+  .perk{padding:24px;border-radius:16px;background:var(--surface)}
+  .perk b{display:block;font:500 18px/1.25 var(--display)}
+  .perk span{display:block;margin-top:6px;color:var(--muted);font-size:15px}
+  .card{position:relative;border-radius:20px;overflow:hidden;height:400px;color:#fff;isolation:isolate}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .card .blur{position:absolute;inset:auto 0 0 0;height:55%;z-index:-1}
+  .card .blur span{position:absolute;inset:0}
+  .card .blur span:nth-child(1){backdrop-filter:blur(2px);mask:linear-gradient(transparent 0%,#000 25%)}
+  .card .blur span:nth-child(2){backdrop-filter:blur(6px);mask:linear-gradient(transparent 25%,#000 50%)}
+  .card .blur span:nth-child(3){backdrop-filter:blur(12px);mask:linear-gradient(transparent 50%,#000 75%)}
+  .card .blur span:nth-child(4){background:linear-gradient(transparent,var(--shade) 85%)}
+  .card .info{position:absolute;inset:auto 0 0 0;padding:24px}
+  .card .info b{display:block;font:500 20px/1.2 var(--display)}
+  .card .info .row{margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+  .dots{display:flex;gap:6px}
+  .dots i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Палитра и шрифты Anver, ещё три</h1>
+  <p>Другие настроения: холодное, землистое и яркое. Акценты взяты из расцветок Anver (Эвкалипт, Clay, Coral) и из синего флага Молдовы. Можно смешивать: цвета от одного, шрифты от другого.</p>
+</header>
+
+<section class="variant" id="d" style="--bg:#F4F6F3;--surface:#E3EAE5;--text:#1E2B2A;--muted:#526260;--accent:#24494A;--on-accent:#F4F6F3;--line:#7E918D;--shade:rgba(20,38,38,.72);--display:'Unbounded',sans-serif;--body:'Manrope',sans-serif">
+  <div>
+    <h2 style="font-weight:300">Вариант Г. Эвкалипт</h2>
+    <p class="mood">Свежо и прохладно, как бельё после стирки. Цвет взят с принта «Эвкалипт», фон почти белый с холодным оттенком.</p>
+    <div class="sw"><div><i style="background:#F4F6F3"></i><b>Фон</b><code>#F4F6F3</code></div><div><i style="background:#E3EAE5"></i><b>Плашки и карточки</b><code>#E3EAE5</code></div><div><i style="background:#1E2B2A"></i><b>Текст</b><code>#1E2B2A</code></div><div><i style="background:#24494A"></i><b>Кнопки и акцент</b><code>#24494A</code></div><div><i style="background:#7E918D"></i><b>Обводки, второстепенное</b><code>#7E918D</code></div></div>
+    <div class="type">
+      <div class="big" style="font-weight:300">Аа Șș</div>
+      <div class="names">Заголовки Unbounded, текст Manrope</div>
+      <h3 style="font-weight:300">Сатин с принтом</h3>
+      <p>Премиум хлопок с гладкой, почти шёлковой поверхностью: мягче ранфорса, приятно скользит и дарит ощущение «отельного» сна.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="hero">
+      <div class="txt">
+        <h4 style="font-weight:300">Постельное бельё из 100% хлопка, сшитое в Молдове</h4>
+        <p>Ранфорс, сатин и сатин с принтом. Семейное дело Веры и Андрея из Чадыр-Лунги.</p>
+        <div class="btns"><span class="btn p">Выбрать комплект</span><span class="btn s">Наши ткани</span></div>
+      </div>
+      <img src="../content/photos/7921.webp" alt="Кровать с бельём «Эвкалипт» у тёмной стены">
+    </div>
+    <div class="perks">
+      <div class="perk"><b>Только 100% хлопок</b><span>OEKO-TEX Standard 100</span></div>
+      <div class="perk"><b>Три размера</b><span>полуторный, двуспальный и евро</span></div>
+      <div class="perk"><b>Бесплатная доставка</b><span>от 1000 лей по всей Молдове</span></div>
+      <div class="perk"><b>Возврат или обмен</b><span>в течение 14 дней</span></div>
+    </div>
+    <div class="card">
+      <img src="../content/photos/7955.webp" alt="Принт «Эвкалипт» крупно">
+      <div class="blur"><span></span><span></span><span></span><span></span></div>
+      <div class="info"><b>Комплект двуспальный</b>
+        <div class="row"><span class="dots"><i style="background:#B7C4AE"></i><i style="background:#E3EAE5"></i><i style="background:#24494A"></i></span><span>1 520 лей</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="variant" id="e" style="--bg:#F3ECE3;--surface:#E7DCCE;--text:#2B211B;--muted:#65564B;--accent:#5A3A2A;--on-accent:#F8F2EA;--line:#94806F;--shade:rgba(43,30,22,.72);--display:'Prata',serif;--body:'Golos Text',sans-serif">
+  <div>
+    <h2 style="font-weight:400">Вариант Д. Лён и какао</h2>
+    <p class="mood">Тепло и по-домашнему. Акцент взят с расцветки Clay, фон цвета небелёного льна. Без терракоты, глубже и спокойнее.</p>
+    <div class="sw"><div><i style="background:#F3ECE3"></i><b>Фон</b><code>#F3ECE3</code></div><div><i style="background:#E7DCCE"></i><b>Плашки и карточки</b><code>#E7DCCE</code></div><div><i style="background:#2B211B"></i><b>Текст</b><code>#2B211B</code></div><div><i style="background:#5A3A2A"></i><b>Кнопки и акцент</b><code>#5A3A2A</code></div><div><i style="background:#94806F"></i><b>Обводки, второстепенное</b><code>#94806F</code></div></div>
+    <div class="type">
+      <div class="big" style="font-weight:400">Аа Șș</div>
+      <div class="names">Заголовки Prata, текст Golos Text</div>
+      <h3 style="font-weight:400">Сатин с принтом</h3>
+      <p>Премиум хлопок с гладкой, почти шёлковой поверхностью: мягче ранфорса, приятно скользит и дарит ощущение «отельного» сна.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="hero">
+      <div class="txt">
+        <h4 style="font-weight:400">Постельное бельё из 100% хлопка, сшитое в Молдове</h4>
+        <p>Ранфорс, сатин и сатин с принтом. Семейное дело Веры и Андрея из Чадыр-Лунги.</p>
+        <div class="btns"><span class="btn p">Выбрать комплект</span><span class="btn s">Наши ткани</span></div>
+      </div>
+      <img src="../content/photos/7865.webp" alt="Кремовое бельё на кровати у графитовой стены">
+    </div>
+    <div class="perks">
+      <div class="perk"><b>Только 100% хлопок</b><span>OEKO-TEX Standard 100</span></div>
+      <div class="perk"><b>Три размера</b><span>полуторный, двуспальный и евро</span></div>
+      <div class="perk"><b>Бесплатная доставка</b><span>от 1000 лей по всей Молдове</span></div>
+      <div class="perk"><b>Возврат или обмен</b><span>в течение 14 дней</span></div>
+    </div>
+    <div class="card">
+      <img src="../content/photos/7808.webp" alt="Кремовые подушки с тёмным кантом">
+      <div class="blur"><span></span><span></span><span></span><span></span></div>
+      <div class="info"><b>Комплект двуспальный</b>
+        <div class="row"><span class="dots"><i style="background:#754a33"></i><i style="background:#ccbaa7"></i><i style="background:#e6e0da"></i></span><span>1 520 лей</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="variant" id="f" style="--bg:#FBFBF9;--surface:#ECEFF6;--text:#151B2E;--muted:#4E5670;--accent:#1F3C8C;--on-accent:#FBFBF9;--line:#7D88A8;--shade:rgba(16,24,50,.72);--display:'Jost',sans-serif;--body:'Onest',sans-serif">
+  <div>
+    <h2 style="font-weight:500">Вариант Е. Молдавский синий</h2>
+    <p class="mood">Чисто и уверенно. Белый фон и глубокий синий как у флага Молдовы: продолжает синий старого сайта, но ярче. Фото белья выглядят на нём свежими.</p>
+    <div class="sw"><div><i style="background:#FBFBF9"></i><b>Фон</b><code>#FBFBF9</code></div><div><i style="background:#ECEFF6"></i><b>Плашки и карточки</b><code>#ECEFF6</code></div><div><i style="background:#151B2E"></i><b>Текст</b><code>#151B2E</code></div><div><i style="background:#1F3C8C"></i><b>Кнопки и акцент</b><code>#1F3C8C</code></div><div><i style="background:#7D88A8"></i><b>Обводки, второстепенное</b><code>#7D88A8</code></div></div>
+    <div class="type">
+      <div class="big" style="font-weight:500">Аа Șș</div>
+      <div class="names">Заголовки Jost, текст Onest</div>
+      <h3 style="font-weight:500">Сатин с принтом</h3>
+      <p>Премиум хлопок с гладкой, почти шёлковой поверхностью: мягче ранфорса, приятно скользит и дарит ощущение «отельного» сна.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="hero">
+      <div class="txt">
+        <h4 style="font-weight:500">Постельное бельё из 100% хлопка, сшитое в Молдове</h4>
+        <p>Ранфорс, сатин и сатин с принтом. Семейное дело Веры и Андрея из Чадыр-Лунги.</p>
+        <div class="btns"><span class="btn p">Выбрать комплект</span><span class="btn s">Наши ткани</span></div>
+      </div>
+      <img src="../content/photos/7920.webp" alt="Кровать с бельём в травяной принт">
+    </div>
+    <div class="perks">
+      <div class="perk"><b>Только 100% хлопок</b><span>OEKO-TEX Standard 100</span></div>
+      <div class="perk"><b>Три размера</b><span>полуторный, двуспальный и евро</span></div>
+      <div class="perk"><b>Бесплатная доставка</b><span>от 1000 лей по всей Молдове</span></div>
+      <div class="perk"><b>Возврат или обмен</b><span>в течение 14 дней</span></div>
+    </div>
+    <div class="card">
+      <img src="../content/photos/7891.webp" alt="Коробки Anver на белье">
+      <div class="blur"><span></span><span></span><span></span><span></span></div>
+      <div class="info"><b>Комплект двуспальный</b>
+        <div class="row"><span class="dots"><i style="background:#e8e6e2"></i><i style="background:#10151c"></i><i style="background:#B7C4AE"></i></span><span>1 520 лей</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
