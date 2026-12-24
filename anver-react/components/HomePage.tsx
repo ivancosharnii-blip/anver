@@ -441,6 +441,60 @@ function FabricPager({
     el.scrollTo({ left: i * step(el), behavior: smooth ? "smooth" : "auto" });
   };
 
+  // Перетаскивание плашки мышкой или пальцем: плашка едет за указателем, товары листаются следом.
+  const drag = useRef<{ id: number; x0: number; grab: number; moved: boolean; pos: number } | null>(null);
+  const centers = () =>
+    seg.current
+      ? Array.from(seg.current.querySelectorAll<HTMLButtonElement>("[role=tab]")).map((b) => b.offsetLeft + b.offsetWidth / 2)
+      : [];
+  const posAt = (cx: number) => {
+    const c = centers();
+    if (c.length < 2 || cx <= c[0]) return 0;
+    for (let k = 0; k < c.length - 1; k++) if (cx <= c[k + 1]) return k + (cx - c[k]) / (c[k + 1] - c[k]);
+    return c.length - 1;
+  };
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[role=tab]");
+    if (!btn || btn.getAttribute("aria-selected") !== "true" || !seg.current) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const left = seg.current.getBoundingClientRect().left;
+    drag.current = { id: e.pointerId, x0: e.clientX, grab: e.clientX - left - (btn.offsetLeft + btn.offsetWidth / 2), moved: false, pos: idx };
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const el = pager.current;
+    if (!d || d.id !== e.pointerId || !seg.current || !el) return;
+    if (!d.moved) {
+      if (Math.abs(e.clientX - d.x0) < 4) return;
+      d.moved = true;
+      seg.current.setPointerCapture(e.pointerId);
+      seg.current.classList.add("is-drag");
+      el.style.scrollSnapType = "none";
+    }
+    const cx = e.clientX - seg.current.getBoundingClientRect().left - d.grab;
+    d.pos = posAt(cx);
+    el.scrollLeft = d.pos * step(el);
+  };
+  const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const el = pager.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (!d.moved || !el) return;
+    seg.current?.classList.remove("is-drag");
+    const done = () => {
+      el.style.scrollSnapType = "";
+      el.removeEventListener("scrollend", done);
+    };
+    el.addEventListener("scrollend", done);
+    setTimeout(done, 700);
+    go(Math.round(d.pos));
+    // Клик после перетаскивания не должен переключать вкладку под указателем.
+    const stop = (ev: Event) => { ev.stopPropagation(); ev.preventDefault(); };
+    seg.current?.addEventListener("click", stop, { capture: true, once: true });
+    setTimeout(() => seg.current?.removeEventListener("click", stop, { capture: true }), 300);
+  };
+
   return (
     <>
       <div className="sec-head">
@@ -450,6 +504,10 @@ function FabricPager({
           role="tablist"
           aria-label={label}
           ref={seg}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
           onKeyDown={(e) => {
             if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
             e.preventDefault();

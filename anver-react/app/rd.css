@@ -780,3 +780,8 @@
 .rd .pager::-webkit-scrollbar{display:none}
 .rd .pager > .products{scroll-snap-align:start;scroll-snap-stop:always}
 @media (max-width:900px){.rd .pager{column-gap:20px}.rd .seg{display:flex;width:100%;overflow:visible}.rd .seg .tab{flex:1 1 auto;justify-content:center;padding:0 8px}}
+.rd .seg{user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.rd .seg .tab[aria-selected=true]{cursor:grab}
+.rd .seg.is-drag,.rd .seg.is-drag .tab{cursor:grabbing}
+.rd .seg-thumb{transition:scale .15s ease-out}
+.rd .seg.is-drag .seg-thumb{scale:.95}
