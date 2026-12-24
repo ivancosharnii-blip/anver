@@ -1,0 +1,53 @@
+{
+  "store": {
+    "document:document": {
+      "gridSize": 10,
+      "name": "",
+      "meta": {},
+      "typeName": "document",
+      "id": "document:document"
+    },
+    "page:page": {
+      "name": "plans",
+      "index": "a1",
+      "typeName": "page",
+      "id": "page:page",
+      "meta": {
+        "folder": "plans"
+      }
+    },
+    "shape:6cff0bfa2347fab4": {
+      "id": "shape:6cff0bfa2347fab4",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:page",
+      "index": "a0",
+      "x": 0,
+      "y": 0,
+      "props": {
+        "path": "plans/redesign.html",
+        "title": "Anver: редизайн anver.md",
+        "version": 1,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 1880
+      },
+      "meta": {}
+    }
+  },
+  "schema": {
+    "schemaVersion": 2,
+    "sequences": {
+      "com.tldraw.store": 4,
+      "com.tldraw.asset": 1,
+      "com.tldraw.camera": 1,
+      "com.tldraw.document": 2,
+      "com.tldraw.instance": 25,
+      "com.tldraw.instance_page_state": 5,
+      "com.tldraw.pointer": 1,
+      "com.tldraw.shape": 4,
+      "com.tldraw.instance_presence": 5
+    }
+  }
+}

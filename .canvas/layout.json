@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "pages": [
+    {
+      "id": "page:page",
+      "name": "plans",
+      "folder": "plans",
+      "frames": 1
+    }
+  ],
+  "frames": [
+    {
+      "id": "shape:6cff0bfa2347fab4",
+      "section": "",
+      "path": "plans/redesign.html",
+      "title": "Anver: редизайн anver.md",
+      "version": 1,
+      "status": "review",
+      "preset": "desktop",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1880,
+      "page": "page:page",
+      "pageName": "plans",
+      "notes": []
+    }
+  ],
+  "looseNotes": [],
+  "incoming": []
+}
