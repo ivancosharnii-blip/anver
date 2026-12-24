@@ -26,3 +26,7 @@ _incoming/
 
 # Исходники новых фото (286 МБ), не в git
 photos-src/
+
+# Холст: снимки и бэкапы
+.canvas/shots/
+.canvas/store.json.bak-*

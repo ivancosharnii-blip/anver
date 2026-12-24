@@ -6,12 +6,6 @@
       "name": "plans",
       "folder": "plans",
       "frames": 3
-    },
-    {
-      "id": "page:9d7af6e843ef1cbc",
-      "name": "design",
-      "folder": "design",
-      "frames": 0
     }
   ],
   "frames": [
@@ -20,7 +14,7 @@
       "section": "",
       "path": "plans/redesign.html",
       "title": "Anver: редизайн anver.md",
-      "version": 2,
+      "version": 3,
       "status": "review",
       "preset": "desktop",
       "x": 0,
@@ -36,7 +30,7 @@
       "section": "",
       "path": "design/palettes.html",
       "title": "Anver, палитра и шрифты, 3 варианта, 1440",
-      "version": 9,
+      "version": 10,
       "status": "review",
       "preset": "desktop",
       "x": 1610.3367737232065,
@@ -58,7 +52,7 @@
       "x": 3170.3367737232065,
       "y": 25.264870562800525,
       "w": 1440,
-      "h": 3728,
+      "h": 3750,
       "page": "page:page",
       "pageName": "plans",
       "notes": []
