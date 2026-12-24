@@ -30,3 +30,4 @@ photos-src/
 # Холст: снимки и бэкапы
 .canvas/shots/
 .canvas/store.json.bak-*
+.playwright-mcp/
