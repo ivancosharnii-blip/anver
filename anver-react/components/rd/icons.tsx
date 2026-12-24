@@ -11,8 +11,17 @@ export const IconBag = () => (
 export const IconLeaf = () => (
   <svg viewBox="0 0 40 40" strokeWidth="1.5" {...base}><path d="M20 35V18" /><path d="M20 18c0-7 5-12 13-12 0 8-5 13-13 13" /><path d="M20 24c0-6-4-10-12-10 0 7 4 11 12 11" /></svg>
 );
+// Катушка ниток с иглой: «шьём вручную».
 export const IconNeedle = () => (
-  <svg viewBox="0 0 40 40" strokeWidth="1.5" {...base}><path d="M31 5 13 23" /><path d="M29 7c2 0 4 2 4 4" /><path d="M13 23c-3 3-9 4-9 9 0 2 2 4 5 3s5-6 9-7" /></svg>
+  <svg viewBox="0 0 40 40" strokeWidth="1.6" {...base}>
+    <rect x="7" y="5" width="18" height="4.5" rx="1.5" />
+    <rect x="7" y="30.5" width="18" height="4.5" rx="1.5" />
+    <path d="M10 9.5v21M22 9.5v21" />
+    <path d="M10 15l12-2.5M10 20.5l12-2.5M10 26l12-2.5" />
+    <path d="M22 23.5c5 .5 9 3.5 9 7.5s-3 4-5 2" />
+    <path d="M27 21 36.5 5.5" />
+    <path d="M35.2 5.2c.9-.4 1.9.3 1.6 1.3" />
+  </svg>
 );
 export const IconBox = ({ size }: P) => (
   <svg viewBox="0 0 40 40" width={size} height={size} strokeWidth="1.5" {...base}><path d="M20 4 35 11v18L20 36 5 29V11z" /><path d="M5 11l15 7 15-7M20 18v18M12.5 7.5l15 7" /></svg>

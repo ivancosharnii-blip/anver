@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { useCatalogItems } from "@/lib/useCatalog";
@@ -37,10 +37,8 @@ export default function HomePage() {
   const { lang } = useLang();
   const r = useRd();
   const h = r.home;
-  const [fabric, setFabric] = useState<number>(SATEEN_STOREPART);
   const [active, setActive] = useState<{ p: Product; color: string } | null>(null);
   const all = useCatalogItems({});
-  const items = pickFour(all.filter((p) => p.storepart === fabric));
 
   const fabrics = [
     { sp: RANFORCE_STOREPART, name: lang === "ro" ? "Ranforce" : "Ранфорс", href: "/ranforce", descr: h.ranforceDescr, from: 850, img: `${SB}stor3364-3931-4337-a366-356339616633/67079725.jpg` },
@@ -117,21 +115,13 @@ export default function HomePage() {
 
       <section className="sec" id="catalog" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="sec-head">
-            <h2>{h.catalogTitle}</h2>
-            <div className="tabs" role="tablist" aria-label={h.fabricTabs}>
-              {fabrics.map((f) => (
-                <button key={f.sp} className="tab" role="tab" type="button" aria-selected={fabric === f.sp} onClick={() => setFabric(f.sp)}>
-                  {f.name}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="products">
-            {items.map((p) => (
-              <PCard key={p.uid} p={p} onOpen={(color) => setActive({ p, color })} />
-            ))}
-          </div>
+          <FabricPager
+            title={h.catalogTitle}
+            label={h.fabricTabs}
+            tabs={fabrics.map((f) => ({ id: f.sp, name: f.name, items: pickFour(all.filter((p) => p.storepart === f.sp)) }))}
+            start={SATEEN_STOREPART}
+            onOpen={(p, color) => setActive({ p, color })}
+          />
         </div>
       </section>
 
@@ -373,5 +363,128 @@ function PCard({ p, onOpen }: { p: Product; onOpen: (color: string) => void }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * Переключатель тканей как на iPhone: подсветка едет за свайпом, товары листаются страницами.
+ * Клик по вкладке плавно прокручивает к нужной странице.
+ */
+/** Шаг страницы листалки: ширина плюс промежуток (column-gap в .pager). */
+const step = (el: HTMLElement) => Math.max(1, el.clientWidth + (parseFloat(getComputedStyle(el).columnGap) || 0));
+
+function FabricPager({
+  title,
+  label,
+  tabs,
+  start,
+  onOpen,
+}: {
+  title: string;
+  label: string;
+  tabs: { id: number; name: string; items: Product[] }[];
+  start: number;
+  onOpen: (p: Product, color: string) => void;
+}) {
+  const startIdx = Math.max(0, tabs.findIndex((t) => t.id === start));
+  const [idx, setIdx] = useState(startIdx);
+  const pager = useRef<HTMLDivElement>(null);
+  const seg = useRef<HTMLDivElement>(null);
+  const thumb = useRef<HTMLSpanElement>(null);
+
+  // Подсветка: положение и ширина между соседними вкладками по доле прокрутки.
+  const place = useCallback((pos: number) => {
+    const btns = seg.current ? Array.from(seg.current.querySelectorAll<HTMLButtonElement>("[role=tab]")) : [];
+    if (!btns.length || !thumb.current) return;
+    const i = Math.max(0, Math.min(btns.length - 1, Math.floor(pos)));
+    const j = Math.min(btns.length - 1, i + 1);
+    const t = Math.max(0, Math.min(1, pos - i));
+    const x = btns[i].offsetLeft + (btns[j].offsetLeft - btns[i].offsetLeft) * t;
+    const w = btns[i].offsetWidth + (btns[j].offsetWidth - btns[i].offsetWidth) * t;
+    thumb.current.style.transform = `translateX(${x}px)`;
+    thumb.current.style.width = `${w}px`;
+  }, []);
+
+  useEffect(() => {
+    const el = pager.current;
+    if (!el) return;
+    el.scrollLeft = startIdx * step(el);
+    place(startIdx);
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const pos = el.scrollLeft / step(el);
+        place(pos);
+        setIdx(Math.round(pos));
+      });
+    };
+    const onResize = () => {
+      const i = Math.round(el.scrollLeft / step(el));
+      place(i);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(() => place(el.scrollLeft / step(el)));
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [place, tabs.length]);
+
+  const go = (i: number) => {
+    const el = pager.current;
+    if (!el) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: i * step(el), behavior: smooth ? "smooth" : "auto" });
+  };
+
+  return (
+    <>
+      <div className="sec-head">
+        <h2>{title}</h2>
+        <div
+          className="tabs seg"
+          role="tablist"
+          aria-label={label}
+          ref={seg}
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            e.preventDefault();
+            const n = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            go(n);
+            seg.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[n]?.focus();
+          }}
+        >
+          <span className="seg-thumb" ref={thumb} aria-hidden="true" />
+          {tabs.map((t, i) => (
+            <button
+              key={t.id}
+              id={`fab-tab-${t.id}`}
+              className="tab"
+              role="tab"
+              type="button"
+              aria-selected={idx === i}
+              aria-controls={`fab-page-${t.id}`}
+              tabIndex={idx === i ? 0 : -1}
+              onClick={() => go(i)}
+            >
+              {t.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="pager" ref={pager}>
+        {tabs.map((t, i) => (
+          <div key={t.id} id={`fab-page-${t.id}`} className="products" role="tabpanel" aria-labelledby={`fab-tab-${t.id}`} inert={idx !== i}>
+            {t.items.map((p) => (
+              <PCard key={p.uid} p={p} onOpen={(color) => onOpen(p, color)} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

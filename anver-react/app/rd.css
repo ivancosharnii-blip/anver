@@ -104,14 +104,14 @@
 
   /* Новинка */
   .new{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
-  .new-photos{display:grid;grid-template-columns:3fr 2fr;gap:16px;height:600px}
-  .new-photos img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+  .new-photos{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:minmax(0,1fr);gap:16px;height:clamp(520px,38vw,680px)}
+  .new-photos img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:20px}
   .new-photos img:last-child{height:72%;align-self:end}
   .new h2{font-size:clamp(32px,3.2vw,46px);line-height:1.08}
   .new p{margin-top:20px;color:var(--muted);max-width:40ch}
   .colors{margin-top:32px;display:flex;gap:24px}
   .colors span{display:inline-flex;align-items:center;gap:10px;font-size:15px}
-  .colors i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(21,27,46,.12)}
+  .colors i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(21,27,46,.22)}
   .new .btn{margin-top:40px}
 
   /* Почему Anver */
@@ -771,3 +771,12 @@
   .rd .pm-dots span{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .25s cubic-bezier(.2,.7,.2,1),background-color .25s}
   .rd .pm-dots span.on{width:18px;background:var(--accent)}
 }
+/* переключатель тканей как на iPhone: FabricPager в HomePage.tsx */
+.rd .seg{position:relative;isolation:isolate}
+.rd .seg-thumb{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:10px;background:var(--white);box-shadow:0 1px 2px rgba(21,27,46,.08),0 4px 12px rgba(21,27,46,.06);z-index:-1;pointer-events:none}
+.rd .seg .tab{position:relative;transition:color .2s ease-out,transform .12s ease-out}
+.rd .seg .tab[aria-selected=true]{background:none;box-shadow:none}
+.rd .pager{display:grid;grid-auto-flow:column;grid-auto-columns:100%;column-gap:40px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-top:10px;margin-top:-10px}
+.rd .pager::-webkit-scrollbar{display:none}
+.rd .pager > .products{scroll-snap-align:start;scroll-snap-stop:always}
+@media (max-width:900px){.rd .pager{column-gap:20px}.rd .seg{display:flex;width:100%;overflow:visible}.rd .seg .tab{flex:1 1 auto;justify-content:center;padding:0 8px}}
