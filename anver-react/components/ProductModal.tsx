@@ -1,15 +1,20 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import { formatPrice, useCart } from "@/context/CartContext";
 import { useLang } from "@/context/LanguageContext";
-import { productRo, productMarkRo, optionTitleRo, colorNameRo } from "@/lib/product-ro";
+import { useRd } from "@/lib/rd-i18n";
+import { productRo, productMarkRo, colorNameRo } from "@/lib/product-ro";
 import { colorHex } from "@/lib/colors";
-import { displayBedSizeLabel, bedSizeDimensions } from "@/lib/bed-sizes";
-import SizeTable from "./SizeTable";
-import styles from "./ProductModal.module.css";
+import { colorsOf, colorPhotos, orderedPhotos } from "@/lib/gallery";
+import { displayBedSizeLabel, BED_SIZE_BY_RU } from "@/lib/bed-sizes";
+import { RANFORCE_STOREPART } from "@/lib/site";
+import { IconBox, IconCheck, IconReturn } from "./rd/icons";
+
+// Карточка товара редизайна 2026-12 (design/product.html) в окне поверх страницы.
+// Стили — app/rd.css (.rd.rd-product и .pm-*).
 
 type ProductModalProps = {
   product: Product | null;
@@ -20,624 +25,228 @@ type ProductModalProps = {
 
 export default function ProductModal({ product, onClose, initialColor }: ProductModalProps) {
   if (!product) return null;
-  return <ProductModalInner key={`${product.uid}:${initialColor ?? ""}`} product={product} onClose={onClose} initialColor={initialColor} />;
+  return <Inner key={`${product.uid}:${initialColor ?? ""}`} product={product} onClose={onClose} initialColor={initialColor} />;
 }
 
-/** Аккордеон — раскрывающиеся секции с деталями товара */
-function Accordion({
-  sections,
-}: {
-  sections: { title: string; content: string }[];
-}) {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <div style={{ borderTop: "1px solid #eee", marginTop: 8 }}>
-      {sections.map((sec, idx) => {
-        const isOpen = open === idx;
-        return (
-          <div key={sec.title} style={{ borderBottom: "1px solid #eee" }}>
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? null : idx)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                width: "100%",
-                padding: "12px 0",
-                fontSize: 14,
-                fontWeight: 500,
-                color: "var(--color-text)",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                textAlign: "left",
-                fontFamily: "var(--font)",
-              }}
-              aria-expanded={isOpen}
-            >
-              <span style={{ flex: 1 }}>{sec.title}</span>
-              <span
-                style={{
-                  transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                  transition: "transform 0.2s",
-                  fontSize: 12,
-                  color: "var(--color-muted)",
-                }}
-              >
-                ▼
-              </span>
-            </button>
-            {isOpen && (
-              <div
-                style={{
-                  padding: "0 0 12px 28px",
-                  fontSize: 13,
-                  lineHeight: 1.6,
-                  color: "var(--color-muted)",
-                }}
-              >
-                {sec.content}
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
+function sentences(text: string): string[] {
+  return text
+    .split(/(?:\.\s+|\s*•\s*)/)
+    .map((x) => x.trim().replace(/\.$/, ""))
+    .filter(Boolean);
 }
 
-function ProductModalInner({
-  product,
-  onClose,
-  initialColor,
-}: {
-  product: Product;
-  onClose: () => void;
-  initialColor?: string;
-}) {
+function Inner({ product, onClose, initialColor }: { product: Product; onClose: () => void; initialColor?: string }) {
   const { addItem } = useCart();
   const { t, lang } = useLang();
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [sizeTableOpen, setSizeTableOpen] = useState(false);
-  // «Добавлено» — временная зелёная метка после клика (как на маленькой кнопке карточки)
+  const r = useRd().product;
+  const foot = useRd().foot;
+
+  const colors = colorsOf(product);
+  const [color, setColor] = useState(initialColor && colors.includes(initialColor) ? initialColor : colors[0] ?? "");
+  const sizes = product.sizeOptions ?? [];
+  const isBed = BED_SIZE_BY_RU[sizes[0]?.label ?? ""] !== undefined;
+  const [size, setSize] = useState(sizes[0]?.label ?? "");
+  const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const addTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Размеры (кухня): вариант с ценой; при выборе цена в модалке обновляется.
-  const sizeOptions = product.sizeOptions ?? [];
-  const [selectedSize, setSelectedSize] = useState<string>(sizeOptions[0]?.label ?? "");
-  const effectivePrice =
-    sizeOptions.find((s) => s.label === selectedSize)?.price ?? product.price;
+  const price = sizes.find((s) => s.label === size)?.price ?? product.price;
+  const old = product.priceold && product.priceold > price ? product.priceold : null;
 
-  // Опция «Цвет» — единственная у всех товаров.
-  const colorOption =
-    product.json_options.find((o) => o.title.toLowerCase().includes("цвет")) ??
-    product.json_options[0];
-  const colors = colorOption?.values ?? [];
-  const perColor =
-    colors.length > 0
-      ? Math.round(product.gallery.length / colors.length)
-      : product.gallery.length;
-  const [selectedColor, setSelectedColor] = useState<string>(
-    initialColor && colors.includes(initialColor) ? initialColor : colors[0] ?? "",
-  );
-  const colorIdx = colors.indexOf(selectedColor);
-
-  // Фото ТОЛЬКО выбранной расцветки.
-  const colorGallery =
-    colorIdx >= 0 && perColor > 0
-      ? product.gallery.slice(colorIdx * perColor, (colorIdx + 1) * perColor)
-      : product.gallery;
-
-  // Перевод товара на румынский (по uid)
   const ro = lang === "ro" ? productRo[product.uid] : undefined;
   const title = ro?.title ?? product.title;
   const text = ro?.text ?? product.text;
-  const mark = product.mark
-    ? lang === "ro"
-      ? productMarkRo[product.mark] ?? product.mark
-      : product.mark
-    : null;
-  const optionTitle = (t: string) => (lang === "ro" ? optionTitleRo[t] ?? t : t);
-
-  // Является ли товар постельным (есть цветовые опции) — показываем таблицу размеров
-  // Таблица размеров постели показывается только у постельного белья,
-  // НЕ у скатертей (Кухня) и НЕ у фартуков (у них свои размеры XS–XL).
-  const isBedding =
-    product.category !== "Кухня" && product.category !== "Фартуки";
+  const mark = product.mark ? (lang === "ro" ? productMarkRo[product.mark] ?? product.mark : product.mark) : null;
+  const colorName = (c: string) => (lang === "ro" ? colorNameRo[c] ?? c : c);
+  const fabric = product.fabric ? r.fabric[product.fabric] ?? product.fabric : null;
+  const kitchen = product.category === "Кухня" || product.category === "Фартуки";
+  const photos = orderedPhotos(product, color);
+  const care = product.fabric
+    ? product.storepart === RANFORCE_STOREPART
+      ? r.careRanforce
+      : r.careSateen
+    : t("modal.careText");
+  const bed = BED_SIZE_BY_RU[size];
 
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+      if (timer.current) clearTimeout(timer.current);
     };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
   }, [onClose]);
 
-  const gallery = colorGallery.length > 0 ? colorGallery : [""];
-  const mainImage = gallery[activeIdx];
-
-  // Показывать ли видео «непромокаемость» (только у скатертей и фартуков)
-  const hasVideo =
-    product.category === "Кухня" || product.category === "Фартуки";
-  const [showVideo, setShowVideo] = useState(false);
-
-  const selectColor = (value: string) => {
-    setSelectedColor(value);
-    setActiveIdx(0);
-    setShowVideo(false);
-  };
-
-  useEffect(() => {
-    setActiveIdx(0);
-    setShowVideo(false);
-  }, [product.uid]);
-
-  const handleAdd = () => {
-    addItem(product, selectedColor, 1, sizeOptions.length > 0 ? selectedSize : undefined);
+  const add = () => {
+    addItem(product, color || undefined, qty, sizes.length ? size : undefined);
     setAdded(true);
-    if (addTimer.current) clearTimeout(addTimer.current);
-    addTimer.current = setTimeout(() => setAdded(false), 1500);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), 1600);
   };
-
-  // Секции аккордеона
-  const accordionSections = [
-    {
-      title: t("modal.composition"),
-      content: t("modal.compositionText"),
-    },
-    {
-      title: t("modal.care"),
-      content: t("modal.careText"),
-    },
-    {
-      title: t("modal.delivery"),
-      content: t("modal.deliveryText"),
-    },
-    {
-      title: t("modal.customOrder"),
-      content: t("modal.customOrderText"),
-    },
-  ];
 
   return (
-    <>
-      <div className={styles.overlay} onClick={onClose}>
-        <div className={styles.card} onClick={(e) => e.stopPropagation()}>
-          <button
-            type="button"
-            className={styles.close}
-            onClick={onClose}
-            aria-label={t("modal.close")}
-          >
-            ×
-          </button>
-          <div className={styles.body}>
-            <div>
-              {showVideo ? (
-                <div className={styles.mainImage}>
-                  <video
-                    src="/aprons/waterproof-demo.mp4"
-                    controls
-                    muted
-                    autoPlay
-                    loop
-                    playsInline
-                    preload="metadata"
-                    style={{ width: "100%", borderRadius: 12 }}
-                  />
+    <div className="rd rd-product pm-ov" onClick={onClose}>
+      <div className="pm" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="pm-x" onClick={onClose} aria-label={r.close}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+
+        <section className="pdp">
+          <div className="gal">
+            {photos.map((src, i) => (
+              <img key={src} src={src} alt={color ? `${title}, ${colorName(color)}` : title} loading={i < 2 ? "eager" : "lazy"} />
+            ))}
+            {kitchen ? (
+              <video src="/aprons/waterproof-demo.mp4" controls muted loop playsInline preload="metadata" aria-label={t("modal.waterproofVideo")} />
+            ) : null}
+          </div>
+
+          <div className="panel">
+            {mark ? <span className="pm-mark">{mark}</span> : null}
+            <h1>{title}</h1>
+            {fabric ? <p className="fab">{/хлоп/i.test(product.fabric) ? r.cotton : `${fabric}, ${r.cotton}`}</p> : null}
+            <p className="pr">
+              {formatPrice(price, lang)}
+              {old ? <s>{formatPrice(old, lang)}</s> : null}
+            </p>
+
+            {colors.length > 0 ? (
+              <div className="opt">
+                <div className="opt-h">
+                  {`${r.colorLabel}: ${colorName(color)}`}
+                  {colors.length > 1 ? <span>{r.colorsN(colors.length)}</span> : null}
                 </div>
-              ) : mainImage ? (
-                <div className={styles.mainImage}>
-                  <Image
-                    src={mainImage}
-                    alt={title}
-                    fill
-                    sizes="(max-width: 768px) 90vw, 420px"
-                    style={{ objectFit: "cover" }}
-                    preload
-                  />
-                </div>
-              ) : null}
-              {gallery.length > 1 || hasVideo ? (
-                <div className={styles.thumbs}>
-                  {gallery.map((src, idx) => (
-                    <button
-                      key={src}
-                      type="button"
-                      className={`${styles.thumb} ${
-                        idx === activeIdx && !showVideo ? styles.thumbActive : ""
-                      }`}
-                      onClick={() => {
-                        setActiveIdx(idx);
-                        setShowVideo(false);
-                      }}
-                      aria-label={`${t("modal.photo")} ${idx + 1}`}
-                    >
-                      <Image src={src} alt="" width={64} height={64} style={{ objectFit: "cover" }} />
-                    </button>
-                  ))}
-                  {hasVideo ? (
-                    <button
-                      type="button"
-                      className={`${styles.thumb} ${showVideo ? styles.thumbActive : ""}`}
-                      onClick={() => setShowVideo(true)}
-                      aria-label={t("modal.waterproofVideo")}
-                      style={{ position: "relative" }}
-                    >
-                      <Image
-                        src={gallery[0]}
-                        alt=""
-                        width={64}
-                        height={64}
-                        style={{ objectFit: "cover", opacity: 0.55 }}
+                <div className="sws">
+                  {colors.map((c) => {
+                    const hex = colorHex(c);
+                    const thumb = colorPhotos(product, c)[0];
+                    const bg = hex ?? (thumb ? `url("${thumb}") center/cover` : "var(--surface)");
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        className="sw"
+                        aria-pressed={c === color}
+                        aria-label={colorName(c)}
+                        title={colorName(c)}
+                        style={{ ["--c" as string]: bg }}
+                        onClick={() => setColor(c)}
                       />
-                      <span
-                        style={{
-                          position: "absolute",
-                          inset: 0,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "var(--color-bg)",
-                          pointerEvents: "none",
-                        }}
-                      >
-                        <PlayIcon />
-                      </span>
-                    </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
+            {sizes.length > 0 ? (
+              <div className="opt">
+                <div className="opt-h">
+                  {r.size}
+                  {isBed ? (
+                    <Link href="/#sizes" onClick={onClose}>
+                      {r.sizeTable}
+                    </Link>
                   ) : null}
                 </div>
-              ) : null}
-            </div>
-            <div className={styles.info}>
-              <h3 className={styles.title}>{title}</h3>
-              <div className={styles.priceRow}>
-                <span className={styles.price}>{formatPrice(effectivePrice, lang)}</span>
-                {product.priceold ? (
-                  <span className={styles.priceOld}>{formatPrice(product.priceold, lang)}</span>
+                <div className="sizes3">
+                  {sizes.map((s) => {
+                    const b = BED_SIZE_BY_RU[s.label];
+                    const dim = b
+                      ? product.category === "Простынь"
+                        ? b.sheet
+                        : product.category === "Наволочки"
+                          ? "50×70"
+                          : b.duvet
+                      : null;
+                    return (
+                      <button key={s.label} type="button" className="size" aria-pressed={s.label === size} onClick={() => setSize(s.label)}>
+                        <b>{displayBedSizeLabel(s.label, lang)}</b>
+                        <span>{formatPrice(s.price, lang)}</span>
+                        {dim ? <small>{dim}</small> : null}
+                      </button>
+                    );
+                  })}
+                </div>
+                {product.category === "Комплект" && bed ? (
+                  <div className="inset">
+                    <b>{r.inSet}</b>
+                    {r.inSetText(bed.duvet, bed.sheet)}
+                  </div>
                 ) : null}
               </div>
-              {mark ? <span className={styles.badge}>{mark}</span> : null}
+            ) : null}
 
-              {/* Аккордеон вместо plain text */}
-              <Accordion sections={accordionSections} />
-
-              {text ? (
-                <div
-                  className={styles.text}
-                  dangerouslySetInnerHTML={{ __html: text }}
-                  style={{ marginTop: 8 }}
-                />
-              ) : null}
-
-              {/* Карточки расцветок */}
-              {colorOption ? (
-                <div className={styles.option}>
-                  <span className={styles.optionLabel}>
-                    {optionTitle(colorOption.title)}
-                  </span>
-                  <div className={styles.colorCards}>
-                    {colors.map((value, ci) => {
-                      const active = selectedColor === value;
-                      const preview = product.gallery[ci * perColor];
-                      return (
-                        <button
-                          key={value}
-                          type="button"
-                          className={`${styles.colorCard} ${
-                            active ? styles.colorCardActive : ""
-                          }`}
-                          onClick={() => selectColor(value)}
-                          aria-pressed={active}
-                        >
-                          {colorHex(value) ? (
-                            <span
-                              className={styles.colorCardImg}
-                              style={{ background: colorHex(value) as string, display: "block" }}
-                            />
-                          ) : preview ? (
-                            <Image
-                              className={styles.colorCardImg}
-                              src={preview}
-                              alt=""
-                              width={76}
-                              height={76}
-                              style={{ objectFit: "cover" }}
-                            />
-                          ) : null}
-                          <span className={styles.colorCardName}>{lang === "ro" ? colorNameRo[value] ?? value : value}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null}
-              {product.json_options
-                .filter((o) => o !== colorOption)
-                .map((option) => (
-                  <div key={option.title} className={styles.option}>
-                    <span className={styles.optionLabel}>
-                      {optionTitle(option.title)}
-                    </span>
-                    <div className={styles.optionValues}>
-                      {option.values.map((value) => {
-                        const active = selectedColor === value;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            className={`${styles.colorBtn} ${
-                              active ? styles.colorBtnActive : ""
-                            }`}
-                            onClick={() => selectColor(value)}
-                          >
-                            {value}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              {sizeOptions.length > 0 ? (
-                <div className={styles.option}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span className={styles.optionLabel}>{t("modal.size")}</span>
-                    {isBedding ? (
-                      <button
-                        type="button"
-                        onClick={() => setSizeTableOpen(true)}
-                        style={{
-                          fontSize: 12,
-                          color: "var(--color-accent)",
-                          textDecoration: "underline",
-                          background: "none",
-                          border: "none",
-                          cursor: "pointer",
-                          fontFamily: "var(--font)",
-                        }}
-                      >
-                        {t("modal.sizeTable")}
-                      </button>
-                    ) : null}
-                  </div>
-                  <div className={styles.optionValues}>
-                    {sizeOptions.map((s) => {
-                      const active = selectedSize === s.label;
-                      // Для отображения переводим метку размера (как для цвета через colorNameRo),
-                      // в корзину/заказ уходит каноническая русская метка s.label.
-                      const displayLabel = displayBedSizeLabel(s.label, lang);
-                      // Размеры под кнопкой — по категории товара, берём из lib/bed-sizes.ts.
-                      // Для кухни/фартуков bedSizeDimensions вернёт null — не показываем.
-                      const dims = bedSizeDimensions(s.label, product.category);
-                      return (
-                        <button
-                          key={s.label}
-                          type="button"
-                          className={`${styles.colorBtn} ${active ? styles.colorBtnActive : ""}`}
-                          onClick={() => setSelectedSize(s.label)}
-                          aria-pressed={active}
-                          style={{
-                            display: "inline-flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            gap: 2,
-                            whiteSpace: "normal",
-                            wordBreak: "break-word",
-                            textAlign: "center",
-                          }}
-                        >
-                          <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
-                            <span>{displayLabel}</span>
-                            <span style={{ opacity: 0.65, fontSize: 12 }}>{formatPrice(s.price, lang)}</span>
-                          </span>
-                          {dims ? (
-                            <span
-                              style={{
-                                fontSize: 11,
-                                lineHeight: 1.3,
-                                color: "var(--color-muted)",
-                                whiteSpace: "normal",
-                                wordBreak: "break-word",
-                              }}
-                            >
-                              {dims}
-                            </span>
-                          ) : null}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null}
-              <button
-                type="button"
-                className={`btn btn-primary ${styles.addBtn} ${added ? styles.added : ""}`}
-                onClick={handleAdd}
-              >
+            <div className="buy">
+              <div className="qty">
+                <button type="button" aria-label={r.less} onClick={() => setQty((q) => Math.max(1, q - 1))}>
+                  −
+                </button>
+                <span aria-live="polite">{qty}</span>
+                <button type="button" aria-label={r.more} onClick={() => setQty((q) => Math.min(20, q + 1))}>
+                  +
+                </button>
+              </div>
+              <button className={`btn btn-primary${added ? " is-added" : ""}`} type="button" onClick={add}>
                 {added ? (
                   <>
-                    <CheckIcon /> {t("card.added")}
+                    <IconCheck /> {r.added}
                   </>
                 ) : (
-                  t("modal.addToCart")
+                  `${r.add}, ${formatPrice(price * qty, lang)}`
                 )}
               </button>
+            </div>
 
-              {/* Гарантии под кнопкой */}
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 10,
-                  marginTop: 4,
-                  fontSize: 12,
-                  color: "var(--color-muted)",
-                }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                  {t("guarantees.shipping")}
-                </span>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                  {t("guarantees.returns")}
-                </span>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                  {t("guarantees.cotton")}
-                </span>
+            <div className="perks">
+              <div>
+                <IconBox />
+                {r.perkShip}
+              </div>
+              <div>
+                <IconReturn />
+                {r.perkReturn}
               </div>
             </div>
+
+            <div className="acc">
+              <details className="qa" open>
+                <summary>{r.about}</summary>
+                <div>
+                  {text ? <p dangerouslySetInnerHTML={{ __html: text }} /> : null}
+                  {colors.length > 1 ? <p>{r.shade}</p> : null}
+                </div>
+              </details>
+              <details className="qa">
+                <summary>{r.care}</summary>
+                <div>
+                  <ul>
+                    {sentences(care).map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+              <details className="qa">
+                <summary>{r.delivery}</summary>
+                <div>
+                  <p>{r.deliveryText}</p>
+                  <p>
+                    {r.perkReturn}.{" "}
+                    <Link href="/contacts#returns" onClick={onClose}>
+                      {foot.returns}
+                    </Link>
+                  </p>
+                </div>
+              </details>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
-
-      {/* Мобильный sticky add-to-cart */}
-      <MobileStickyBar
-        title={title}
-        price={effectivePrice}
-        onAdd={handleAdd}
-        addLabel={t("modal.addToCart")}
-        addedLabel={t("card.added")}
-        added={added}
-        lang={lang}
-      />
-
-      {/* Попап таблицы размеров */}
-      {sizeTableOpen && (
-        <SizeTable onClose={() => setSizeTableOpen(false)} />
-      )}
-    </>
-  );
-}
-
-/** Sticky add-to-cart bar — только на мобильных (≤768px) */
-function MobileStickyBar({
-  title,
-  price,
-  onAdd,
-  addLabel,
-  added,
-  addedLabel,
-  lang,
-}: {
-  title: string;
-  price: number;
-  onAdd: () => void;
-  addLabel: string;
-  added: boolean;
-  addedLabel: string;
-  lang: "ru" | "ro";
-}) {
-  return (
-    <>
-      <style>{`
-        @media (max-width: 768px) {
-          .anv-modal-sticky {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 1100;
-            background: var(--color-bg);
-            border-top: 1px solid var(--color-border);
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
-          }
-          .anv-modal-sticky__info {
-            flex: 1;
-            min-width: 0;
-          }
-          .anv-modal-sticky__title {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--color-text);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-          }
-          .anv-modal-sticky__price {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--color-brand);
-          }
-          .anv-modal-sticky__btn {
-            flex-shrink: 0;
-            padding: 10px 20px;
-            background: var(--color-text);
-            color: var(--color-bg);
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: 600;
-            font-family: var(--font);
-            border: none;
-            cursor: pointer;
-            transition: background 0.2s;
-            white-space: nowrap;
-          }
-          .anv-modal-sticky__btn:hover {
-            background: #000;
-          }
-          .anv-modal-sticky__btn:active {
-            transform: scale(0.97);
-          }
-          .anv-modal-sticky__btn-added {
-            background: var(--color-success) !important;
-            color: var(--color-bg) !important;
-          }
-        }
-      `}</style>
-      <div className="anv-modal-sticky" onClick={onAdd}>
-        <div className="anv-modal-sticky__info">
-          <div className="anv-modal-sticky__title">{title}</div>
-          <div className="anv-modal-sticky__price">{formatPrice(price, lang)}</div>
-        </div>
-        <button
-          type="button"
-          className={`anv-modal-sticky__btn ${added ? "anv-modal-sticky__btn-added" : ""}`}
-        >
-          {added ? (
-            <>
-              <CheckIcon /> {addedLabel}
-            </>
-          ) : (
-            addLabel
-          )}
-        </button>
-      </div>
-    </>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ display: "inline-block", verticalAlign: "-2px", marginRight: 4 }}
-    >
-      <path d="M20 6L9 17l-5-5" />
-    </svg>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      style={{ display: "block", fill: "var(--color-bg)" }}
-    >
-      <path d="M8 5v14l11-7z" />
-    </svg>
+    </div>
   );
 }

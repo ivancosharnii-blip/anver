@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
 import { useCatalogItems } from "@/lib/useCatalog";
+import { colorsOf, perColor, pickIdx } from "@/lib/gallery";
 import { colorHex } from "@/lib/colors";
 import { productRo, colorNameRo } from "@/lib/product-ro";
 import { RANFORCE_STOREPART, SATEEN_STOREPART, SATEEN_PRINT_STOREPART, SATEEN_PRINT_ENABLED } from "@/lib/site";
@@ -19,21 +20,13 @@ import { IconBag, IconCheck } from "./rd/icons";
 const SB = "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/";
 const CATS = ["Комплект", "Пододеяльник", "Простынь", "Наволочки"] as const;
 
-// Порядок фото в галерее комплекта: 0 стопка, 1 спальня. У Powder (сатин) спальня на 5, стопка на 1.
-const PICK: Record<string, [number, number]> = { "565706235402:Powder": [5, 1] };
-
 type Card = { key: string; product: Product; color: string; title: string; main: string; alt: string; isNew: boolean };
-
-function colorsOf(p: Product): string[] {
-  const o = p.json_options.find((x) => x.title.toLowerCase().includes("цвет")) ?? p.json_options[0];
-  return o?.values ?? [];
-}
 
 function toCards(list: Product[], lang: "ru" | "ro", setWord: string): Card[] {
   const out: Card[] = [];
   for (const p of list) {
     const cs = colorsOf(p);
-    const per = cs.length ? Math.max(1, Math.floor(p.gallery.length / cs.length)) : p.gallery.length;
+    const per = perColor(p);
     const isNew = /кант/i.test(p.title);
     const full = lang === "ro" ? productRo[p.uid]?.title ?? p.title : p.title;
     // «Комплект постельного белья» в карточке — просто «Комплект»: цвет и так в названии.
@@ -41,7 +34,7 @@ function toCards(list: Product[], lang: "ru" | "ro", setWord: string): Card[] {
     const list2 = cs.length ? cs : [""];
     list2.forEach((c, i) => {
       const g = p.gallery.slice(i * per, (i + 1) * per);
-      const [a, b] = PICK[`${p.uid}:${c}`] ?? (p.category === "Комплект" && per >= 7 ? [1, 0] : [0, 1]);
+      const [a, b] = pickIdx(p, c);
       const cn = lang === "ro" ? colorNameRo[c] ?? c : c;
       out.push({
         key: `${p.uid}:${c}`,
