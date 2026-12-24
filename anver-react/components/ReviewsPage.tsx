@@ -2,7 +2,7 @@
 
 import { reviews } from "@/lib/reviews";
 import { useLang } from "@/context/LanguageContext";
-import { ReviewsGallery } from "./ReviewsStrip";
+import Consult from "./rd/Consult";
 
 export default function ReviewsPageClient() {
   const { t, lang } = useLang();
@@ -28,52 +28,36 @@ export default function ReviewsPageClient() {
     : null;
 
   return (
-    <div>
-      <style>{`
-        .rv-empty {
-          text-align: center; padding: 48px 16px; color: var(--color-muted);
-          font-size: var(--step-body);
-        }
-      `}</style>
+    <div className="rd rd-page rd-reviews">
+      <main className="wrap">
+        <section className="rv-head">
+          <h1>{t("reviews.title")}</h1>
+          <p>{t("reviews.subtitle")}</p>
+        </section>
 
-      <h1
-        style={{
-          fontSize: "var(--step-h2)",
-          fontWeight: 700,
-          color: "var(--color-text)",
-          textAlign: "center",
-          marginBottom: 12,
-          fontFamily: "var(--font-display)",
-        }}
-      >
-        {t("reviews.title")}
-      </h1>
-      <p
-        style={{
-          fontSize: "var(--step-body)",
-          color: "var(--color-text-soft)",
-          textAlign: "center",
-          marginBottom: 40,
-          fontFamily: "var(--font)",
-        }}
-      >
-        {t("reviews.subtitle")}
-      </p>
+        {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /> : null}
 
-      {jsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      ) : null}
+        {hasReviews ? (
+          <div className="reviews">
+            {reviews.map((rv) => {
+              const name = lang === "ro" ? rv.nameRo ?? rv.name : rv.name;
+              return (
+                <figure className="rev" key={rv.id}>
+                  <img src={rv.image} alt={lang === "ro" ? rv.altRo : rv.altRu} loading="lazy" />
+                  <figcaption>
+                    <q>{lang === "ro" ? rv.textRo : rv.textRu}</q>
+                    {name ? <b>{name}</b> : null}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="rv-empty">{t("reviews.empty")}</p>
+        )}
 
-      {hasReviews ? (
-        <div style={{ marginBottom: 60 }}>
-          <ReviewsGallery />
-        </div>
-      ) : (
-        <div className="rv-empty">{t("reviews.empty")}</div>
-      )}
+        <Consult />
+      </main>
     </div>
   );
 }

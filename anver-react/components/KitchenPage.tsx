@@ -3,68 +3,85 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
-import ProductCard from "./ProductCard";
 import ProductModal from "./ProductModal";
+import Consult from "./rd/Consult";
+import { IconBag } from "./rd/icons";
 import { kitchenProducts } from "@/lib/kitchen";
 import { apronProducts } from "@/lib/aprons";
-import { IMAGES } from "@/lib/site";
 import { useLang } from "@/context/LanguageContext";
+import { useRd } from "@/lib/rd-i18n";
+import { productRo, productMarkRo } from "@/lib/product-ro";
 
-const PAGE_CSS = `
-.anv-section-title { font-family:var(--font-display); font-size:var(--step-h3); font-weight:500; line-height:1.4; color:var(--color-text); margin:var(--space-7) 0 var(--space-4); padding-bottom:8px; border-bottom:1px solid var(--color-border-warm); }
-`;
+// «Кухня» в стиле каталога редизайна 2026-12: скатерти и фартуки карточками .ccard.
 
 export default function KitchenPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const r = useRd();
   const [active, setActive] = useState<Product | null>(null);
 
+  const card = (p: Product) => {
+    const title = lang === "ro" ? productRo[p.uid]?.title ?? p.title : p.title;
+    const mark = p.mark ? (lang === "ro" ? productMarkRo[p.mark] ?? p.mark : p.mark) : null;
+    const from = p.sizeOptions && p.sizeOptions.length > 1;
+    return (
+      <div
+        key={p.uid}
+        className="ccard"
+        role="button"
+        tabIndex={0}
+        style={{ cursor: "pointer" }}
+        onClick={() => setActive(p)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setActive(p);
+          }
+        }}
+      >
+        <img src={p.gallery[0]} alt={title} loading="lazy" />
+        {p.gallery[1] ? <img className="alt" src={p.gallery[1]} alt="" loading="lazy" /> : null}
+        {mark ? <span className="badge">{mark}</span> : null}
+        <span className="add" aria-hidden="true">
+          <IconBag />
+        </span>
+        <span className="info">
+          <span className="name">{title}</span>
+          <span className="price">
+            {from ? `${r.common.from} ` : ""}
+            {p.price} {r.common.lei}
+          </span>
+        </span>
+      </div>
+    );
+  };
+
   return (
-    <section className="section" style={{ padding: "40px 0 60px" }}>
-      <style>{PAGE_CSS}</style>
-      <div className="container">
-        <nav aria-label={t("nav.home")} className="anv-crumbs">
-          <Link href="/">
-            <img src={IMAGES.homeIcon} alt="" style={{ height: 12, width: "auto" }} />
-            {t("nav.home")}
-          </Link>
-          <span className="anv-crumbs__divider" aria-hidden="true">/</span>
-          <span className="anv-crumbs__current">{t("nav.kitchen")}</span>
+    <div className="rd rd-page rd-catalog rd-kitchen">
+      <div className="wrap">
+        <nav className="crumbs" aria-label={r.common.home}>
+          <Link href="/">{r.common.home}</Link>
+          <span aria-hidden="true">/</span>
+          <span style={{ color: "var(--text)" }}>{t("nav.kitchen")}</span>
         </nav>
+        <section className="k-head">
+          <h1>{t("page.kitchen")}</h1>
+          <p className="cat-lead">{t("page.kitchenDescr")}</p>
+        </section>
 
-        <h1 className="anv-page-title">{t("page.kitchen")}</h1>
-        <p className="anv-page-desc">{t("page.kitchenDescr")}</p>
+        <h2 className="k-h2">{t("page.tablecloths")}</h2>
+        <section className="grid" aria-label={t("page.tablecloths")}>
+          {kitchenProducts.map(card)}
+        </section>
 
-        {/* --- Скатерти --- */}
-        <h2 className="anv-section-title">{t("page.tablecloths")}</h2>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-            gap: 20,
-            marginBottom: 20,
-          }}
-        >
-          {kitchenProducts.map((product) => (
-            <ProductCard key={product.uid} product={product} onQuickView={setActive} />
-          ))}
-        </div>
+        <h2 className="k-h2">{t("page.aprons")}</h2>
+        <section className="grid" aria-label={t("page.aprons")}>
+          {apronProducts.map(card)}
+        </section>
 
-        {/* --- Фартуки --- */}
-        <h2 className="anv-section-title">{t("page.aprons")}</h2>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-            gap: 20,
-          }}
-        >
-          {apronProducts.map((product) => (
-            <ProductCard key={product.uid} product={product} onQuickView={setActive} />
-          ))}
-        </div>
+        <Consult />
       </div>
 
       <ProductModal product={active} onClose={() => setActive(null)} />
-    </section>
+    </div>
   );
 }

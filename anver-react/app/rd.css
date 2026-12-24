@@ -626,3 +626,28 @@
     .consult{margin-bottom:64px}
   }
 }
+/* кухня */
+.rd.rd-kitchen{
+  .k-head{padding:24px 0 16px;max-width:760px}
+  .k-head h1{font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.03em}
+  .k-head .cat-lead{margin-top:18px}
+  .k-h2{margin-top:40px;font-size:clamp(28px,2.8vw,40px)}
+  .grid{padding:24px 0 24px}
+  .consult{margin:72px 0 96px}
+  @media (max-width:900px){
+    .k-h2{margin-top:28px}
+    .consult{margin:48px 0 64px}
+  }
+}
+/* отзывы */
+.rd.rd-reviews{
+  .rv-head{padding:48px 0 40px;max-width:760px}
+  .rv-head h1{font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.025em}
+  .rv-head p{margin-top:16px;color:var(--muted);font-size:18px}
+  .rv-empty{color:var(--muted);padding:40px 0}
+  .consult{margin:80px 0 96px}
+  @media (max-width:900px){
+    .rv-head{padding:28px 0 24px}
+    .consult{margin:48px 0 64px}
+  }
+}
