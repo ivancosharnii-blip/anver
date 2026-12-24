@@ -14,11 +14,13 @@ import styles from "./ProductModal.module.css";
 type ProductModalProps = {
   product: Product | null;
   onClose: () => void;
+  /** Расцветка, с которой открыть окно (карточка цвета в каталоге). */
+  initialColor?: string;
 };
 
-export default function ProductModal({ product, onClose }: ProductModalProps) {
+export default function ProductModal({ product, onClose, initialColor }: ProductModalProps) {
   if (!product) return null;
-  return <ProductModalInner key={product.uid} product={product} onClose={onClose} />;
+  return <ProductModalInner key={`${product.uid}:${initialColor ?? ""}`} product={product} onClose={onClose} initialColor={initialColor} />;
 }
 
 /** Аккордеон — раскрывающиеся секции с деталями товара */
@@ -88,9 +90,11 @@ function Accordion({
 function ProductModalInner({
   product,
   onClose,
+  initialColor,
 }: {
   product: Product;
   onClose: () => void;
+  initialColor?: string;
 }) {
   const { addItem } = useCart();
   const { t, lang } = useLang();
@@ -115,7 +119,9 @@ function ProductModalInner({
     colors.length > 0
       ? Math.round(product.gallery.length / colors.length)
       : product.gallery.length;
-  const [selectedColor, setSelectedColor] = useState<string>(colors[0] ?? "");
+  const [selectedColor, setSelectedColor] = useState<string>(
+    initialColor && colors.includes(initialColor) ? initialColor : colors[0] ?? "",
+  );
   const colorIdx = colors.indexOf(selectedColor);
 
   // Фото ТОЛЬКО выбранной расцветки.

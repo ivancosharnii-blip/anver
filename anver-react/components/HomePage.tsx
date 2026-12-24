@@ -36,7 +36,8 @@ export default function HomePage() {
   const h = r.home;
   const [fabric, setFabric] = useState<number>(SATEEN_STOREPART);
   const [active, setActive] = useState<Product | null>(null);
-  const items = pickFour(useCatalogItems({ storepart: fabric }));
+  const all = useCatalogItems({});
+  const items = pickFour(all.filter((p) => p.storepart === fabric));
 
   const fabrics = [
     { sp: RANFORCE_STOREPART, name: lang === "ro" ? "Ranforce" : "Ранфорс", href: "/ranforce", descr: h.ranforceDescr, from: 850, img: `${SB}stor3364-3931-4337-a366-356339616633/67079725.jpg` },
