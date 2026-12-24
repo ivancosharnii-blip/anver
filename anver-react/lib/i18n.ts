@@ -60,7 +60,7 @@ export const ru = {
     call: "Звонок",
     managerRole: "Менеджер",
     advDelivery: "Бесплатная доставка",
-    advDeliverySub: "от 1000 лей по всей Молдове",
+    advDeliverySub: "почтой по всей Молдове, 1–3 рабочих дня",
     advHandmade: "Сшито вручную в Молдове",
     advHandmadeSub: "по высоким стандартам",
     advReturns: "Возврат или обмен",
@@ -102,7 +102,6 @@ export const ru = {
     paymentCard: "Картой",
     paymentCash: "Наличными",
     deliveryLabel: "Доставка",
-    deliveryCourier: "Курьером FanCourier",
     deliveryPickup: "Самовывоз (Чадыр-Лунга)",
     sending: "Отправляем…",
     toFreeDelivery: "до бесплатной доставки",
@@ -134,10 +133,9 @@ export const ru = {
       "Так же можем пошить по любым размерам на заказ! Обращайтесь — подберём удобный вариант.",
     compositionText: "100% хлопок — натуральная ткань, которая дышит, мягко касается кожи и служит долго. Без синтетики, без примесей.",
     careText: "Стирка при 40°C • Отжим 800 об/мин • Гладить при средней температуре • Не отбеливать • Не сушить в машине",
-    deliveryText: "Доставка по Молдове 1–3 дня курьером FanCourier. Бесплатно от 1000 лей. Возврат и обмен в течение 14 дней.",
   },
   guarantees: {
-    shipping: "Бесплатно от 1000 лей",
+    shipping: "Бесплатная доставка почтой",
     returns: "Возврат 14 дней",
     cotton: "Только 100% хлопок",
   },
@@ -215,34 +213,6 @@ export const ru = {
       item6P1:
         "Мы заботимся не только о клиентах, но и о том, куда попадают возвращённые вещи.<br/>Всё, что возвращается по программе качества, мы <strong>не перепродаём и не выбрасываем</strong>.<br/>Такие изделия передаются в благотворительные и государственные организации — мы регулярно передаём постельное бельё в <strong>детские дома и социальные центры Молдовы</strong>.<br/>Так мы продлеваем жизнь ткани и делаем что-то доброе вместе с вами.<br/>Каждый возврат превращается в возможность — для кого-то почувствовать домашний уют впервые.",
     },
-    delivery: {
-      item1Title: "Общая информация",
-      item1P1:
-        "Мы осуществляем доставку по всей территории Молдовы с помощью нашего логистического партнёра <strong>FanCourier</strong>. Стоимость доставки составляет <strong>100 лей</strong>, а при заказе на сумму от <strong>1000 лей</strong> она полностью бесплатна. Доставка осуществляется прямо до двери — курьер привезёт заказ по указанному адресу и предварительно свяжется с вами для уточнения времени.",
-      item1P2:
-        "<br/>Срок доставки: <strong>до трёх рабочих дней</strong> с момента оформления заказа. Кроме того, возможна доставка и в субботу - её можно согласовать дополнительно во время подтверждения заказа.",
-      item1P3:
-        "<br/>Накануне или в день доставки вы получите <strong>SMS или звонок</strong> от курьера с уточнением времени прибытия. Если вы находитесь в отдалённом населённом пункте, срок может немного увеличиться, но в любом случае мы предупредим вас заранее.",
-      item1P4:
-        "<br/>Мы следим за тем, чтобы каждая посылка была аккуратно упакована и дошла в идеальном состоянии. Если у курьера возникнут вопросы по адресу или времени доставки, он обязательно свяжется с вами напрямую, чтобы сделать процесс максимально удобным.",
-      item2Title: "Способы оплаты",
-      item2List:
-        "<li>Наличными при получении</li><li>Картой курьеру через POS-терминал</li><li>Онлайн-оплата — скоро появится на сайте</li>",
-      item2P1:
-        "Оплата производится только после получения заказа. Курьер выдаёт чек и предоставляет возможность проверить содержимое перед оплатой.",
-      item2P2:
-        "<br/>После запуска онлайн-оплаты вы сможете оплачивать прямо на сайте банковской картой, Apple Pay или Google Pay.",
-      item3Title: "Отмена и отказ от заказа",
-      item3P1:
-        "Отменить заказ можно <strong>в течение первого дня после его оформления</strong>.<br/>Если заказ был сделан после 17:00, то вы можете отменить его <strong>весь следующий день</strong>.",
-      item3P2:
-        "<br/>Чтобы отменить заказ, просто позвоните нам. Мы проверим, отправлен ли он, и подтвердим отмену.",
-      item3P3:
-        "<br/><strong>Если курьер ещё не выехал:</strong> заказ отменяется бесплатно.",
-      item4Title: "Дополнительная информация",
-      item4List:
-        "<li>Сроки указаны в рабочих днях; в праздничные даты возможны задержки.</li><li>Курьер связывается заранее, чтобы уточнить удобное время доставки.</li><li>Мы всегда стараемся предупредить о возможных изменениях в сроках и сделать процесс максимально удобным.</li>",
-    },
   },
   reviews: {
     title: "Отзывы наших клиентов",
@@ -300,7 +270,6 @@ export const ru = {
     subtitle: "Мы отправили подтверждение на вашу почту. Ниже детали заказа и следующий шаг.",
     nextTitle: "Что дальше",
     nextStep1: "Собираем заказ и готовим к отправке. Ориентировочно 1–3 рабочих дня.",
-    nextStep2: "Передаем заказ в доставку. Курьер заранее свяжется и согласует время.",
     fixTitle: "Нужно что-то исправить?",
     fixText: "Если заметили ошибку в адресе, размере или контактах, сообщите нам как можно скорее.",
     phoneLabel: "Телефон:",
@@ -323,7 +292,7 @@ export const ru = {
   seo: {
     homeTitle: "Anver — постельное бельё из 100% хлопка",
     homeDescr:
-      "Постельное бельё из 100% хлопка: Ранфорс и Сатин. Сшито вручную в Молдове. Бесплатная доставка по Молдове от 1000 лей.",
+      "Постельное бельё из 100% хлопка: Ранфорс и Сатин. Сшито вручную в Молдове. Бесплатная доставка почтой по всей Молдове.",
     kitchen: "Кухня — скатерти из 100% хлопка",
     ogDescr:
       "Постельное бельё из 100% хлопка: Ранфорс и Сатин. Сшито вручную в Молдове.",
@@ -334,7 +303,7 @@ export const ru = {
     sateenDescr: "Постельное бельё из 100% хлопка Сатин — гладкое, мягкое и благородно блестящее.",
     sateenPrint: "Сатин с принтом — постельное бельё с цветочным рисунком",
     sateenPrintDescr:
-      "Постельное бельё из 100% хлопка: сатин с цветочным принтом. Сшито вручную в Молдове. Бесплатная доставка по Молдове от 1000 лей.",
+      "Постельное бельё из 100% хлопка: сатин с цветочным принтом. Сшито вручную в Молдове. Бесплатная доставка почтой по всей Молдове.",
     sets: "Комплекты",
     bundles: "Наборы",
     sheets: "Простыни",
@@ -406,7 +375,7 @@ export const ro = {
     call: "Apel",
     managerRole: "Manager",
     advDelivery: "Livrare gratuită",
-    advDeliverySub: "de la 1000 lei în toată Moldova",
+    advDeliverySub: "prin poștă în toată Moldova, 1–3 zile lucrătoare",
     advHandmade: "Cusut manual în Moldova",
     advHandmadeSub: "după standarde înalte",
     advReturns: "Retur sau schimb",
@@ -449,7 +418,6 @@ export const ro = {
     paymentCard: "Card",
     paymentCash: "Numerar",
     deliveryLabel: "Livrare",
-    deliveryCourier: "Curier FanCourier",
     deliveryPickup: "Ridicare personală (Ceadîr-Lunga)",
     sending: "Se trimite…",
     toFreeDelivery: "până la livrare gratuită",
@@ -481,10 +449,9 @@ export const ro = {
       "De asemenea, putem coase la comandă în orice dimensiuni! Contactați-ne — vom găsi varianta potrivită.",
     compositionText: "Bumbac 100% — țesătură naturală care respiră, atinge ușor pielea și durează mult. Fără sintetici, fără impurități.",
     careText: "Spălare la 40°C • Centrifugare 800 rpm • Călcat la temperatură medie • Nu înălbiți • Nu uscați în mașină",
-    deliveryText: "Livrare în Moldova 1–3 zile cu FanCourier. Gratuit de la 1000 lei. Returnare și schimb în 14 zile.",
   },
   guarantees: {
-    shipping: "Gratuit de la 1000 lei",
+    shipping: "Livrare gratuită prin poștă",
     returns: "Returnare 14 zile",
     cotton: "100% bumbac",
   },
@@ -563,34 +530,6 @@ export const ro = {
       item6P1:
         "Ne pasă nu doar de clienți, ci și de locul unde ajung produsele returnate.<br/>Tot ce se întoarce prin programul de calitate, <strong>nu revindem și nu aruncăm</strong>.<br/>Astfel de produse sunt transmise organizațiilor caritabile și de stat — donăm periodic lenjerie de pat <strong>caselor de copii și centrelor sociale din Moldova</strong>.<br/>Astfel prelungim viața țesăturii și facem ceva bun împreună cu dumneavoastră.<br/>Fiecare retur devine o oportunitate — pentru cineva să simtă pentru prima dată confortul casei.",
     },
-    delivery: {
-      item1Title: "Informații generale",
-      item1P1:
-        "Livrăm pe întreg teritoriul Moldovei cu ajutorul partenerului nostru logistic <strong>FanCourier</strong>. Costul livrării este de <strong>100 lei</strong>, iar pentru comenzile de la <strong>1000 lei</strong> livrarea este complet gratuită. Livrarea se efectuează direct la ușă — curierul va aduce comanda la adresa indicată și vă va contacta în prealabil pentru a stabili ora.",
-      item1P2:
-        "<br/>Termenul de livrare: <strong>până la trei zile lucrătoare</strong> de la momentul plasării comenzii. De asemenea, livrarea este posibilă și sâmbăta - aceasta poate fi stabilită suplimentar la confirmarea comenzii.",
-      item1P3:
-        "<br/>În ajunul sau în ziua livrării veți primi <strong>un SMS sau un apel</strong> de la curier cu ora estimată a sosirii. Dacă vă aflați într-o localitate îndepărtată, termenul se poate prelungi puțin, dar în orice caz vă vom anunța din timp.",
-      item1P4:
-        "<br/>Avem grijă ca fiecare colet să fie ambalat cu atenție și să ajungă în stare perfectă. Dacă curierul are întrebări referitoare la adresă sau ora livrării, vă va contacta direct, pentru a face procesul cât mai convenabil.",
-      item2Title: "Metode de plată",
-      item2List:
-        "<li>Numerar la primire</li><li>Card către curier prin terminal POS</li><li>Plată online — va apărea în curând pe site</li>",
-      item2P1:
-        "Plata se efectuează doar după primirea comenzii. Curierul eliberează chitanța și vă oferă posibilitatea de a verifica conținutul înainte de plată.",
-      item2P2:
-        "<br/>După lansarea plății online, veți putea achita direct pe site cu card bancar, Apple Pay sau Google Pay.",
-      item3Title: "Anularea și renunțarea la comandă",
-      item3P1:
-        "Comanda poate fi anulată <strong>în prima zi de la plasare</strong>.<br/>Dacă comanda a fost plasată după ora 17:00, o puteți anula <strong>întreaga zi următoare</strong>.",
-      item3P2:
-        "<br/>Pentru a anula comanda, pur și simplu sunați-ne. Vom verifica dacă a fost expediată și vom confirma anularea.",
-      item3P3:
-        "<br/><strong>Dacă curierul nu a plecat încă:</strong> comanda se anulează gratuit.",
-      item4Title: "Informații suplimentare",
-      item4List:
-        "<li>Termenele sunt exprimate în zile lucrătoare; în zilele de sărbătoare pot apărea întârzieri.</li><li>Curierul vă contactează din timp pentru a stabili ora convenabilă de livrare.</li><li>Ne străduim mereu să vă anunțăm despre eventualele modificări ale termenelor și să facem procesul cât mai convenabil.</li>",
-    },
   },
   reviews: {
     title: "Recenziile clienților noștri",
@@ -648,7 +587,6 @@ export const ro = {
     subtitle: "Am trimis confirmarea pe e-mailul dumneavoastră. Mai jos sunt detaliile comenzii și următorul pas.",
     nextTitle: "Ce urmează",
     nextStep1: "Pregătim comanda pentru expediere. Aproximativ 1–3 zile lucrătoare.",
-    nextStep2: "Transmitem comanda spre livrare. Curierul vă va contacta din timp și vom stabili ora.",
     fixTitle: "Trebuie corectat ceva?",
     fixText: "Dacă ați observat o eroare în adresă, dimensiune sau date de contact, anunțați-ne cât mai curând.",
     phoneLabel: "Telefon:",
@@ -671,7 +609,7 @@ export const ro = {
   seo: {
     homeTitle: "Anver — lenjerie de pat din bumbac 100%",
     homeDescr:
-      "Lenjerie de pat din bumbac 100%: Ranforce și Satin. Cusută manual în Moldova. Livrare gratuită în Moldova de la 1000 lei.",
+      "Lenjerie de pat din bumbac 100%: Ranforce și Satin. Cusută manual în Moldova. Livrare gratuită prin poștă în toată Moldova.",
     kitchen: "Bucătărie — fețe de masă din bumbac 100%",
     ogDescr:
       "Lenjerie de pat din bumbac 100%: Ranforce și Satin. Cusută manual în Moldova.",
@@ -682,7 +620,7 @@ export const ro = {
     sateenDescr: "Lenjerie de pat din bumbac 100% Satin — netedă, moale și cu un luciu nobil.",
     sateenPrint: "Satin cu imprimeu — lenjerie de pat cu model floral",
     sateenPrintDescr:
-      "Lenjerie de pat din bumbac 100%: satin cu imprimeu floral. Cusută manual în Moldova. Livrare gratuită în Moldova de la 1000 lei.",
+      "Lenjerie de pat din bumbac 100%: satin cu imprimeu floral. Cusută manual în Moldova. Livrare gratuită prin poștă în toată Moldova.",
     sets: "Seturi",
     bundles: "Truse",
     sheets: "Cearșafuri",
