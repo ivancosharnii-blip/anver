@@ -1,5 +1,6 @@
 "use client";
 
+import { colorPhotos } from "@/lib/gallery";
 import {
   createContext,
   useCallback,
@@ -151,7 +152,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             title: product.title,
             price,
             mark: product.mark,
-            image: product.gallery[0] ?? "",
+            image: (color ? colorPhotos(product, color)[0] : undefined) ?? product.gallery[0] ?? "",
             color,
             size,
             quantity,

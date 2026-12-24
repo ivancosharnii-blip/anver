@@ -118,11 +118,12 @@ const OPTION_LABELS: Record<string, string> = {
 
 /** Русские подписи для значений оплаты и доставки. */
 const PAYMENT_LABELS: Record<string, string> = {
-  card: "Карта",
+  card: "Перевод на карту после подтверждения",
   cash: "Наличные",
 };
 
 const DELIVERY_LABELS: Record<string, string> = {
+  post: "Почта Молдовы, бесплатно",
   courier: "Курьер",
   pickup: "Самовывоз",
 };
@@ -166,7 +167,7 @@ export function formatOrderMessage(order: TelegramOrderPayload): string {
     lines.push(`📝 <b>Комментарий:</b> ${escapeHtml(truncate(message, 500))}`);
   }
   if (address) {
-    lines.push(`📍 <b>Адрес:</b> ${escapeHtml(truncate(address, 500))}`);
+    lines.push(`📮 <b>Адрес для почты:</b> ${escapeHtml(truncate(address, 500))}`);
   }
   if (payment) {
     const label = PAYMENT_LABELS[payment] ?? payment;

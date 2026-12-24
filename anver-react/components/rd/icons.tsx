@@ -41,3 +41,6 @@ export const IconViber = () => (
 export const IconIg = () => (
   <svg viewBox="0 0 24 24" strokeWidth="1.8" {...base}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" /></svg>
 );
+export const IconPhone = () => (
+  <svg viewBox="0 0 24 24" {...base} strokeWidth={1.7}><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" /></svg>
+);

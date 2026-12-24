@@ -19,9 +19,6 @@ export const CONTACTS = {
   instagram: "https://www.instagram.com/anver.moldova/",
   copyright: '© 2025 SRL "Anver-Textil"',
   idno: "IDNO: 1018611000619",
-  deliveryPartner: "FanCourier",
-  deliveryPrice: "100 лей",
-  deliveryFreeFrom: "1000 лей",
 } as const;
 
 export const RANFORCE_STOREPART = 387894771902;
@@ -66,12 +63,7 @@ export const IMAGES = {
   homeIcon: "https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3365-6464-4062-b561-663065346433/Home_Icon_2.svg",
 } as const;
 
-/** Доставка: цена и порог бесплатной доставки, в леях. */
-export const DELIVERY = {
-  price: 100,
-  freeFrom: 1000,
-} as const;
-
+/** Доставка с 2026-12: почтой (Poșta Moldovei) по всей Молдове, всегда бесплатно, 1–3 рабочих дня. */
 export const CURRENCY = {
   code: "MDL",
   side: "right" as const,

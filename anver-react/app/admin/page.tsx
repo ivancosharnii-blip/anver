@@ -1067,7 +1067,9 @@ export default function AdminPage() {
                             : "—"}
                     </td>
                     <td>
-                      {o.delivery === "courier"
+                      {o.delivery === "post"
+                        ? "Почта"
+                        : o.delivery === "courier"
                         ? "Курьер"
                         : o.delivery === "pickup"
                           ? "Самовывоз"

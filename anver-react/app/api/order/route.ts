@@ -1,7 +1,8 @@
 import { getCatalog, supabaseFetch, SUPABASE_URL } from "@/lib/catalog";
 import { kitchenProducts } from "@/lib/kitchen";
 import { apronProducts } from "@/lib/aprons";
-import { DELIVERY } from "@/lib/site";
+import { RAIONS } from "@/lib/moldova";
+import { normalizeMdPhone } from "@/lib/phone";
 import type { Product } from "@/lib/products";
 import {
   formatOrderMessage,
@@ -35,7 +36,9 @@ type OrderPayload = {
   contact?: unknown;
   method?: unknown;
   message?: unknown;
-  address?: unknown;
+  raion?: unknown;
+  city?: unknown;
+  zip?: unknown;
   payment?: unknown;
   delivery?: unknown;
   items?: unknown;
@@ -97,8 +100,10 @@ function priceFor(product: Product, size: string | null): number {
 
 /**
  * POST /api/order — приём заказа с сайта.
- * Тело: { name, contact, method?, message?, address?, payment?, delivery?,
- *         items: [{uid, qty, options?}], lang? }
+ * Тело: { name, contact (телефон Молдовы), method?, message?, raion, city, zip?,
+ *         payment: "card", delivery: "post", items: [{uid, qty, options?}], lang? }
+ * Доставка с 2026-12 только почтой (Poșta Moldovei), всегда бесплатно;
+ * оплата переводом на карту после подтверждения заказа.
  * Ответ: { ok: true, id } или { ok: false, error }.
  *
  * Названия, цены и итоговая сумма берутся из каталога на сервере; суммы из тела
@@ -127,20 +132,21 @@ export async function POST(request: Request) {
   }
 
   const name = cleanString(body.name, 200);
-  const contact = cleanString(body.contact, 200);
+  const phoneRaw = cleanString(body.contact, 40);
+  const contact = phoneRaw ? normalizeMdPhone(phoneRaw) : null;
   const method = cleanString(body.method, 50);
-  const message = cleanString(body.message, 5000);
-  const address = cleanString(body.address, 500);
-  const paymentRaw = cleanString(body.payment, 20);
-  const deliveryRaw = cleanString(body.delivery, 20);
-  const payment = paymentRaw === "card" || paymentRaw === "cash" ? paymentRaw : null;
-  const delivery =
-    deliveryRaw === "courier" || deliveryRaw === "pickup" ? deliveryRaw : null;
+  const message = cleanString(body.message, 2000);
+  const raionId = cleanString(body.raion, 60);
+  const raion = RAIONS.find((r) => r.id === raionId) ?? null;
+  const city = cleanString(body.city, 120);
+  const zip = cleanString(body.zip, 12);
+  const payment = "card";
+  const delivery = "post";
   const incoming = parseIncomingItems(body.items);
   const lang = cleanString(body.lang, 10) === "ro" ? "ro" : "ru";
 
-  // Обязательные поля: имя, контакт и хотя бы одна позиция в корзине.
-  if (!name || !contact || !incoming) {
+  // Обязательные поля: имя, телефон, район и населённый пункт для почты, хотя бы одна позиция.
+  if (!name || !contact || !raion || !city || !incoming) {
     return Response.json({ ok: false, error: "validation_failed" }, { status: 400 });
   }
 
@@ -177,10 +183,10 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "catalog_error" }, { status: 500 });
   }
 
-  const itemsTotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
-  const deliveryPrice =
-    delivery === "courier" && itemsTotal < DELIVERY.freeFrom ? DELIVERY.price : 0;
-  const total = itemsTotal + deliveryPrice;
+  const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const deliveryPrice = 0;
+  // Адрес для почты одной строкой: район (по-русски, для Веры), населённый пункт, индекс.
+  const address = [raion.ru, city, zip ? `индекс ${zip}` : null].filter(Boolean).join(", ");
 
   try {
     const id = crypto.randomUUID();
@@ -193,7 +199,7 @@ export async function POST(request: Request) {
         contact,
         method: method ?? null,
         message: message ?? null,
-        address: address ?? null,
+        address,
         payment,
         delivery,
         total,

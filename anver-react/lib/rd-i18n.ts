@@ -212,6 +212,14 @@ const ru = {
     cartTitle: "Корзина",
     toCheckout: "Перейти к оформлению",
   },
+  success: {
+    title: "Спасибо, заказ принят",
+    orderId: "Номер заказа",
+    text: "Вера напишет вам туда, где удобнее отвечать, подтвердит наличие и пришлёт реквизиты для оплаты. Отвечаем каждый день с 12:00 до 20:00.",
+    next: "После оплаты отправляем посылку почтой бесплатно. Она идёт 1–3 рабочих дня, забираете в своём почтовом отделении.",
+    fix: "Заметили ошибку в адресе, размере или телефоне? Напишите нам, поправим до отправки.",
+    home: "На главную",
+  },
   info: {
     title: "Покупателям",
     lead: "Как мы отправляем заказы, как оплатить, вернуть или обменять комплект и как за ним ухаживать.",
@@ -458,6 +466,14 @@ const ro: RdDict = {
     remove: "Elimină",
     cartTitle: "Coș",
     toCheckout: "Spre plasarea comenzii",
+  },
+  success: {
+    title: "Mulțumim, comanda a fost primită",
+    orderId: "Numărul comenzii",
+    text: "Vera îți va scrie acolo unde îți este comod să răspunzi, va confirma stocul și îți va trimite datele pentru plată. Răspundem zilnic între 12:00 și 20:00.",
+    next: "După plată expediem coletul gratuit prin poștă. Ajunge în 1–3 zile lucrătoare, îl ridici de la oficiul tău poștal.",
+    fix: "Ai observat o greșeală în adresă, mărime sau telefon? Scrie-ne și corectăm înainte de expediere.",
+    home: "Pagina principală",
   },
   info: {
     title: "Pentru clienți",
