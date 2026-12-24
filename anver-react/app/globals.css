@@ -1,31 +1,33 @@
 :root {
-  --color-brand: #b15c2a;
-  --color-brand-dark: #914128;
-  --color-primary: #3a4f6a;
-  --color-accent: #5c7494;
-  --color-accent-light: #e9eef4;
-  --color-text: #242424;
-  --color-muted: #808080;
-  --color-border: #dedede;
-  --color-bg: #ffffff;
-  --color-bg-soft: #f2f2f2;
-  --color-mark: #ced9e7;
-  --color-mark-text: #3a4f6a;
+  /* Палитра Е «Молдавский синий», решение Вани 2026-12-24. Кадр: design/palettes-2.html.
+     Имена токенов прежние, чтобы не трогать 430 обращений в компонентах. */
+  --color-brand: #1f3c8c; /* синий акцент: черта под заголовками, полоса акций */
+  --color-brand-dark: #182f6e; /* ховер акцента */
+  --color-primary: #1f3c8c; /* основной UI-цвет: кнопки, активные состояния */
+  --color-accent: #4e5670; /* вторичный, бывший стальной синий */
+  --color-accent-light: #eceff6; /* панель категорий, плашки */
+  --color-text: #151b2e;
+  --color-muted: #5f6680; /* было #808080 (3.9:1), теперь 5.6:1 на белом */
+  --color-border: #dce0ea;
+  --color-bg: #fbfbf9;
+  --color-bg-soft: #eceff6; /* футер, карточки */
+  --color-mark: #dce3f2;
+  --color-mark-text: #1f3c8c;
   --color-stars: #d59c3f;
   --color-error: #c0392b; /* текст ошибки, рамки валидации, деструктивные действия */
-  --color-muted-dark: #525252; /* более тёмный серый, чем --color-muted — вторичный текст */
-  --color-primary-dark: #2e3f55; /* более тёмный оттенок --color-primary — ховеры */
-  --color-success: #3f7d4e; /* зелёный — подтверждение «Добавлено ✓» */
-  --color-brand-light: #f7e9e0; /* светлая терракота — фон выбранной оплаты/доставки в корзине */
-  --color-bg-warm: #faf6f1;
-  --color-surface: #fffdfb;
-  --color-border-warm: #e8ded2;
-  --color-text-soft: #5a534c;
-  --color-ink: #2a2622;
+  --color-muted-dark: #4e5670; /* вторичный текст темнее --color-muted */
+  --color-primary-dark: #182f6e; /* ховеры --color-primary */
+  --color-success: #3f7d4e; /* зелёный: подтверждение «Добавлено ✓» */
+  --color-brand-light: #e4e9f5; /* фон выбранной оплаты и доставки в корзине */
+  --color-bg-warm: #f3f5fa; /* фон чередующихся секций */
+  --color-surface: #ffffff; /* карточка на цветном фоне */
+  --color-border-warm: #dce0ea;
+  --color-text-soft: #4e5670;
+  --color-ink: #1f3c8c; /* фон главной кнопки */
   --color-online: #6aa84f;
   --radius: 8px;
-  --font: var(--font-inter), "Inter Tight", Arial, sans-serif;
-  --font-display: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font: var(--font-onest), Arial, sans-serif;
+  --font-display: var(--font-jost), Arial, sans-serif;
   --step-hero: clamp(38px, 5.2vw, 64px);
   --step-h2: clamp(26px, 3vw, 36px);
   --step-h3: 20px;

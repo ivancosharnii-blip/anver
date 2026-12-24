@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Inter, Lora } from "next/font/google";
+import { Onest, Jost } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
@@ -12,18 +12,19 @@ import CartDrawer from "@/components/CartDrawer";
 import FloatingButtons from "@/components/FloatingButtons";
 import { dictionaries, LANG_STORAGE_KEY, type Lang } from "@/lib/i18n";
 
-// Шрифт Inter (геометричный, чистый, универсальный): кириллица + латиница + латинские диакритики (румынский ă â î ș ț).
-const inter = Inter({
+// Палитра Е «Молдавский синий» (решение Вани 2026-12-24): текст Onest, заголовки Jost.
+// Оба с кириллицей и латинскими диакритиками (румынский ă â î ș ț).
+const onest = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  variable: "--font-onest",
   display: "swap",
 });
 
-const lora = Lora({
+const jost = Jost({
   subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["500", "600"],
-  variable: "--font-lora",
+  weight: ["400", "500", "600"],
+  variable: "--font-jost",
   display: "swap",
 });
 
@@ -56,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const lang = await getLanguage();
   return (
-    <html lang={lang} className={`${inter.variable} ${lora.variable}`}>
+    <html lang={lang} className={`${onest.variable} ${jost.variable}`}>
       <body>
         <LanguageProvider initialLang={lang}>
           <CartProvider>

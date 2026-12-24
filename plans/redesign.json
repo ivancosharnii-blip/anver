@@ -56,32 +56,30 @@
     {
       "id": "s4",
       "lane": "w2",
-      "type": "task",
-      "title": "4. Ваня выбирает палитру, я переношу её в токены",
-      "external": true,
+      "type": "done",
+      "title": "4. Палитра Е «Молдавский синий» в токенах сайта",
       "blockedBy": [
         "s2"
       ],
-      "status": "",
+      "status": "закрыт",
       "done_when": "выбор записан, globals.css обновлён, стайлгайд-кадр на Холсте"
     },
     {
       "id": "s5",
       "lane": "w2",
-      "type": "task",
-      "title": "5. Запуск локально: база Supabase не отвечает, жду Ваню",
+      "type": "done",
+      "title": "5. anver-react работает локально: сайт, админка, сборка",
       "blockedBy": [
         "s1"
       ],
-      "status": "идёт",
-      "done_when": "npm run dev открывает сайт на 1440 и 390, админка пускает, typecheck и build чистые",
-      "external": true
+      "status": "закрыт",
+      "done_when": "npm run dev открывает сайт на 1440 и 390, админка пускает, typecheck и build чистые"
     },
     {
       "id": "s6",
       "lane": "w3",
       "type": "task",
-      "title": "6. Карта блоков и дизайн главной на Холсте",
+      "title": "6. Карта блоков и дизайн главной на Холсте (следующий)",
       "blockedBy": [
         "s4",
         "s5"
