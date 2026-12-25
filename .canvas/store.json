@@ -11,13 +11,61 @@
       "props": {
         "path": "plans/redesign.html",
         "title": "Anver: редизайн anver.md",
-        "version": 7,
+        "version": 13,
         "status": "review",
         "preset": "desktop",
         "w": 1440,
         "h": 900,
         "clip": true,
-        "fullH": 1880
+        "fullH": 1840
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:489dc01884d53b5a": {
+      "id": "shape:489dc01884d53b5a",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a1",
+      "x": 1560,
+      "y": 0,
+      "props": {
+        "path": "design/catalog.html",
+        "title": "Anver, каталог Сатин, редизайн, черновик, 1440",
+        "version": 8,
+        "status": "draft",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3925,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:21b4881cd5129322": {
+      "id": "shape:21b4881cd5129322",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a7",
+      "x": 0,
+      "y": 16412,
+      "props": {
+        "path": "design\\home.html",
+        "title": "Anver, главная, редизайн, черновик, 1440",
+        "version": 20,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 7396,
+        "clip": false,
+        "fullH": 900
       },
       "meta": {},
       "rotation": 0,
@@ -48,6 +96,111 @@
       "isLocked": false,
       "opacity": 1
     },
+    "shape:472e319b1b30f0ed": {
+      "id": "shape:472e319b1b30f0ed",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a5",
+      "x": 0,
+      "y": 11187,
+      "props": {
+        "path": "design\\catalog.html",
+        "title": "Anver, каталог Сатин, редизайн, черновик, 1440",
+        "version": 8,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3925,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "page:8b1a3429214bc304": {
+      "id": "page:8b1a3429214bc304",
+      "typeName": "page",
+      "name": "design",
+      "index": "a2",
+      "meta": {
+        "folder": "design"
+      }
+    },
+    "shape:c390e570054e3feb": {
+      "id": "shape:c390e570054e3feb",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "aA",
+      "x": 0,
+      "y": 19712,
+      "props": {
+        "path": "design\\palettes.html",
+        "title": "Anver, палитра и шрифты, 3 варианта, 1440",
+        "version": 10,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3678,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:b9f791423063cdca": {
+      "id": "shape:b9f791423063cdca",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a9",
+      "x": 0,
+      "y": 18612,
+      "props": {
+        "path": "design\\palettes-2.html",
+        "title": "Anver, палитра и шрифты, ещё 3 варианта, 1440",
+        "version": 3,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3728,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:32be9344e2d9a1f0": {
+      "id": "shape:32be9344e2d9a1f0",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a2",
+      "x": 3120,
+      "y": 0,
+      "props": {
+        "path": "design/product.html",
+        "title": "Anver, карточка товара, редизайн, черновик, 1440",
+        "version": 5,
+        "status": "draft",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 2176,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
     "user:wGehJqOF9K_LqaNEYBItM": {
       "name": "",
       "color": "#FF802B",
@@ -55,6 +208,108 @@
       "meta": {},
       "id": "user:wGehJqOF9K_LqaNEYBItM",
       "typeName": "user"
+    },
+    "shape:24f069f231bdc8c0": {
+      "id": "shape:24f069f231bdc8c0",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:page",
+      "index": "a4",
+      "x": 0,
+      "y": 3975.2648705628008,
+      "props": {
+        "path": "plans\\redesign.html",
+        "title": "Anver: редизайн на основе vanea",
+        "version": 13,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 1840,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:8542f0121231dc61": {
+      "id": "shape:8542f0121231dc61",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a8",
+      "x": 0,
+      "y": 17512,
+      "props": {
+        "path": "design\\info.html",
+        "title": "Anver, покупателям, редизайн, черновик, 1440",
+        "version": 5,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3391,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:9887c9b6670c2863": {
+      "id": "shape:9887c9b6670c2863",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a0",
+      "x": 0,
+      "y": 0,
+      "props": {
+        "path": "design/home.html",
+        "title": "Anver, главная, редизайн, черновик, 1440",
+        "version": 20,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 7396,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:6Y7GJNqWxIrB4baK1yAWF": {
+      "x": 1328.0565371024736,
+      "y": 958.6077738515901,
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1,
+      "meta": {},
+      "id": "shape:6Y7GJNqWxIrB4baK1yAWF",
+      "type": "text",
+      "props": {
+        "color": "black",
+        "size": "m",
+        "w": 20,
+        "font": "draw",
+        "textAlign": "start",
+        "autoSize": true,
+        "scale": 1,
+        "richText": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      "parentId": "page:page",
+      "index": "a3BKj",
+      "typeName": "shape"
     },
     "page:page": {
       "name": "plans",
@@ -72,6 +327,78 @@
       "typeName": "document",
       "id": "document:document"
     },
+    "shape:fe0022fa1942d7d2": {
+      "id": "shape:fe0022fa1942d7d2",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "aB",
+      "x": 0,
+      "y": 20812,
+      "props": {
+        "path": "design\\product.html",
+        "title": "Anver, карточка товара, редизайн, черновик, 1440",
+        "version": 5,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 2176,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:baf266558c3f4470": {
+      "id": "shape:baf266558c3f4470",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a3",
+      "x": 4680,
+      "y": 0,
+      "props": {
+        "path": "design/checkout.html",
+        "title": "Anver, оформление заказа, редизайн, черновик, 1440",
+        "version": 4,
+        "status": "draft",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 1791,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:e18e5504df0531de": {
+      "id": "shape:e18e5504df0531de",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a6",
+      "x": 0,
+      "y": 15312,
+      "props": {
+        "path": "design\\checkout.html",
+        "title": "Anver, оформление заказа, редизайн, черновик, 1440",
+        "version": 4,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 1791,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
     "shape:c89cccefaa1e9f46": {
       "id": "shape:c89cccefaa1e9f46",
       "typeName": "shape",
@@ -88,6 +415,30 @@
         "preset": "desktop",
         "w": 1440,
         "h": 3750,
+        "clip": false,
+        "fullH": 900
+      },
+      "meta": {},
+      "rotation": 0,
+      "isLocked": false,
+      "opacity": 1
+    },
+    "shape:a41deb7fa2ce1098": {
+      "id": "shape:a41deb7fa2ce1098",
+      "typeName": "shape",
+      "type": "htmlframe",
+      "parentId": "page:8b1a3429214bc304",
+      "index": "a4",
+      "x": 0,
+      "y": 7596,
+      "props": {
+        "path": "design/info.html",
+        "title": "Anver, покупателям, редизайн, черновик, 1440",
+        "version": 5,
+        "status": "review",
+        "preset": "desktop",
+        "w": 1440,
+        "h": 3391,
         "clip": false,
         "fullH": 900
       },

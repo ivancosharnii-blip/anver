@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Anver: редизайн на основе vanea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin" rel="stylesheet">
+<style>
+:root,.theme-ink{--bg:#0E0E10;--dot:#1C1C1F;--node:#17171A;--border:#2A2A2E;--border-strong:#3A3A40;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.25);--text:#EDEDED;--muted:#8E8E93;--bar:#222226;--bar-ink:#B4B4B8;--bar-icon:#37373D;--pill-bg:#222226;--pill-ink:#B4B4B8;--pill-bd:#2E2E33;--band:rgba(255,255,255,.022);--band-bd:#1E1E22;--strip:#EDEDED;--strip-ink:#0E0E10;--strip-pill:rgba(14,14,16,.12);--ext-bg:#111113;--ext-bd:#4A4A50;--line:#6E6E74;--line-strong:#A4A4AB;--push:#60A5FA;--sys:#A78BFA;--amber:#F59E0B;--stop:#DC2626;--stop-soft:rgba(220,38,38,.55);--label-bg:#1B1B1F;--label-bd:#2E2E33;--label-ink:#CFCFD3}
+.theme-paper{--bg:#F5F5F3;--dot:#E2E2DE;--node:#FFFFFF;--border:#DADAD6;--border-strong:#C4C4BF;--shadow:0 1px 2px rgba(17,17,17,.06),0 6px 16px rgba(17,17,17,.05);--text:#111111;--muted:#6B6B67;--bar:#F0F0EE;--bar-ink:#55554F;--bar-icon:#DCDCD7;--pill-bg:#F0F0EE;--pill-ink:#55554F;--pill-bd:#E2E2DE;--band:rgba(17,17,17,.028);--band-bd:#E4E4E0;--strip:#111111;--strip-ink:#FFFFFF;--strip-pill:rgba(255,255,255,.16);--ext-bg:#EAEAE7;--ext-bd:#B5B5AF;--line:#9A9A95;--line-strong:#5E5E5A;--push:#2563EB;--sys:#7C3AED;--amber:#D97706;--stop:#DC2626;--stop-soft:#FCA5A5;--label-bg:#FFFFFF;--label-bd:#DADAD6;--label-ink:#3D3D3A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.page{position:relative;overflow:hidden;background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:24px 24px;background-position:12px 12px}
+.head{position:absolute;left:72px;top:48px}
+.head h1{margin:0;font-size:30px;line-height:38px;font-weight:700;letter-spacing:-.02em}
+.head .sub{margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
+.head .sub a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--border-strong)}
+.band{position:absolute;border-radius:24px;background:var(--band);border:1px solid var(--band-bd)}
+.band.system{border-style:dashed}
+.bh{position:absolute}
+.bh .cap{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bh .ttl{margin-top:4px;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+svg.edges{position:absolute;left:0;top:0;overflow:visible;z-index:1;pointer-events:none}
+.lb{position:absolute;z-index:3;height:20px;padding:0 9px;border-radius:10px;background:var(--label-bg);border:1px solid var(--label-bd);
+  color:var(--label-ink);font-size:11px;line-height:18px;font-weight:500;white-space:nowrap;text-align:center}
+.lb.push{color:var(--push);border-color:var(--push)}
+.lb.system{color:var(--sys);border-color:var(--sys)}
+.lg{position:absolute}
+.lg h2{margin:0 0 12px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lg .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-start;margin-bottom:24px}
+.lg .ar{display:flex;align-items:center;gap:10px;font-size:11px;line-height:14px;color:var(--muted)}
+.lg .ar svg{width:56px;height:14px;overflow:visible;flex:none}
+.lg .note{font-size:12px;line-height:18px;color:var(--muted)}
+.dp{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;line-height:14px;font-weight:600;letter-spacing:.08em;color:var(--pill-ink)}
+.dp:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--pill-ink)}
+.dp.live:before{background:var(--pill-ink)}
+
+:root,.theme-ink{--ac-default:#22C55E;--ac-done:#22C55E;--ac-task:#A78BFA;--ac-research:#94A3B8;--ac-grilling:#FACC15;
+  --ac-prototype:#60A5FA;--ac-fog:#6B7280;--ac-out:#8C7373;--done-bg:rgba(34,197,94,.13)}
+.theme-paper{--ac-default:#16A34A;--ac-done:#16A34A;--ac-task:#7C3AED;--ac-research:#64748B;--ac-grilling:#CA8A04;
+  --ac-prototype:#2563EB;--ac-fog:#9CA3AF;--ac-out:#A08585;--done-bg:rgba(22,163,74,.12)}
+
+.head{left:40px}
+.head .sub{margin-top:4px}
+.head h1{margin-bottom:12px}
+.lane{position:absolute}
+.lane .rule{position:absolute;height:1px;background:var(--band-bd)}
+.c{position:absolute;z-index:2;width:280px;background:var(--node);border:1px solid var(--border);border-radius:14px;
+  padding:11px 13px 11px 17px;box-shadow:var(--shadow);overflow:hidden;color:var(--text);text-decoration:none;display:block;
+  transition:opacity 150ms ease-out}
+.c:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.c .ln{white-space:nowrap;font-size:14px;line-height:20px;font-weight:600;letter-spacing:-.005em}
+.c .tg{margin-top:8px;font-size:9.5px;line-height:14px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ac)}
+.c .hold{margin-top:2px;font-size:12px;line-height:20px;font-weight:600;color:#DC2626}
+.type-default{--ac:var(--ac-default);border:2px solid var(--ac);padding:10px 12px 10px 16px}
+.type-default:before{display:none}
+.type-done{--ac:var(--ac-done);background:var(--done-bg);border-color:var(--ac)}
+.type-task{--ac:var(--ac-task)}
+.type-research{--ac:var(--ac-research)}
+.type-grilling{--ac:var(--ac-grilling)}
+.type-prototype{--ac:var(--ac-prototype)}
+.type-fog{--ac:var(--ac-fog);background:transparent;box-shadow:none;border:2px dashed var(--ac-fog);padding:10px 12px 10px 16px}
+.type-fog:before{display:none}
+.type-fog .ln,.type-out .ln{color:var(--muted);font-weight:500}
+.type-out{--ac:var(--ac-out);background:transparent;box-shadow:none;border-style:dashed}
+.c.frozen{outline:2px dashed var(--stop-soft);outline-offset:3px}
+.c.stopper{border:3px solid #DC2626;padding:9px 11px 9px 15px;box-shadow:0 0 0 5px rgba(220,38,38,.14)}
+.c:focus-visible{outline:2px solid var(--text);outline-offset:5px}
+svg.edges path{transition:opacity 150ms ease-out}
+.lg{left:40px;right:40px}
+.lg .row.chips{gap:10px}
+.c.chip{position:relative;width:auto;height:40px;padding:9px 14px 9px 18px;display:flex;align-items:center;gap:8px;box-shadow:none;font-size:12px;line-height:20px;font-weight:500}
+.c.chip.type-default,.c.chip.type-fog{padding:8px 13px 8px 17px}
+.c.chip.stopper{padding:7px 11px 7px 15px}
+.foot{position:absolute;left:40px;font-size:12px;line-height:16px;color:var(--muted)}
+</style>
+</head>
+<body class="theme-ink">
+  <div class="page" style="width:1440px;height:1864px">
+    <svg class="edges" width="1440" height="1864" viewBox="0 0 1440 1864" aria-hidden="true">
+      <defs><marker id="ah-block" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1.2 L9,5 L1,8.8 Z" style="fill:var(--line)"/></marker><marker id="ah-influence" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1.2 L9,5 L1,8.8 Z" style="fill:var(--line)"/></marker><marker id="ah-stopper" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1.2 L9,5 L1,8.8 Z" style="fill:var(--stop)"/></marker></defs>
+      <path d="M400,352 L358,352 Q352,352 352,358 L352,570 Q352,576 346,576 L320,576" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s2" data-to="s4"/>
+      <path d="M320,336 L362,336 Q368,336 368,342 L368,570 Q368,576 374,576 L400,576" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s1" data-to="s5"/>
+      <path d="M184,648 L184,840" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s4" data-to="s6"/>
+      <path d="M400,656 L358,656 Q352,656 352,662 L352,850 Q352,856 346,856 L320,856" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s5" data-to="s6"/>
+      <path d="M320,888 L400,888" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s6" data-to="s7"/>
+      <path d="M400,936 L358,936 Q352,936 352,942 L352,1130 Q352,1136 346,1136 L320,1136" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s7" data-to="s8"/>
+      <path d="M784,392 L784,1146 Q784,1152 778,1152 L680,1152" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s3" data-to="s9"/>
+      <path d="M680,656 L706,656 Q712,656 712,662 L712,1130 Q712,1136 706,1136 L680,1136" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s5" data-to="s9"/>
+      <path d="M192,1232 L192,1400" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s8" data-to="s10"/>
+      <path d="M424,1232 L424,1410 Q424,1416 418,1416 L320,1416" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-block)" data-from="s9" data-to="s10"/>
+    </svg>
+    <header class="head"><h1>Anver: редизайн на основе vanea</h1><div class="sub">Пункт назначения: anver-react в новом дизайне, с новыми фото и «Сатином с принтом», работает на тестовой ссылке Vercel; заказ доходит в тг-группу, админка работает</div><div class="sub">Резак: Онлайн-оплата, акции и промокоды, конструктор белья, перенос домена anver.md (только по отдельному «да»)</div><div class="sub">10 шагов · 7 закрыто · 0 стопперов · 0 в тумане</div></header>
+    <div class="lane" style="left:40px;top:208px;width:1360px"><div class="bh" style="left:0;top:0"><div class="cap">ВОЛНА 1</div><div class="ttl">стартует сразу</div></div><div class="rule" style="left:197px;top:31px;width:1163px"></div></div>
+    <div class="lane" style="left:40px;top:488px;width:1360px"><div class="bh" style="left:0;top:0"><div class="cap">ВОЛНА 2</div><div class="ttl">выбор и запуск локально</div></div><div class="rule" style="left:305px;top:31px;width:1055px"></div></div>
+    <div class="lane" style="left:40px;top:768px;width:1360px"><div class="bh" style="left:0;top:0"><div class="cap">ВОЛНА 3</div><div class="ttl">дизайн</div></div><div class="rule" style="left:101px;top:31px;width:1259px"></div></div>
+    <div class="lane" style="left:40px;top:1048px;width:1360px"><div class="bh" style="left:0;top:0"><div class="cap">ВОЛНА 4</div><div class="ttl">код</div></div><div class="rule" style="left:87px;top:31px;width:1273px"></div></div>
+    <div class="lane" style="left:40px;top:1328px;width:1360px"><div class="bh" style="left:0;top:0"><div class="cap">ВОЛНА 5</div><div class="ttl">тест-ссылка</div></div><div class="rule" style="left:167px;top:31px;width:1193px"></div></div>
+    <div class="c type-done" tabindex="0" data-node="s1" style="left:40px;top:280px;width:280px;height:88px"><div class="ln">✅ 1. Контент: старый сайт,</div><div class="ln">данные vanea, новые фото</div><div class="tg">закрыт</div></div>
+    <div class="c type-done" tabindex="0" data-node="s2" style="left:400px;top:280px;width:280px;height:88px"><div class="ln">✅ 2. Палитры и шрифты: 6</div><div class="ln">вариантов на Холсте</div><div class="tg">закрыт</div></div>
+    <div class="c type-done" tabindex="0" data-node="s3" style="left:760px;top:280px;width:280px;height:112px"><div class="ln">✅ 3. Ответы: принт по</div><div class="ln">временным ценам, кант новый</div><div class="ln">товар</div><div class="tg">закрыт</div></div>
+    <div class="c type-done" tabindex="0" data-node="s4" style="left:40px;top:560px;width:280px;height:88px"><div class="ln">✅ 4. Палитра Е «Молдавский</div><div class="ln">синий» в токенах сайта</div><div class="tg">закрыт</div></div>
+    <div class="c type-done" tabindex="0" data-node="s5" style="left:400px;top:560px;width:280px;height:112px"><div class="ln">✅ 5. anver-react работает</div><div class="ln">локально: сайт, админка,</div><div class="ln">сборка</div><div class="tg">закрыт</div></div>
+    <div class="c type-done" tabindex="0" data-node="s6" style="left:40px;top:840px;width:280px;height:88px"><div class="ln">✅ 6. Дизайн главной на</div><div class="ln">Холсте, закрыт</div><div class="tg">закрыт</div></div>
+    <div class="c type-task" tabindex="0" data-node="s7" style="left:400px;top:840px;width:280px;height:112px"><div class="ln">🛠 7. Каталог, товар,</div><div class="ln">оформление, покупателям:</div><div class="ln">ждут глаз Вани</div><div class="tg">задача</div></div>
+    <div class="c type-task" tabindex="0" data-node="s8" style="left:40px;top:1120px;width:280px;height:112px"><div class="ln">🛠 8. Перенос дизайна в код</div><div class="ln">anver-react, новые фото в</div><div class="ln">Supabase</div><div class="tg">задача</div></div>
+    <div class="c type-done" tabindex="0" data-node="s9" style="left:400px;top:1120px;width:280px;height:112px"><div class="ln">✅ 9. Принт включён,</div><div class="ln">«Комплект с кантом» заведён,</div><div class="ln">заказ в тг пришёл</div><div class="tg">закрыт</div></div>
+    <div class="c type-task" tabindex="0" data-node="s10" style="left:40px;top:1400px;width:280px;height:88px"><div class="ln">🛠 10. Тестовая ссылка на</div><div class="ln">Vercel</div><div class="tg">задача</div></div>
+<div class="lg" style="top:1576px"><h2>Типы узлов</h2><div class="row chips"><div class="c chip type-default"><span>📌</span><span>по умолчанию</span></div><div class="c chip type-done"><span>✅</span><span>закрыт</span></div><div class="c chip type-task"><span>🛠</span><span>задача</span></div><div class="c chip type-research"><span>🔎</span><span>исследование</span></div><div class="c chip type-grilling"><span>💬</span><span>прожарка</span></div><div class="c chip type-prototype"><span>🧪</span><span>прототип</span></div><div class="c chip type-fog"><span>🌫</span><span>туман</span></div><div class="c chip type-out"><span>🚫</span><span>вне охвата</span></div><div class="c chip stopper type-task"><span>🛑</span><span>стоппер — держит других</span></div><div class="c chip frozen type-task"><span>заморожен стоппером</span></div></div><h2>Стрелки</h2><div class="row"><div class="ar"><svg viewBox="0 0 56 14"><path d="M1,7 L55,7" fill="none" stroke="var(--line)" stroke-width="1.5"  marker-end="url(#ah-block)"/></svg>Стрелка A → B: B нельзя решить, пока не закрыт A</div><div class="ar"><svg viewBox="0 0 56 14"><path d="M1,7 L55,7" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ah-influence)"/></svg>влияет, но не блокирует</div><div class="ar"><svg viewBox="0 0 56 14"><path d="M1,7 L55,7" fill="none" stroke="var(--stop)" stroke-width="2.5"  marker-end="url(#ah-stopper)"/></svg>блокировку держит стоппер</div></div><div class="note">Красный пунктир по контуру — шаг заморожен стоппером</div></div>
+    <footer class="foot" style="top:1832px">сгенерировано 2026-12-24T18:36:31.903Z · redesign.json</footer>
+  </div>
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-node]'));
+  var lines = Array.prototype.slice.call(document.querySelectorAll('path[data-from]'));
+  if (!cards.length) return;
+  function paint(id) {
+    var keep = {};
+    lines.forEach(function (l) {
+      var f = l.getAttribute('data-from'), t = l.getAttribute('data-to');
+      if (f === id || t === id) { keep[f] = true; keep[t] = true; }
+    });
+    keep[id] = true;
+    cards.forEach(function (c) { c.style.opacity = keep[c.getAttribute('data-node')] ? '1' : '.35'; });
+    lines.forEach(function (l) {
+      var on = l.getAttribute('data-from') === id || l.getAttribute('data-to') === id;
+      l.style.opacity = on ? '1' : '.35';
+    });
+  }
+  function clear() {
+    cards.forEach(function (c) { c.style.opacity = ''; });
+    lines.forEach(function (l) { l.style.opacity = ''; });
+  }
+  cards.forEach(function (c) {
+    var id = c.getAttribute('data-node');
+    c.addEventListener('mouseenter', function () { paint(id); });
+    c.addEventListener('mouseleave', clear);
+    c.addEventListener('focus', function () { paint(id); });
+    c.addEventListener('blur', clear);
+  });
+})();
+</script>
+</body>
+</html>

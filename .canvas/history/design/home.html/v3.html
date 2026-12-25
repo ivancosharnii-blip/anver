@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anver, главная, редизайн, черновик, 1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Onest:wght@400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFBF9; --surface:#ECEFF6; --surface-2:#F3F5FA; --white:#FFFFFF;
+    --text:#151B2E; --muted:#4E5670; --soft:#5F6680; --line:#DCE0EA;
+    --accent:#1F3C8C; --accent-dark:#182F6E; --on-accent:#FBFBF9;
+    --display:'Jost',Arial,sans-serif; --body:'Onest',Arial,sans-serif;
+    --r:16px; --r-sm:12px; --wrap:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:clip}
+  body{font:17px/1.6 var(--body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 40px}
+  h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:var(--r-sm);font:500 16px/1 var(--body);white-space:nowrap;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-link{height:auto;padding:0;color:var(--text);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+  .btn-link:hover{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* Шапка */
+  .hdr{position:sticky;top:0;z-index:10;background:rgba(251,251,249,.92);backdrop-filter:blur(12px)}
+  .hdr .wrap{display:flex;align-items:center;height:76px;gap:48px}
+  .logo{font:600 28px/1 var(--display);letter-spacing:-.02em}
+  .nav{display:flex;gap:32px;font-size:16px}
+  .nav a{padding:12px 0}
+  .nav a:hover{color:var(--accent)}
+  .hdr-r{margin-left:auto;display:flex;gap:8px}
+  .icon-btn{height:44px;min-width:44px;padding:0 14px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:8px;background:var(--surface);font:500 15px/1 var(--body);cursor:pointer}
+  .icon-btn:hover{background:var(--line)}
+  .icon-btn svg{width:20px;height:20px}
+
+  /* Первый экран */
+  .hero{padding:24px 0 96px}
+  .hero .wrap{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:stretch}
+  .hero-txt{display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+  .hero h1{font-size:clamp(44px,4.6vw,68px);line-height:1.02;letter-spacing:-.025em}
+  .hero-lead{margin-top:24px;font-size:19px;color:var(--muted);max-width:34ch}
+  .hero-cta{margin-top:40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+  .hero-trust{margin-top:48px;font-size:15px;color:var(--soft)}
+  .hero-photo{border-radius:24px;overflow:hidden;min-height:640px;position:relative}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+
+  .pending{padding:40px 0;color:var(--soft)}
+  .pending li{margin-left:24px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    .nav{display:none}
+    .hero .wrap{grid-template-columns:1fr;gap:24px}
+    .hero-photo{min-height:420px;order:-1}
+    .hero-txt{padding:0}
+    .hero h1{font-size:40px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#">anver</a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#fabrics">Постель</a>
+      <a href="#">Кухня</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="icon-btn" href="#" aria-label="Limba română">RO</a>
+      <a class="icon-btn" href="#" aria-label="Корзина, 0 товаров">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>0
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <h1>Постельное бельё из 100% хлопка, сшитое в&nbsp;Молдове</h1>
+      <p class="hero-lead">Ранфорс, сатин и сатин с принтом. Шьём вручную в Чадыр-Лунге, семейным делом с 2018 года.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#fabrics">Выбрать комплект</a>
+        <a class="btn btn-link" href="#sizes">Таблица размеров</a>
+      </div>
+      <p class="hero-trust">Уже больше 800 довольных клиентов по всей Молдове</p>
+    </div>
+    <div class="hero-photo">
+      <img src="../content/photos/7922.webp" alt="Кровать с бельём в травяной принт у графитовой стены" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="pending wrap">
+  <p>Дальше встанут:</p>
+  <ol>
+    <li>Три ткани: Ранфорс, Сатин, Сатин с принтом</li>
+    <li>Каталог комплектов</li>
+    <li>Новинка: Комплект с кантом</li>
+    <li>Почему Anver</li>
+    <li>О нас</li>
+    <li>Отзывы</li>
+    <li>Подарочная коробка</li>
+    <li>Размеры</li>
+    <li>Вопросы</li>
+    <li>Консультация и подвал</li>
+  </ol>
+</section>
+</main>
+</body>
+</html>

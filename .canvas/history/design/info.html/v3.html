@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anver, покупателям, редизайн, черновик, 1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Onest:wght@400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .info{display:grid;grid-template-columns:3fr 9fr;gap:64px;align-items:start;padding:40px 0 96px}
+  .side{position:sticky;top:100px;display:grid;gap:4px}
+  .side a{padding:12px 16px;border-radius:12px;color:var(--muted);font-weight:500}
+  .side a:hover{background:var(--surface-2);color:var(--text)}
+  .side a[aria-current=true]{background:var(--surface);color:var(--text)}
+  .info h1{font-size:clamp(40px,4vw,56px);line-height:1.05;letter-spacing:-.02em}
+  .info-lead{margin-top:14px;color:var(--muted);font-size:18px;max-width:52ch}
+  .blk{margin-top:72px;scroll-margin-top:100px}
+  .blk:first-of-type{margin-top:48px}
+  .blk h2{font-size:clamp(28px,2.6vw,38px);line-height:1.1}
+  .blk > p{margin-top:14px;color:var(--muted);max-width:68ch}
+  .facts{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fact{padding:24px;border-radius:18px;background:var(--surface-2)}
+  .fact svg{width:28px;height:28px;color:var(--accent)}
+  .fact b{display:block;margin-top:16px;font:500 20px/1.25 var(--display)}
+  .fact p{margin-top:6px;font-size:15px;color:var(--muted)}
+  .steps{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none}
+  .steps li{padding:22px 24px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line)}
+  .steps b{display:block;font:500 18px/1.3 var(--display)}
+  .steps p{margin-top:6px;font-size:15px;color:var(--muted)}
+  .cols{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .col{padding:26px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line)}
+  .col h3{font-size:21px}
+  .col ul{margin-top:14px;list-style:none;display:grid;gap:10px}
+  .col li{padding-left:20px;position:relative;color:var(--muted);font-size:16px}
+  .col li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .note{margin-top:20px;padding:20px 22px;border-radius:16px;background:#EEF4EF;color:#2E4A35;font-size:16px;max-width:76ch}
+  .care{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .care .col li{font-size:15px}
+  .contacts{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .contacts .fact a{color:var(--accent)}
+  .info .consult{margin-top:28px}
+  @media (max-width:900px){
+    .info{grid-template-columns:1fr;gap:24px;padding:24px 0 64px}
+    .side{position:static;display:flex;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -20px;padding:0 20px}
+    .side a{white-space:nowrap;background:var(--surface-2)}
+    .facts,.cols,.care,.contacts,.steps{grid-template-columns:1fr}
+    .blk{margin-top:56px}
+  }
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Anver, на главную"><img src="https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3936-6637-4939-b739-313337343731/anver_logo.svg" alt="Anver" width="104" height="28"></a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#fabrics">Постель</a>
+      <a href="#">Кухня</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="icon-btn" href="#" aria-label="Limba română">RO</a>
+      <a class="icon-btn" href="#" aria-label="Корзина, 0 товаров">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>0
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="info">
+    <nav class="side" aria-label="Разделы">
+      <a href="#delivery" aria-current="true">Доставка и оплата</a>
+      <a href="#returns">Обмен и возврат</a>
+      <a href="#care">Уход за бельём</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div>
+      <h1>Покупателям</h1>
+      <p class="info-lead">Как мы отправляем заказы, как оплатить, вернуть или обменять комплект и как за ним ухаживать.</p>
+
+      <section class="blk" id="delivery">
+        <h2>Доставка и оплата</h2>
+        <p>Отправляем заказы почтой Poșta Moldovei в любой город и село Молдовы. Посылку вы забираете в своём почтовом отделении.</p>
+        <div class="facts">
+          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 21 6.7v10.6L12 21.5 3 17.3V6.7z"/><path d="M3 6.7l9 4.2 9-4.2M12 10.9v10.6"/></svg><b>Бесплатно</b><p>Доставку почтой оплачиваем мы, при любой сумме заказа</p></div>
+          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>1–3 рабочих дня</b><p>Столько идёт посылка по Молдове, в праздники возможны задержки</p></div>
+          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><b>Переводом на карту</b><p>Вера подтвердит заказ и пришлёт реквизиты, после оплаты отправляем посылку</p></div>
+        </div>
+        <div class="cols">
+          <div class="col"><h3>Отмена заказа</h3><ul><li>В течение первого дня после оформления</li><li>Если заказали после 17:00, отменить можно весь следующий день</li><li>Просто позвоните или напишите нам</li></ul></div>
+          <div class="col"><h3>Нужно что-то исправить?</h3><ul><li>Ошиблись в адресе, размере или телефоне, сообщите как можно скорее</li><li>Пока посылка не отправлена, всё поправим</li></ul></div>
+        </div>
+      </section>
+
+      <section class="blk" id="returns">
+        <h2>Обмен и возврат</h2>
+        <p>Хотим, чтобы каждая вещь Anver радовала с первого прикосновения. Если что-то не так с размером, оттенком или качеством, мы всё исправим.</p>
+        <div class="cols">
+          <div class="col"><h3>Передумали</h3><ul><li>Обмен или возврат в течение 14 дней с получения</li><li>Изделие не использовалось, в оригинальной упаковке, с ярлыками</li><li>Пересылку обратно оплачивает покупатель</li><li>Деньги вернём тем же способом, которым вы платили</li></ul></div>
+          <div class="col"><h3>Пришёл брак</h3><ul><li>Заменим изделие на новое или вернём полную стоимость</li><li>Пришлите номер заказа и фото дефекта</li><li>Ответим в течение 24 часов</li><li>Все расходы на пересылку берём на себя</li></ul></div>
+        </div>
+        <p>Изделия, сшитые на заказ (свой размер, кант, вышивка), и товары из распродажи возвращаются только при браке.</p>
+        <p class="note">Всё, что возвращается по программе качества, мы не перепродаём и не выбрасываем: передаём в детские дома и социальные центры Молдовы.</p>
+      </section>
+
+      <section class="blk" id="care">
+        <h2>Уход за бельём</h2>
+        <p>Перед стиркой выверните наволочки и пододеяльник, застегните молнии, не перегружайте барабан. Средство без хлора.</p>
+        <div class="care">
+          <div class="col"><h3>Ранфорс</h3><ul><li>Стирка при 40 °C, белый при 60 °C</li><li>Отжим 800–1000 об/мин</li><li>Сушка на воздухе или на низкой температуре</li><li>Глажка по изнанке при 180–200 °C</li></ul></div>
+          <div class="col"><h3>Сатин</h3><ul><li>Стирка при 30–40 °C, мягкое жидкое средство</li><li>Кондиционер лучше не добавлять</li><li>Отжим около 800 об/мин</li><li>Глажка по изнанке при 150–170 °C</li></ul></div>
+          <div class="col"><h3>Сатин с принтом</h3><ul><li>Стирка при 30–40 °C</li><li>Можно кислородный отбеливатель</li><li>Отжим 800–1000 об/мин</li><li>Глажка по изнанке при 150–170 °C</li></ul></div>
+        </div>
+        <p>Пятна замочите в прохладной воде с мягким средством или кислородным отбеливателем, потом обычная стирка.</p>
+      </section>
+
+      <section class="blk" id="contacts">
+        <h2>Контакты</h2>
+        <div class="contacts">
+          <div class="fact"><b>Телефон</b><p><a href="tel:+37379476327">+373 794 76 327</a><br>Вера, каждый день с 12:00 до 20:00</p></div>
+          <div class="fact"><b>Почта</b><p><a href="mailto:anvertextil@gmail.com">anvertextil@gmail.com</a></p></div>
+          <div class="fact"><b>Цех</b><p>mun. Ceadîr-Lunga, str. Cecanov 4B</p></div>
+        </div>
+        <div class="consult">
+      <div>
+        <h2>Поможем выбрать размер, ткань и цвет</h2>
+        <p>Пришлите размеры одеяла и матраса, подскажем, какой комплект подойдёт и что есть в наличии.</p>
+        <p class="consult-who"><b>Вера, менеджер</b>Отвечаем каждый день с 12:00 до 20:00</p>
+      </div>
+      <div class="msgs">
+        <a class="msg msg-main" href="tel:+37379476327">+373 794 76 327</a>
+        <a class="msg" href="https://t.me/+37379476327"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14l8.4-7.6c.4-.3-.1-.5-.6-.2L7.6 12.8"/></svg>Telegram</a>
+        <a class="msg" href="https://wa.me/37379476327"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4.2 4.6 5 .6.2 1.4-.4 1.6-1l-1.5-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.5c-.6.2-1.2.6-1.1 1.1Z" fill="currentColor" stroke="none"/></svg>WhatsApp</a>
+        <a class="msg" href="viber://chat?number=%2B37379476327"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c5 0 8 2 8 7.5S17 18 12 18l-3 3v-3.4C5.6 16.6 4 14.3 4 10.5 4 5 7 3 12 3Z"/><path d="M13 7a3 3 0 0 1 3 3M13 9.5a.8.8 0 0 1 .8.8" stroke-linecap="round"/></svg>Viber</a>
+        <a class="msg" href="https://www.instagram.com/anver.moldova/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      </div>
+    </div>
+  
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="https://zlnwlaubmcmhbwqkchzq.supabase.co/storage/v1/object/public/anver-images/tild3936-6637-4939-b739-313337343731/anver_logo.svg" alt="Anver">
+        <p>Постельное бельё из 100% хлопка. Шьём в Чадыр-Лунге с 2018 года.</p>
+      </div>
+      <div>
+        <h3>Магазин</h3>
+        <ul><li><a href="#">Ранфорс</a></li><li><a href="#">Сатин</a></li><li><a href="#">Сатин с принтом</a></li><li><a href="#">Кухня</a></li></ul>
+      </div>
+      <div>
+        <h3>Покупателям</h3>
+        <ul><li><a href="#">Оплата и доставка</a></li><li><a href="#">Обмен и возврат</a></li><li><a href="#">Уход за бельём</a></li><li><a href="#sizes">Таблица размеров</a></li></ul>
+      </div>
+      <div>
+        <h3>Контакты</h3>
+        <ul><li><a href="tel:+37379476327">+373 794 76 327</a></li><li><a href="mailto:anvertextil@gmail.com">anvertextil@gmail.com</a></li><li>mun. Ceadîr-Lunga, str. Cecanov 4B</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 SRL "Anver-Textil", IDNO 1018611000619</span>
+      <span>Русский, Română</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
